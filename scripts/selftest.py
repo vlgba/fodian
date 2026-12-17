@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""fodian 自检 / 回归测试
+
+用法：
+  python3 scripts/selftest.py            # 全部（含在线后端）
+  python3 scripts/selftest.py --offline  # 仅离线/本地检查
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FODIAN = os.path.join(HERE, "fodian.py")
+sys.path.insert(0, HERE)
+
+PASS, FAIL = 0, 0
+
+
+def check(name, cond, detail=""):
+    global PASS, FAIL
+    if cond:
+        PASS += 1
+        print(f"  [PASS] {name}" + (f" — {detail}" if detail else ""))
+    else:
+        FAIL += 1
+        print(f"  [FAIL] {name}" + (f" — {detail}" if detail else ""))
+
+
+def run(args, env_extra=None, timeout=60):
+    env = os.environ.copy()
+    if env_extra:
+        env.update(env_extra)
+    p = subprocess.run([sys.executable, FODIAN] + args, capture_output=True, text=True,
+                       timeout=timeout, env=env)
+    try:
+        data = json.loads(p.stdout) if p.stdout.strip().startswith("{") else None
+    except Exception:
+        data = None
+    return p.returncode, data, p.stdout, p.stderr
+
+
+def main():
+    offline_only = "--offline" in sys.argv
+    print("fodian selftest")
+    print(f"script: {FODIAN}")
+
+    print("\n[1] 纯函数 / 转换表")
+    import fodian
+    check("VERSION 已定义", bool(getattr(fodian, "VERSION", "")))
+    check("to_traditional 云何保持原样", fodian.to_traditional("云何") == "云何")
+    check("to_traditional 众生→眾生", fodian.to_traditional("众生") == "眾生")
+    check("to_traditional 轮回→輪迴", fodian.to_traditional("轮回") == "輪迴")
+    check("to_traditional 应无所住而生其心",
+          fodian.to_traditional("应无所住而生其心") == "應無所住而生其心")
+    check("normalize_work_id T08n0235→T0235", fodian.normalize_work_id("T08n0235") == "T0235")
+    check("normalize_work_id cbeta:T0235→T0235", fodian.normalize_work_id("cbeta:T0235") == "T0235")
+    check("normalize_cite 行首→经号", fodian.normalize_cite("T08n0235_p0749c22") == "T0235")
+    check("normalize_cite fojin URN 保留",
+          fodian.normalize_cite("fojin:cbeta/T0235.1") == "fojin:cbeta/T0235.1")
+
+    print("\n[2] CLI 基本")
+    p = subprocess.run([sys.executable, FODIAN, "--help"], capture_output=True, text=True)
+    cmds = ["source", "search", "read", "info", "title", "toc", "dict", "story",
+            "highlight", "cite", "verify", "parallels", "commentaries", "entity", "doctor"]
+    missing = [c for c in cmds if c not in p.stdout]
+    check("15 个子命令都在 --help 中", not missing, f"missing={missing}" if missing else "15/15")
+    p = subprocess.run([sys.executable, FODIAN, "--version"], capture_output=True, text=True)
+    check("--version 输出版本号", p.stdout.strip().startswith("fodian "), p.stdout.strip())
+
+    has_lib = os.path.isdir(fodian.TXT_DIR) and os.path.isfile(fodian.CATALOG)
+
+    print("\n[3] 本地经库")
+    if has_lib:
+        rc, d, out, err = run(["source", "应无所住而生其心", "--json"])
+        ok = bool(d and d.get("primary") and d["primary"].get("work_id") == "T0235")
+        check("source 简体整句 → T0235", ok,
+              (d or {}).get("primary", {}).get("citation", "") if ok else (err or out)[:120])
+        rc, d, out, err = run(["search", "众生皆有佛性", "--limit", "3", "--json"])
+        check("search 简体词组（眾生）有结果", bool(d and d.get("count", 0) > 0),
+              f"count={d.get('count') if d else 'n/a'}")
+    else:
+        print("  [SKIP] 未安装本地经库（~/佛经库），跳过本地检索检查")
+
+    print("\n[4] 离线降级（模拟断网）")
+    dead = {"https_proxy": "http://127.0.0.1:9", "http_proxy": "http://127.0.0.1:9",
+            "HTTP_PROXY": "http://127.0.0.1:9", "HTTPS_PROXY": "http://127.0.0.1:9",
+            "FODIAN_NO_CACHE": "1"}
+    if has_lib:
+        rc, d, out, err = run(["verify", "应无所住而生其心", "--json"], env_extra=dead)
+        ok = bool(d and d.get("verdict") is None and d.get("local", {}).get("found"))
+        check("verify 离线仅报本地", ok, f"verdict={d.get('verdict') if d else 'n/a'}")
+    rc, d, out, err = run(["parallels", "T0251", "--json"], env_extra=dead)
+    check("parallels 离线报错退出", rc == 1 and bool(d and d.get("error")))
+
+    if offline_only:
+        print(f"\n离线模式：PASS {PASS} / FAIL {FAIL}")
+        sys.exit(1 if FAIL else 0)
+
+    cache_dir = tempfile.mkdtemp(prefix="fodian-cache-")
+    os.environ["FODIAN_CACHE_DIR"] = cache_dir
+    os.environ.pop("FODIAN_NO_CACHE", None)
+
+    print("\n[5] 在线后端（fojin / CBETA / deerpark）")
+    rc, d, out, err = run(["verify", "應無所住而生其心", "--json"])
+    ok = bool(d and d.get("verdict") == "exact" and d.get("fojin", {}).get("verbatim"))
+    check("verify 逐字命中", ok, f"verdict={d.get('verdict') if d else 'n/a'}")
+    m = ((d or {}).get("fojin") or {}).get("matches") or []
+    check("verify 返回标准引用", bool(m and "T08, no. 235" in (m[0].get("citation") or "")),
+          (m[0].get("citation") if m else "")[:80])
+
+    rc, d, out, err = run(["verify", "應無所住而生其心", "--cite", "T08n0235_p0749c22", "--json"])
+    f = (d or {}).get("fojin") or {}
+    check("verify 正确行首 → 行号一致", bool(f.get("cite_matched") and f.get("line_matched") is True))
+    rc, d, out, err = run(["verify", "應無所住而生其心", "--cite", "T08n0235_p0749a01", "--json"])
+    f = (d or {}).get("fojin") or {}
+    check("verify 错误行首 → line_matched False", bool(f.get("cite_matched") and f.get("line_matched") is False))
+
+    rc, d, out, err = run(["verify", "前世五百次回眸才換來今生擦肩而過", "--json"])
+    check("verify 伪托句 → absent", bool(d and d.get("verdict") == "absent"))
+
+    rc, d, out, err = run(["parallels", "T0251", "--json"])
+    check("parallels 心经有平行文", bool(d and d.get("count", 0) > 0),
+          f"count={d.get('count') if d else 'n/a'}")
+    rc, d, out, err = run(["commentaries", "應無所住而生其心", "--json"])
+    check("commentaries 金刚经有注疏", bool(d and d.get("matched") and d.get("commentaries")),
+          f"total={d.get('total') if d else 'n/a'}")
+    rc, d, out, err = run(["entity", "龍樹", "--json"])
+    check("entity 龍樹有结果", bool(d and d.get("count", 0) > 0))
+    rc, d, out, err = run(["cite", "--line", "T08n0235_p0749c22", "--json"])
+    check("cite --line 返回 BibTeX", bool(d and d.get("bibtex") and "@book" in d["bibtex"]))
+
+    print("\n[6] fojin 磁盘缓存")
+    n_files = sum(len(fs) for _, _, fs in os.walk(cache_dir))
+    check("在线查询已写入缓存", n_files > 0, f"{n_files} 个缓存文件")
+    dead_nc = {k: v for k, v in dead.items() if k != "FODIAN_NO_CACHE"}
+    rc, d, out, err = run(["verify", "應無所住而生其心", "--json"], env_extra=dead_nc)
+    check("命中缓存时断网仍可返回", bool(d and d.get("verdict") == "exact"),
+          f"verdict={d.get('verdict') if d else 'n/a'}")
+    rc, d, out, err = run(["--no-cache", "verify", "應無所住而生其心", "--json"], env_extra=dead_nc)
+    check("--no-cache 断网 → 降级为仅本地", bool(d and d.get("verdict") is None),
+          f"verdict={d.get('verdict') if d else 'n/a'}")
+    shutil.rmtree(cache_dir, ignore_errors=True)
+
+    print("\n[7] doctor")
+    rc, d, out, err = run(["doctor", "--json"])
+    checks = (d or {}).get("checks") or []
+    skip = {"本地经库 catalog.tsv", "本地经文目录 经文/", "生僻字对照表"} if not has_lib else set()
+    bad = [c["name"] for c in checks if not c.get("ok") and c["name"] not in skip]
+    check("doctor 全部通过", bool(checks) and not bad, f"{len(checks)} 项" + (f" 失败: {bad}" if bad else ""))
+
+    print(f"\n结果：PASS {PASS} / FAIL {FAIL}")
+    sys.exit(1 if FAIL else 0)
+
+
+if __name__ == "__main__":
+    main()

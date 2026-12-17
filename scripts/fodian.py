@@ -1,24 +1,32 @@
 #!/usr/bin/env python3
 """fodian — 佛典统一检索 CLI
 
-三层后端，自动降级：
+四层后端，自动降级：
   1. 本地经库 (~/佛经库, CBETA XML P5, 5039 部) —— 离线逐字精确检索
   2. CBETA API (cbdata.dila.edu.tw)          —— 学术引用（册/页/栏/行）
   3. deerpark.app 公开 API                    —— 经题/元数据/导读/辞典/故事/全文
+  4. fojin MCP (mcp.fojin.ai)                 —— 引文核验/跨藏平行文/历代注疏/知识图谱/39 部辞典
 
 用法见 `fodian.py --help` 或各子命令 `--help`。
 """
 import argparse
 import contextlib
 import csv
+import hashlib
 import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+VERSION = "2.0.0"
 
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -31,6 +39,12 @@ CATALOG = os.path.join(LIB, "catalog.tsv")
 DEERPARK = "https://deerpark.app"
 DEERPARK_TIMEOUT = 8
 CBETA_TIMEOUT = 7
+FOJIN_MCP = os.environ.get("FOJIN_MCP_URL", "https://mcp.fojin.ai/mcp")
+FOJIN_TIMEOUT = 20
+# fojin 查询磁盘缓存（默认 30 天；FODIAN_NO_CACHE=1 关闭，FODIAN_CACHE_TTL 秒数可调）
+FOJIN_CACHE_DIR = os.environ.get("FODIAN_CACHE_DIR", os.path.join(HOME, ".cache", "fodian", "fojin"))
+FOJIN_CACHE_TTL = int(os.environ.get("FODIAN_CACHE_TTL", str(30 * 86400)))
+_NO_CACHE = bool(os.environ.get("FODIAN_NO_CACHE"))
 
 COMMENTARY_WORDS = ("疏", "註", "注", "論", "義", "記", "解", "釋", "鈔", "科", "講", "述", "纂", "頌", "贊")
 
@@ -85,21 +99,42 @@ def normalize_work_id(work):
     return w
 
 
+def _py_find(phrase, root):
+    """无 grep/rg 时的纯 Python 兜底逐字检索（如 Windows）"""
+    out = []
+    for dirpath, _, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith(".txt"):
+                continue
+            p = os.path.join(dirpath, fn)
+            try:
+                with open(p, encoding="utf-8", errors="ignore") as f:
+                    if phrase in f.read():
+                        out.append(p)
+            except Exception:
+                continue
+    return out
+
+
 def local_find(phrase, canon=None, timeout=90):
-    """本地 grep 逐字检索，返回命中文件路径列表"""
+    """本地逐字检索（优先 rg，其次 grep，最后纯 Python），返回命中文件路径列表"""
     if not phrase or not os.path.isdir(TXT_DIR):
         return []
     root = os.path.join(TXT_DIR, canon) if canon else TXT_DIR
     if not os.path.isdir(root):
         return []
+    rg = shutil.which("rg")
+    if rg:
+        cmd = [rg, "-l", "-F", "--glob", "*.txt", "-e", phrase, root]
+    else:
+        cmd = ["grep", "-rFl", "--include=*.txt", "-e", phrase, root]
     try:
-        r = subprocess.run(
-            ["grep", "-rFl", "--include=*.txt", "-e", phrase, root],
-            capture_output=True, text=True, timeout=timeout,
-        )
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
         return [ln for ln in r.stdout.splitlines() if ln.strip()]
+    except FileNotFoundError:
+        return _py_find(phrase, root)
     except Exception as e:
-        _err(f"local grep failed: {e}")
+        _err(f"local search failed: {e}")
         return []
 
 
@@ -202,6 +237,114 @@ def dp_text(path):
         return None
 
 
+_fojin_seq = 0
+
+
+def _cache_file(tool, key):
+    return os.path.join(FOJIN_CACHE_DIR, tool, key[:2], key + ".json")
+
+
+def _cache_get(tool, key):
+    if _NO_CACHE:
+        return None
+    try:
+        with open(_cache_file(tool, key), encoding="utf-8") as f:
+            obj = json.load(f)
+        if time.time() - float(obj.get("ts", 0)) <= FOJIN_CACHE_TTL:
+            return obj.get("data")
+    except Exception:
+        pass
+    return None
+
+
+def _cache_put(tool, key, data):
+    if _NO_CACHE:
+        return
+    try:
+        p = _cache_file(tool, key)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        tmp = p + f".{os.getpid()}.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"ts": time.time(), "tool": tool, "data": data}, f, ensure_ascii=False)
+        os.replace(tmp, p)
+    except Exception:
+        pass
+
+
+def fojin_call(tool, arguments, timeout=FOJIN_TIMEOUT):
+    """调用 fojin MCP（streamable HTTP, 匿名只读）工具，返回解析后的 dict；失败返回 None。
+
+    成功结果写入本地磁盘缓存（FOJIN_CACHE_DIR），命中缓存时即使断网也能返回；
+    --no-cache 或 FODIAN_NO_CACHE=1 可跳过缓存。
+    """
+    global _fojin_seq
+    key = hashlib.sha1(
+        (tool + "\x00" + json.dumps(arguments, sort_keys=True, ensure_ascii=False)).encode("utf-8")
+    ).hexdigest()
+    hit = _cache_get(tool, key)
+    if hit is not None:
+        return hit
+    _fojin_seq += 1
+    payload = json.dumps({
+        "jsonrpc": "2.0", "id": _fojin_seq, "method": "tools/call",
+        "params": {"name": tool, "arguments": arguments},
+    }).encode("utf-8")
+    raw = None
+    for attempt in range(2):
+        req = urllib.request.Request(
+            FOJIN_MCP, data=payload, method="POST",
+            headers={
+                "Content-Type": "application/json",
+                "Accept": "application/json, text/event-stream",
+                "User-Agent": "fodian-skill/1.1",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read().decode("utf-8", "replace")
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt == 0:
+                time.sleep(1.5)
+                continue
+            _err(f"fojin unreachable ({tool}): HTTP {e.code}")
+            return None
+        except Exception as e:
+            _err(f"fojin unreachable ({tool}): {e}")
+            return None
+    data = None
+    try:
+        data = json.loads(raw)
+    except Exception:
+        for line in raw.splitlines():
+            if line.startswith("data:"):
+                try:
+                    data = json.loads(line[5:].strip())
+                    break
+                except Exception:
+                    continue
+    if not isinstance(data, dict):
+        _err(f"fojin bad response ({tool})")
+        return None
+    if data.get("error"):
+        _err(f"fojin error ({tool}): {data['error'].get('message')}")
+        return None
+    res = data.get("result") or {}
+    text = "".join(c.get("text", "") for c in (res.get("content") or []) if c.get("type") == "text")
+    if res.get("isError"):
+        _err(f"fojin tool error ({tool}): {text[:200]}")
+        return None
+    try:
+        out = json.loads(text)
+    except Exception:
+        out = {"text": text}
+    if isinstance(out, dict) and out.get("error"):
+        _err(f"fojin: {out['error']}")
+        return None
+    _cache_put(tool, key, out)
+    return out
+
+
 _cbeta_api = None
 
 
@@ -242,12 +385,51 @@ def _load_s2t():
     return _S2T
 
 
+_S2T_PHRASES = None
+_S2T_MAXLEN = 0
+
+
+def _load_s2t_phrases():
+    """词组例外表（最长匹配优先）：修正逐字转换的常见错误，如 云何->雲何"""
+    global _S2T_PHRASES, _S2T_MAXLEN
+    if _S2T_PHRASES is None:
+        m = {}
+        p = os.path.join(SCRIPTS_DIR, "data", "s2t_phrases.txt")
+        try:
+            with open(p, encoding="utf-8") as f:
+                for line in f:
+                    if line.startswith("#") or "\t" not in line:
+                        continue
+                    k, v = line.rstrip("\n").split("\t", 1)
+                    if k and v:
+                        m[k] = v
+        except Exception:
+            pass
+        _S2T_PHRASES = m
+        _S2T_MAXLEN = max((len(k) for k in m), default=0)
+    return _S2T_PHRASES
+
+
 def to_traditional(text):
-    """本地简→繁表（离线、快）；表不可用时退回 CBETA sc2tc 在线转换"""
+    """本地简→繁：词组例外表（最长匹配）+ 字表（离线、快）；表不可用时退回 CBETA sc2tc 在线转换"""
     m = _load_s2t()
     if m:
-        out = "".join(m.get(ch, ch) for ch in text)
-        return out
+        phrases = _load_s2t_phrases()
+        out, i, n = [], 0, len(text)
+        while i < n:
+            matched = False
+            if _S2T_MAXLEN:
+                for L in range(min(_S2T_MAXLEN, n - i), 1, -1):
+                    seg = text[i:i + L]
+                    if seg in phrases:
+                        out.append(phrases[seg])
+                        i += L
+                        matched = True
+                        break
+            if not matched:
+                out.append(m.get(text[i], text[i]))
+                i += 1
+        return "".join(out)
     api = cbeta()
     if not api:
         return text
@@ -257,6 +439,34 @@ def to_traditional(text):
         return (out or text).strip()
     except Exception:
         return text
+
+
+def search_variants(q, canon=None):
+    """简繁两种写法都搜并合并去重；返回 (trad, used, merged_paths)"""
+    trad = to_traditional(q)
+    variants = [trad] if trad == q else [trad, q]
+    seen, merged, counts = set(), [], []
+    for v in variants:
+        hs = local_find(v, canon=canon)
+        counts.append((v, len(hs)))
+        for h in hs:
+            rp = os.path.realpath(h)
+            if rp not in seen:
+                seen.add(rp)
+                merged.append(h)
+    used = next((v for v, n in counts if n), q)
+    return trad, used, merged
+
+
+def snippet_for(path, phrases, ctx=50):
+    """按候选短语依次尝试摘录（简繁任一种命中即可）"""
+    for ph in phrases:
+        if not ph:
+            continue
+        s = make_snippet(path, ph, ctx=ctx)
+        if s:
+            return s
+    return ""
 
 
 def cb_find_source(phrase):
@@ -297,15 +507,9 @@ def clip(s, n):
 
 def cmd_source(args):
     q = args.query.strip()
-    trad = to_traditional(q)
-    variants = [trad] if trad == q else [trad, q]
-    used, hits = trad, []
-    for v in variants:
-        hits = local_find(v)
-        if hits:
-            used = v
-            break
+    trad, used, hits = search_variants(q)
     ranked = rank_rows(hits)
+    phrases = [used, trad, q]
 
     cb = cb_find_source(used)
     primary = None
@@ -323,7 +527,7 @@ def cmd_source(args):
             "lb": cb.get("lb", ""),
             "link": f"{DEERPARK}/cbeta/{cb['work']}",
             "local_file": row["_path"] if row else None,
-            "snippet": make_snippet(row["_path"], used, ctx=70) if row else "",
+            "snippet": snippet_for(row["_path"], phrases, ctx=70) if row else "",
             "verified_local": bool(row),
         }
         if not row:
@@ -339,7 +543,7 @@ def cmd_source(args):
             "lb": "",
             "link": f"{DEERPARK}/cbeta/{r['_work']}",
             "local_file": r["_path"],
-            "snippet": make_snippet(r["_path"], used, ctx=70),
+            "snippet": snippet_for(r["_path"], phrases, ctx=70),
             "verified_local": True,
         }
         warnings.append("CBETA 在线校验不可用，出处由本地经库给出（无册页栏行页码）")
@@ -403,23 +607,35 @@ def cmd_source(args):
 
 def cmd_search(args):
     q = args.query.strip()
-    trad = to_traditional(q)
-    used = q
-    hits = []
-    for v in ([trad] if trad == q else [trad, q]):
-        hits = local_find(v, canon=args.canon)
-        if hits:
-            used = v
-            break
+    trad, used, hits = search_variants(q, canon=args.canon)
     ranked = rank_rows(hits)
     if args.limit:
         ranked = ranked[: args.limit]
     items = []
+    phrases = [used, trad, q]
     for r in ranked:
         b = row_brief(r)
-        b["snippet"] = make_snippet(r["_path"], used, ctx=args.context)
+        b["snippet"] = snippet_for(r["_path"], phrases, ctx=args.context)
         items.append(b)
+    semantic, fojin_note = [], None
+    if args.fojin:
+        f = fojin_call("search_corpus", {"query": used, "limit": args.limit})
+        if f is None:
+            fojin_note = "fojin 语义检索不可用，仅返回本地结果"
+        else:
+            for r in (f.get("results") or [])[: args.limit]:
+                semantic.append({
+                    "urn": r.get("urn"), "title": r.get("title_zh"),
+                    "cbeta_id": r.get("cbeta_id"), "juan": r.get("juan_num"),
+                    "text_id": r.get("text_id"),
+                    "snippet": clip(strip_html(r.get("snippet", "")), 220),
+                    "score": r.get("score"),
+                })
     result = {"query": q, "traditional": used, "canon": args.canon, "count": len(ranked), "results": items}
+    if args.fojin:
+        result["fojin_semantic"] = semantic
+        if fojin_note:
+            result["warnings"] = [fojin_note]
     lines = [f"『{used}』本地经库命中 {len(ranked)} 部" + (f"（部类 {args.canon}）" if args.canon else "")]
     for it in items:
         lines.append("")
@@ -427,6 +643,20 @@ def cmd_search(args):
         if it["snippet"]:
             lines.append("  " + it["snippet"])
         lines.append("  " + it["link"])
+    if args.fojin:
+        lines.append("")
+        if fojin_note:
+            lines.append("【提示】" + fojin_note)
+        elif semantic:
+            lines.append(f"── fojin 语义检索（全库，{len(semantic)} 条）──")
+            for s in semantic:
+                lines.append(f"● 《{s['title']}》（{s['cbeta_id'] or s['urn']}，卷{s['juan']}）")
+                if s["snippet"]:
+                    lines.append("  " + s["snippet"])
+                if s.get("text_id"):
+                    lines.append(f"  https://fojin.app/texts/{s['text_id']}/read?juan={s['juan']}")
+        else:
+            lines.append("── fojin 语义检索：无结果 ──")
     emit(result, args.json, lines)
 
 
@@ -443,6 +673,12 @@ def cmd_read(args):
             with open(row["_path"], encoding="utf-8", errors="replace") as f:
                 text = f.read()
             src = f"本地经库（{row['_path']}）"
+    if not text:
+        r = fojin_call("resolve_urn", {"urn": f"fojin:cbeta/{work}.{juan}"})
+        if r and r.get("exists") and r.get("text_id"):
+            p = fojin_call("read_passage", {"text_id": r["text_id"], "juan_num": juan})
+            if p and p.get("content"):
+                text, src = p["content"], "fojin MCP（read_passage）"
     if not text:
         emit({"work": work, "error": "未找到经文（本地与在线均无）"}, args.json, [f"未找到经文：{work}"])
         sys.exit(1)
@@ -537,8 +773,45 @@ def cmd_toc(args):
     emit(res, args.json, lines)
 
 
+def _fojin_dict_entries(term, limit=10):
+    d = fojin_call("lookup_dictionary", {"term": term, "limit": limit})
+    if d is None:
+        return None
+    out = []
+    for e in d.get("entries") or []:
+        out.append({
+            "dict": e.get("source_name") or e.get("source_code") or "",
+            "headword": e.get("headword") or term,
+            "lang": e.get("lang"),
+            "expl": strip_html(e.get("definition") or ""),
+        })
+    return out
+
+
+def _emit_fojin_dict(term, entries, args, note=None):
+    res = {"term": term, "source": "fojin MCP（39 部辞典）", "entries": entries}
+    if note:
+        res["note"] = note
+    lines = [f"【{term}】（fojin 39 部辞典，{len(entries)} 条）"]
+    if note:
+        lines.append("【提示】" + note)
+    for e in entries:
+        lines.append(f"● {e['dict']}：{clip(e['expl'], 400)}")
+    emit(res, args.json, lines)
+
+
 def cmd_dict(args):
     term = args.term.strip()
+    if getattr(args, "fojin", False):
+        entries = _fojin_dict_entries(term, getattr(args, "limit", 10))
+        if entries is None:
+            emit({"term": term, "error": "fojin 辞典不可用"}, args.json, ["fojin 辞典接口不可用"])
+            sys.exit(1)
+        if not entries:
+            emit({"term": term, "error": "未找到词条"}, args.json, [f"辞书未找到：{term}"])
+            sys.exit(1)
+        _emit_fojin_dict(term, entries, args)
+        return
     d = None
     try:
         d = json.loads(http_get(f"{DEERPARK}/api/v1/dict/lookup/{urllib.parse.quote(term, safe='')}"))
@@ -554,6 +827,10 @@ def cmd_dict(args):
             except Exception:
                 d = None
     if not d or d.get("error"):
+        entries = _fojin_dict_entries(term, getattr(args, "limit", 10))
+        if entries:
+            _emit_fojin_dict(term, entries, args, note="deerpark 辞典不可用，以下来自 fojin 39 部辞典")
+            return
         emit({"term": args.term, "error": "未找到词条"}, args.json, [f"辞书未找到：{args.term}"])
         sys.exit(1)
     entries = [{"dict": e.get("dict"), "expl": strip_html(e.get("expl", ""))} for e in d.get("data", [])]
@@ -598,6 +875,37 @@ def cmd_highlight(args):
 
 
 def cmd_cite(args):
+    line = getattr(args, "line", None)
+    urn = getattr(args, "urn", None)
+    fmt = (getattr(args, "format", None) or "plain").lower()
+    if line or urn:
+        fargs = {"urn": urn} if urn else {"ref": line}
+        d = fojin_call("cite", fargs)
+        if d is None:
+            emit({"ref": line or urn, "error": "fojin cite 不可用"}, args.json,
+                 ["【提示】fojin cite 不可用（检查引用格式：行首如 T08n0235_p0749c22，或 URN 如 fojin:cbeta/T0235.1）"])
+            sys.exit(1)
+        res = {k: d.get(k) for k in ("urn", "reader_url", "cbeta_id", "title", "juan",
+                                     "line_ref", "cbeta_line_head", "plain", "bibtex", "ris",
+                                     "csl_json", "license")}
+        res["source"] = "fojin MCP（cite）"
+        lines = []
+        if fmt in ("plain", "all"):
+            lines.append(d.get("plain", ""))
+            lines.append("【URN】" + str(d.get("urn") or ""))
+            lines.append("【行首】" + str(d.get("cbeta_line_head") or ""))
+            lines.append("【链接】" + str(d.get("reader_url") or ""))
+        if fmt in ("bibtex", "all"):
+            lines.append(d.get("bibtex", ""))
+        if fmt in ("ris", "all"):
+            lines.append(d.get("ris", ""))
+        if fmt in ("csl", "all"):
+            lines.append(json.dumps(d.get("csl_json"), ensure_ascii=False, indent=2))
+        emit(res, args.json, lines)
+        return
+    if not args.work:
+        emit({"error": "需要经号，或 --line/--urn"}, args.json, ["请给出经号（如 T0235），或用 --line T08n0235_p0749c22 / --urn fojin:cbeta/T0235.1"])
+        sys.exit(1)
     work = normalize_work_id(args.work)
     row = local_file_for_work(work)
     if row:
@@ -620,6 +928,381 @@ def cmd_cite(args):
         return
     emit({"work": work, "error": "未找到"}, args.json, [f"未找到经号：{work}"])
     sys.exit(1)
+
+
+def normalize_cite(cite):
+    """把用户给的引用归一化成 fojin verify_quote 接受的 cite：
+    T08n0235_p0749c22 / T08n0235 / cbeta:T0235 / t0235 -> T0235；fojin URN 原样保留。"""
+    c = (cite or "").strip()
+    if not c:
+        return c
+    if c.startswith("fojin:"):
+        return c
+    m = re.match(r"^([A-Za-z]+\d+n[A-Za-z0-9]+)_p", c)
+    if m:
+        return sid_to_work_id(m.group(1)).upper()
+    if c.startswith("cbeta:"):
+        return normalize_work_id(c)
+    if re.match(r"^[A-Za-z]+\d+n", c):
+        return sid_to_work_id(c).upper()
+    if re.match(r"^[A-Za-z]+\d+$", c):
+        return c.upper()
+    return c
+
+
+def _split_sentences(text):
+    """按换行与句末标点切句，返回 [(句子, 汉字数)]"""
+    text = re.sub(r"[ \t]+", " ", text or "")
+    parts = re.split(r"(?<=[。！？!?；;\n])", text)
+    out = []
+    for p in parts:
+        s = p.strip()
+        if not s:
+            continue
+        cjk = len(re.findall(r"[\u4e00-\u9fff]", s))
+        out.append((s, cjk))
+    return out
+
+
+def _verify_one(sentence):
+    f = fojin_call("verify_quote", {"quote": sentence}, timeout=15)
+    if f is None:
+        return {"sentence": sentence, "verdict": "error"}
+    m = (f.get("matches") or [{}])[0] if f.get("matches") else {}
+    c = f.get("closest") or {}
+    v = f.get("bucket") or ("exact" if f.get("verbatim") else "absent")
+    return {
+        "sentence": sentence, "verdict": v, "verbatim": f.get("verbatim"),
+        "similarity": f.get("similarity"),
+        "citation": m.get("citation"), "title": m.get("title_zh"),
+        "line_head": m.get("cbeta_line_head"),
+        "closest": c.get("title_zh") if c else None,
+    }
+
+
+def cmd_verify_file(args):
+    path = args.file
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            raw = f.read()
+    except Exception as e:
+        emit({"file": path, "error": str(e)}, args.json, [f"读取失败：{e}"])
+        sys.exit(1)
+    sents = _split_sentences(raw)
+    candidates = [s for s, cjk in sents if cjk >= 4]
+    skipped = len(sents) - len(candidates)
+    checked = candidates[: args.max_sentences]
+    if not checked:
+        emit({"file": path, "error": "没有可检查的句子（每句需 ≥4 个汉字）"}, args.json,
+             ["没有可检查的句子（每句需 ≥4 个汉字）"])
+        sys.exit(1)
+    with ThreadPoolExecutor(max_workers=min(3, len(checked))) as ex:
+        results = list(ex.map(_verify_one, checked))
+    counts = {"exact": 0, "near": 0, "absent": 0, "error": 0}
+    for r in results:
+        v = r.get("verdict")
+        if v in counts:
+            counts[v] += 1
+        elif v == "verbatim":
+            counts["exact"] += 1
+        else:
+            counts["absent"] += 1
+    res = {
+        "file": path, "sentences": len(sents), "checked": len(checked),
+        "skipped_short": skipped, "truncated": len(candidates) > len(checked),
+        "counts": counts, "results": results, "source": "fojin MCP（verify_quote 批量）",
+    }
+    lines = [f"【核验】{path}：共 {len(sents)} 句，检查 {len(checked)} 句"
+             + (f"（跳过过短 {skipped} 句）" if skipped else "")
+             + (f"；超过上限，只检查前 {len(checked)} 句" if res["truncated"] else "")]
+    lines.append(f"【汇总】逐字命中 {counts['exact']}｜近似 {counts['near']}｜未命中 {counts['absent']}"
+                 + (f"｜出错 {counts['error']}" if counts["error"] else ""))
+    for r in results:
+        v = r.get("verdict")
+        mark = {"exact": "[命中]", "near": "[近似]", "absent": "[未命中]"}.get(v, "[出错]")
+        if v == "exact":
+            lines.append(f"{mark} 「{clip(r['sentence'], 40)}」→ {r.get('citation') or r.get('title') or ''}")
+        elif v == "near":
+            lines.append(f"{mark} 「{clip(r['sentence'], 40)}」→ 近似（相似度 {r.get('similarity')}）"
+                         + (f"《{r['title']}》" if r.get("title") else ""))
+        elif v == "absent":
+            lines.append(f"{mark} 「{clip(r['sentence'], 40)}」→ 藏经中未逐字命中"
+                         + (f"（最接近《{r['closest']}》）" if r.get("closest") else ""))
+        else:
+            lines.append(f"{mark} 「{clip(r['sentence'], 40)}」→ fojin 调用失败")
+    lines.append("【说明】逐字未命中只表示 fojin 已收录藏经中没有这句话，不代表一定不是佛说；短句易在经中重复出现")
+    emit(res, args.json, lines)
+
+
+def cmd_verify(args):
+    if getattr(args, "file", None):
+        cmd_verify_file(args)
+        return
+    if not args.query:
+        emit({"error": "需要句子，或用 --file 批量核验"}, args.json, ["请给出要核验的句子，或用 --file 核验整篇文本"])
+        sys.exit(1)
+    q = args.query.strip()
+    trad = to_traditional(q)
+    hits = local_find(trad)
+    ranked = rank_rows(hits)
+    fargs = {"quote": trad}
+    if args.cite:
+        fargs["cite"] = normalize_cite(args.cite)
+    if args.juan:
+        fargs["juan"] = args.juan
+    f = fojin_call("verify_quote", fargs)
+
+    cite_line, line_matched = None, None
+    if args.cite:
+        ml = re.search(r"_p([0-9a-z]+)$", args.cite.strip().lower())
+        if ml:
+            cite_line = ml.group(1)
+            if f:
+                all_lines = [x.get("line_ref") for x in (f.get("matches") or []) if x.get("line_ref")]
+                line_matched = cite_line in all_lines if all_lines else False
+
+    matches = []
+    if f:
+        for m in (f.get("matches") or [])[: args.limit]:
+            matches.append({
+                "title": m.get("title_zh"), "cbeta_id": m.get("cbeta_id"),
+                "juan": m.get("juan_num"), "urn": m.get("urn"),
+                "line_ref": m.get("line_ref"), "line_head": m.get("cbeta_line_head"),
+                "line_urn": m.get("line_urn"), "citation": m.get("citation"),
+                "reader_url": m.get("reader_url"), "canon_class": m.get("canon_class"),
+                "license": m.get("license"), "attribution": m.get("attribution"),
+                "juan_matched": m.get("juan_matched"),
+            })
+    local_top = [row_brief(r) for r in ranked[:5]]
+    verdict = None
+    if f:
+        verdict = "exact" if (f.get("verbatim") and f.get("bucket") == "exact") else (
+            f.get("bucket") or ("verbatim" if f.get("verbatim") else "absent"))
+    warnings = []
+    if f is None:
+        warnings.append("fojin 不可用，仅做本地逐字检索（无法判断整部藏经中是否存在、无法核对出处）")
+    elif not f.get("verbatim"):
+        warnings.append("fojin 全库未逐字命中：该句不在 fojin 已收录的藏经中（注意：不代表一定不是佛说，但通常意味着是伪托或转述）")
+    if args.cite and f and f.get("cite_matched") is False:
+        warnings.append("引文为真，但与所给引用（--cite）不一致")
+    sources = (["本地经库"] if ranked else []) + (["fojin MCP（全库核验）"] if f else [])
+    result = {
+        "query": q, "traditional": trad, "verdict": verdict,
+        "local": {"found": bool(ranked), "count": len(ranked), "top": local_top},
+        "fojin": None if f is None else {
+            "verbatim": f.get("verbatim"), "bucket": f.get("bucket"),
+            "similarity": f.get("similarity"),
+            "cite_resolved": f.get("cite_resolved"), "cite_matched": f.get("cite_matched"),
+            "juan_matched": f.get("juan_matched"),
+            "cite_line": cite_line, "line_matched": line_matched,
+            "matches": matches, "closest": f.get("closest"),
+            "caveats": f.get("caveats") or [],
+        },
+        "warnings": warnings, "sources": sources,
+    }
+
+    lines = []
+    if f:
+        if f.get("verbatim"):
+            lines.append(f"【核验】fojin 全库逐字命中（{f.get('bucket')}，相似度 {f.get('similarity')}）")
+        else:
+            lines.append(f"【核验】fojin 全库未逐字命中（{f.get('bucket')}，最高相似度 {f.get('similarity')}）")
+        if args.cite:
+            cm = f.get("cite_matched")
+            if cm is True:
+                if cite_line and line_matched is False:
+                    hit_lines = [x.get("line_ref") for x in (f.get("matches") or []) if x.get("line_ref")]
+                    lines.append(f"【出处核对】经号/卷级一致：{args.cite}；但所给行号 {cite_line} 与命中行号不一致（命中：{'、'.join(hit_lines[:4])}）")
+                    warnings.append(f"所给行号 {cite_line} 不在 fojin 的命中位置中")
+                elif cite_line and line_matched is True:
+                    lines.append(f"【出处核对】与所给引用一致：{args.cite}（含行号 {cite_line}）")
+                else:
+                    lines.append(f"【出处核对】经号/卷级与所给引用一致：{args.cite}")
+            elif cm is False:
+                lines.append(f"【出处核对】与所给引用不一致：{args.cite}（引文为真，但不在该出处）")
+            else:
+                lines.append(f"【出处核对】无法解析所给引用：{args.cite}")
+    else:
+        lines.append("【核验】fojin 不可用，仅本地逐字检索")
+    if ranked:
+        top = local_top[0]
+        lines.append(f"【本地】{len(load_catalog())} 部经中逐字命中 {len(ranked)} 部；首选《{top['title']}》（{top['work_id']}）")
+    else:
+        lines.append("【本地】5039 部经中未逐字命中")
+    for m in matches:
+        lines.append(f"【出处】{m['citation'] or ('《' + (m['title'] or '') + '》')}")
+        meta = []
+        if m.get("line_head"):
+            meta.append("行首 " + m["line_head"])
+        if m.get("line_urn"):
+            meta.append(m["line_urn"])
+        if meta:
+            lines.append("【定位】" + "｜".join(meta))
+        if m.get("reader_url"):
+            lines.append("【链接】" + m["reader_url"])
+        lic = "｜".join(x for x in (m.get("license"), m.get("attribution")) if x)
+        if lic:
+            lines.append("【许可】" + lic)
+    if f and not f.get("verbatim") and f.get("closest"):
+        c = f["closest"]
+        lines.append(f"【最接近】《{c.get('title_zh') or ''}》（{c.get('cbeta_id') or c.get('urn') or ''}，相似度 {c.get('similarity')}）")
+        if c.get("window_normalised"):
+            lines.append("  「" + c["window_normalised"] + "」")
+        if c.get("reader_url"):
+            lines.append("  " + c["reader_url"])
+    if f and len(f.get("matches") or []) > len(matches):
+        lines.append(f"【提示】fojin 共命中 {len(f.get('matches') or [])} 处，以上显示 {len(matches)} 处")
+    for c in ((f or {}).get("caveats") or [])[:2]:
+        lines.append("【说明】" + clip(strip_html(c), 220))
+    for w in warnings:
+        lines.append("【提示】" + w)
+    lines.append("【来源】" + (" · ".join(sources) if sources else "无"))
+    emit(result, args.json, lines)
+
+
+def cmd_parallels(args):
+    work = normalize_work_id(args.work)
+    juan = args.juan
+    urn = f"fojin:cbeta/{work}.{juan}"
+    r = fojin_call("resolve_urn", {"urn": urn})
+    if r is None:
+        emit({"work": work, "juan": juan, "urn": urn, "error": "fojin 不可用"},
+             args.json, ["【提示】fojin 不可用，无法查询跨藏平行文"])
+        sys.exit(1)
+    if not r.get("exists"):
+        msg = "fojin 未收录该经/卷（可先用 title 确认经号，或检查卷号）"
+        emit({"work": work, "juan": juan, "urn": urn, "error": msg}, args.json, [f"【提示】{msg}：{urn}"])
+        sys.exit(1)
+    par = fojin_call("get_parallels", {"text_id": r["text_id"], "juan_num": juan})
+    if par is None:
+        emit({"work": work, "juan": juan, "urn": urn, "error": "fojin 平行文接口不可用"}, args.json,
+             ["【提示】fojin 平行文接口不可用"])
+        sys.exit(1)
+    raw = par.get("parallels") or []
+    items = []
+    for p in raw[: args.limit]:
+        items.append({
+            "lang": p.get("lang"), "title": p.get("title"),
+            "text": clip(strip_html(p.get("text") or ""), 600),
+            "confidence": p.get("confidence"), "source": p.get("source"),
+            "urn": p.get("urn"), "reader_ref": p.get("reader_ref"),
+        })
+    src = par.get("source") or {}
+    row = local_file_for_work(work)
+    label = f"《{row['經名']}》（{work}）" if row else f"《{work}》"
+    result = {
+        "work": work, "juan": juan, "urn": urn, "text_id": r["text_id"],
+        "title": row.get("經名") if row else None,
+        "reader_url": r.get("reader_url_absolute"),
+        "total_chunks": src.get("total_chunks"),
+        "chunks_with_parallels": src.get("chunks_with_parallels"),
+        "count": len(raw), "parallels": items,
+        "source": "fojin MCP（get_parallels）",
+    }
+    lines = [
+        f"{label}卷{juan} 跨藏平行文（fojin）：{src.get('chunks_with_parallels', 0)}/{src.get('total_chunks', 0)} 段有对齐，共 {len(raw)} 条",
+        "【阅读】" + (r.get("reader_url_absolute") or ""),
+    ]
+    if not raw:
+        lines.append("【提示】该卷暂无可用的跨藏平行对齐。fojin 目前覆盖：心经、维摩诘、法华↔Toh 113/259、小品般若↔Toh 11、阿含↔尼柯耶、法句经等")
+    for it in items:
+        lang = it.get("lang") or "?"
+        lines.append("")
+        lines.append(f"● [{lang}] {it.get('title') or ''}" + (f"｜置信度 {it['confidence']}" if it.get("confidence") is not None else ""))
+        if it.get("text"):
+            lines.append("  " + clip(it["text"], 260))
+        if it.get("urn"):
+            lines.append("  " + it["urn"])
+    if len(raw) > len(items):
+        lines.append("")
+        lines.append(f"【提示】共 {len(raw)} 条，以上显示 {len(items)} 条（--limit 调整）")
+    emit(result, args.json, lines)
+
+
+def cmd_commentaries(args):
+    q = args.query.strip()
+    trad = to_traditional(q)
+    d = fojin_call("commentaries", {"quote": trad, "limit": args.limit})
+    if d is None:
+        emit({"query": q, "error": "fojin 注疏接口不可用"}, args.json, ["【提示】fojin 注疏接口不可用"])
+        sys.exit(1)
+    comms = []
+    for c in d.get("commentaries") or []:
+        comms.append({
+            "work": c.get("work"), "title": c.get("title"), "tier": c.get("tier"),
+            "note": strip_html(c.get("note") or ""), "anchor": c.get("anchor"),
+            "base_line": c.get("base_line"), "on_selection": c.get("on_selection"),
+            "same_as": c.get("same_as"), "urn": c.get("urn"), "reader_url": c.get("reader_url"),
+        })
+    result = {
+        "query": q, "traditional": trad, "matched": d.get("matched"),
+        "base_work": d.get("base_work"), "base_title": d.get("base_title"),
+        "base_urn": d.get("base_urn"), "base_reader_url": d.get("base_reader_url"),
+        "passage": clip(strip_html(d.get("passage") or ""), 400),
+        "line_from": d.get("line_from"), "line_to": d.get("line_to"),
+        "total": d.get("total"), "truncated": d.get("truncated"),
+        "available_sutras": d.get("available_sutras") or [],
+        "commentaries": comms, "caveats": d.get("caveats") or [],
+        "source": "fojin MCP（commentaries）",
+    }
+    lines = []
+    if not d.get("matched"):
+        lines.append(f"【经注】fojin 已装载经注数据的经中未找到这句：{q}")
+        for c in (d.get("caveats") or []):
+            lines.append("【说明】" + clip(strip_html(c), 220))
+        av = d.get("available_sutras") or []
+        if av:
+            lines.append("【现有经注数据】" + "；".join(
+                f"《{a.get('base_title')}》（{a.get('base_work')}）{a.get('commentary_count')} 家" for a in av))
+        lines.append("【提示】「fojin 没有数据」不等于「历代无人注过」；引文有异文也会匹配不到")
+        emit(result, args.json, lines)
+        return
+    lines.append(f"【经文】{result['passage']}")
+    lines.append(f"【出处】《{result['base_title']}》（{result['base_work']}）{result['base_urn'] or ''}")
+    if result["line_from"]:
+        lines.append(f"【行号】{result['line_from']} – {result['line_to'] or ''}")
+    if result["base_reader_url"]:
+        lines.append("【链接】" + result["base_reader_url"])
+    total = result["total"] if result["total"] is not None else len(comms)
+    lines.append(f"【注家】共 {total} 家，显示 {len(comms)} 家" + ("（已截断）" if result["truncated"] else ""))
+    for c in comms:
+        tier = f"[{c['tier']}]" if c.get("tier") else ""
+        lines.append("")
+        lines.append(f"● 《{c['title']}》（{c['work']}）{tier}" + ("（同书异版）" if c.get("same_as") else ""))
+        lines.append("  " + clip(c["note"], 300))
+        if c.get("anchor"):
+            lines.append(f"  锚点 {c['anchor']}")
+        if c.get("reader_url"):
+            lines.append("  " + c["reader_url"])
+    lines.append("")
+    lines.append("【边界】fojin 经注对齐覆盖不完整（一部注疏约有一半未被对齐），未出现的注家只表示数据里没有；tier 是对齐质检档次，不代表注疏水平；注文不是经文")
+    emit(result, args.json, lines)
+
+
+def cmd_entity(args):
+    q = args.query.strip()
+    d = fojin_call("lookup_entity", {"query": q, "limit": args.limit})
+    if d is None:
+        emit({"query": q, "error": "fojin 知识图谱接口不可用"}, args.json, ["【提示】fojin 知识图谱接口不可用"])
+        sys.exit(1)
+    ents = d.get("entities") or []
+    result = {"query": q, "source": "fojin MCP（lookup_entity）", "count": len(ents), "entities": ents}
+    lines = [f"知识图谱『{q}』：{len(ents)} 个实体（fojin）"]
+    for e in ents:
+        names = " / ".join(x for x in (e.get("name_zh"), e.get("name_sa"), e.get("name_pi"), e.get("name_bo"), e.get("name_en")) if x)
+        lines.append("")
+        lines.append(f"● {names}（{e.get('entity_type')}）" + (f"｜{e.get('description')}" if e.get("description") else ""))
+        extra = []
+        if e.get("relation_count"):
+            extra.append(f"关系 {e['relation_count']} 条")
+        if e.get("text_id"):
+            extra.append(f"text_id {e['text_id']}")
+        props = e.get("properties") or {}
+        if props.get("cbeta_id"):
+            extra.append("CBETA " + str(props["cbeta_id"]))
+        if extra:
+            lines.append("  " + "｜".join(extra))
+    emit(result, args.json, lines)
 
 
 def cmd_doctor(args):
@@ -649,17 +1332,24 @@ def cmd_doctor(args):
         except Exception as e:
             info = f"异常: {e}"
     checks.append(("CBETA API", ok, info))
+    fj = fojin_call("resolve_urn", {"urn": "fojin:cbeta/T0251.1"}, timeout=10)
+    checks.append(("fojin MCP (mcp.fojin.ai)", bool(fj and fj.get("exists")),
+                   "在线" if (fj and fj.get("exists")) else "不可达（verify/parallels/commentaries/entity 不可用）"))
+    n_cache = sum(len(fs) for _, _, fs in os.walk(FOJIN_CACHE_DIR)) if os.path.isdir(FOJIN_CACHE_DIR) else 0
+    checks.append(("fojin 本地缓存", True, f"{n_cache} 条 · {FOJIN_CACHE_DIR}（TTL {FOJIN_CACHE_TTL // 86400} 天）"))
     lines = ["fodian 环境自检："]
     for name, ok, info in checks:
         lines.append(f"  [{'OK' if ok else 'FAIL'}] {name}：{info}")
-    res = {"checks": [{"name": n, "ok": o, "info": i} for n, o, i in checks]}
+    res = {"version": VERSION, "checks": [{"name": n, "ok": o, "info": i} for n, o, i in checks]}
     emit(res, args.json, lines)
 
 
 # ────────────────────────── 入口 ──────────────────────────
 
 def build_parser():
-    p = argparse.ArgumentParser(prog="fodian.py", description="佛典统一检索（本地经库 + CBETA API + deerpark）")
+    p = argparse.ArgumentParser(prog="fodian.py", description="佛典统一检索（本地经库 + CBETA API + deerpark + fojin）")
+    p.add_argument("--version", action="version", version=f"fodian {VERSION}")
+    p.add_argument("--no-cache", action="store_true", help="忽略 fojin 本地缓存（也可设 FODIAN_NO_CACHE=1）")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     def add(name, fn, help_, json_flag=True):
@@ -672,11 +1362,12 @@ def build_parser():
     sp = add("source", cmd_source, "查一句话/一句经文的出处（默认：本地精确 + CBETA 页码 + deerpark 链接）")
     sp.add_argument("query")
 
-    sp = add("search", cmd_search, "本地经库全文检索")
+    sp = add("search", cmd_search, "本地经库全文检索（--fojin 同时做 fojin 全库语义检索）")
     sp.add_argument("query")
     sp.add_argument("--canon", default=None, help="限定部类，如 T、X、J")
     sp.add_argument("--limit", type=int, default=8)
     sp.add_argument("--context", type=int, default=50, help="上下文摘录字数")
+    sp.add_argument("--fojin", action="store_true", help="同时查询 fojin 语义检索（在线）")
 
     sp = add("read", cmd_read, "读取经文（优先 deerpark Markdown，离线降级本地）")
     sp.add_argument("work")
@@ -694,8 +1385,10 @@ def build_parser():
     sp.add_argument("work")
     sp.add_argument("--limit", type=int, default=60)
 
-    sp = add("dict", cmd_dict, "查佛学名相（五部辞典）")
+    sp = add("dict", cmd_dict, "查佛学名相（默认 deerpark 五部辞典；--fojin 用 fojin 39 部辞典）")
     sp.add_argument("term")
+    sp.add_argument("--fojin", action="store_true", help="查询 fojin 39 部辞典（在线）")
+    sp.add_argument("--limit", type=int, default=10)
 
     sp = add("story", cmd_story, "找佛经故事")
     sp.add_argument("query")
@@ -705,15 +1398,43 @@ def build_parser():
     sp.add_argument("query")
     sp.add_argument("--limit", type=int, default=5)
 
-    sp = add("cite", cmd_cite, "生成某部经的标准引用格式")
+    sp = add("cite", cmd_cite, "生成标准引用（经号；--line/--urn 走 fojin 给出行首/URN/BibTeX/RIS/CSL）")
+    sp.add_argument("work", nargs="?", default=None)
+    sp.add_argument("--line", default=None, help="CBETA 行首，如 T08n0235_p0749c22（fojin）")
+    sp.add_argument("--urn", default=None, help="fojin URN，如 fojin:cbeta/T0235.1#p0749c22")
+    sp.add_argument("--format", default="plain", choices=["plain", "bibtex", "ris", "csl", "all"],
+                    help="配合 --line/--urn 使用的输出格式")
+
+    sp = add("verify", cmd_verify, "核验引文真伪与出处（fojin 全库逐字 + 本地经库；可核对所给引用或整篇文本）")
+    sp.add_argument("query", nargs="?", default=None)
+    sp.add_argument("--cite", default=None, help="要核对的引用：CBETA 经号（T0235）或行首（T08n0235_p0749c22）或 fojin URN")
+    sp.add_argument("--juan", type=int, default=None, help="要核对的卷号")
+    sp.add_argument("--limit", type=int, default=5, help="最多显示几处命中")
+    sp.add_argument("--file", default=None, help="批量核验文本文件：逐句检查是否在藏经中（默认最多 40 句）")
+    sp.add_argument("--max-sentences", type=int, default=40, help="--file 模式最多检查的句数")
+
+    sp = add("parallels", cmd_parallels, "查某部经某卷的跨藏平行文（汉↔巴↔藏，fojin）")
     sp.add_argument("work")
+    sp.add_argument("--juan", type=int, default=1)
+    sp.add_argument("--limit", type=int, default=10)
+
+    sp = add("commentaries", cmd_commentaries, "查历代注家对某句经文的注疏（fojin 经注对读）")
+    sp.add_argument("query")
+    sp.add_argument("--limit", type=int, default=8)
+
+    sp = add("entity", cmd_entity, "查知识图谱实体（人物/寺院/经典/宗派，fojin）")
+    sp.add_argument("query")
+    sp.add_argument("--limit", type=int, default=8)
 
     add("doctor", cmd_doctor, "环境自检（本地库 / 依赖 / 在线后端）", json_flag=True)
     return p
 
 
 def main():
+    global _NO_CACHE
     args = build_parser().parse_args()
+    if getattr(args, "no_cache", False):
+        _NO_CACHE = True
     args.func(args)
 
 

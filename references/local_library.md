@@ -1,6 +1,23 @@
 # 本地经库说明（~/佛经库）
 
-由 `dazangjing-skill` 工具链从 CBETA 官方 XML P5 生成，`fodian.py` 的 `search / source / read / info` 离线路径直接读取它。
+由 CBETA 官方 XML P5 转换而来，`fodian.py` 的 `source / search / read / info / verify` 离线路径直接读取它。
+
+## 从零搭建
+
+```bash
+# 1) 下载 CBETA xml-p5（约 540MB，解压约 2.0G）与 cbeta_gaiji，并转换 + 生成目录
+python3 ~/.workbuddy-ai/skills/fodian/scripts/build_library.py --download
+# GitHub 直连慢时用镜像：
+python3 ~/.workbuddy-ai/skills/fodian/scripts/build_library.py --download --mirror https://gh-proxy.com/
+
+# 2) 已有 XML、只重新转换：
+python3 ~/.workbuddy-ai/skills/fodian/scripts/build_library.py
+
+# 3) 只重建 catalog.tsv：
+python3 ~/.workbuddy-ai/skills/fodian/scripts/build_library.py --catalog-only
+```
+
+脚本会自动下载、解压、去掉校勘异文/注释/脚注、还原生僻字、去除 `<lb>` 源码换行，并写入 `catalog.tsv`（约 1–2 分钟）。
 
 ## 目录结构
 
@@ -36,4 +53,4 @@ cd ~/佛经库 && python3 scripts/convert.py && python3 scripts/build_catalog.py
 python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py doctor
 ```
 
-注意：`convert.py` 已修好，若从上游重新拉取脚本，需要重新打上上述两个补丁（`fodian/scripts` 不含转换脚本，转换脚本在 `~/佛经库/scripts/` 与 `dazangjing/scripts/`）。
+注意：`scripts/build_library.py` 已内置上述两个修复；若从上游 `dazangjing-skill` 重新拉取 `convert.py`，需要重新打上补丁（`fodian/scripts` 自带 `build_library.py`，不依赖它）。
