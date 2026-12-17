@@ -14,6 +14,8 @@ else
   mkdir -p "$(dirname "$TARGET")"
   rm -rf "$TARGET"
   cp -R "$HERE" "$TARGET"
+  # 从 git clone 安装时，不把版本库与 CI 配置带进技能目录
+  rm -rf "$TARGET/.git" "$TARGET/.github"
   echo "installed -> $TARGET"
 fi
 

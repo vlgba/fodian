@@ -16,7 +16,7 @@
 - `references/fojin_mcp.md`：fojin MCP 端點、欄位與覆蓋邊界。
 - `scripts/data/s2t_phrases.txt`：簡繁詞組例外表（1058 條）。
 - `LICENSE`（MIT）、`requirements.txt`、`CHANGELOG.md` 與 GitHub Actions 回歸工作流。
-- 文件全面改為繁體中文，並將「降級」統一改稱「切換」。
+- 文件全面改為繁體中文，並將「降級」統一改稱「切換」；新增英文說明 `README.en.md`。
 
 ### 變更
 - `fodian.py` 子命令由 11 個增至 15 個；版本號輸出 `fodian 2.0.0`。

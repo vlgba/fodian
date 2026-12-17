@@ -1,5 +1,7 @@
 # fodian — 佛典統一檢索 Skill
 
+**繁體中文** | [English](README.en.md)
+
 > 一個入口，四層後端，統一輸出。默認先本地精確檢索，再聯網補頁碼、核驗與導讀，失敗時自動切換。
 
 `fodian` 是面向漢文大藏經（並延伸至巴利/藏文平行文）的 Agent Skill，適用於 WorkBuddy / Claude Code 等支持 `SKILL.md` 的環境。把「這句話出自哪部經」「是不是偽經」「歷代注疏怎麼講」「心經的藏文平行文是什麼」等需求收斂成一組統一 CLI 子命令，輸出可直接引用的 CBETA 標準格式。
@@ -35,6 +37,16 @@ bash fodian/install.sh                      # 默認裝到 ~/.workbuddy-ai/skill
 
 依賴：Python 3.8+，`pip install requests aiohttp`（僅 CBETA 後端需要；deerpark/fojin 用標準庫 urllib）。
 本地逐字檢索優先用 `rg`，沒有則用 `grep`，都沒有則退回純 Python 遍歷（Windows 可用）。
+
+### 用提示詞一鍵安裝（給 Agent）
+
+任何能 clone 倉庫的 Agent，收到下面這句提示詞就能自行完成安裝：
+
+```
+請幫我安裝 skill：https://github.com/vlgba/fodian
+```
+
+Agent 應執行：clone 倉庫 → `bash fodian/install.sh`（或指定目標目錄）→ 需要時 `pip install -r requirements.txt` → 跑 `python3 scripts/fodian.py doctor` 驗證。本地經庫為可選項，沒有它仍可用線上後端。
 
 ### 本地經庫（可選，但強烈建議）
 
@@ -145,7 +157,8 @@ $F cite --line T08n0235_p0749c22 --format bibtex
 ```
 fodian/
 ├── SKILL.md                      Skill 入口：四後端表、決策樹、輸出規範、切換規則
-├── README.md
+├── README.md                     繁體中文說明
+├── README.en.md                  英文說明
 ├── LICENSE
 ├── install.sh                    安裝腳本
 ├── requirements.txt              Python 依賴（requests、aiohttp）
