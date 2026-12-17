@@ -1,11 +1,11 @@
 ---
 name: fodian
-description: 佛典統一檢索（本地大藏經 + CBETA + deerpark + fojin）。當用戶問佛經原文、某句話出自哪部經、經題/譯者/卷數、某部經講什麼、佛學名相解釋、佛經故事、名句教授、標準 CBETA 引用格式、引文真偽核驗（這句是不是偽經/出處對不對）、跨藏平行文（漢巴藏對照）、歷代注疏怎麼說、佛教人物/寺院/宗派時使用。默認離線本地逐字檢索 5039 部經，聯網時自動補充 CBETA 冊頁欄行頁碼、deerpark 導讀/辭典，以及 fojin 的全庫引文核驗、跨藏平行文、經注對讀與 39 部辭典；網絡不可用自動降級本地。Use for Chinese Buddhist canon / CBETA / Tripitaka / sutra quote source lookup, quote verification, parallels, commentaries, reading, dictionary, citation.
+description: 佛典統一檢索（本地大藏經 + CBETA + deerpark + fojin）。當用戶問佛經原文、某句話出自哪部經、經題/譯者/卷數、某部經講什麼、佛學名相解釋、佛經故事、名句教授、標準 CBETA 引用格式、引文真偽核驗（這句是不是偽經/出處對不對）、跨藏平行文（漢巴藏對照）、歷代注疏怎麼說、佛教人物/寺院/宗派時使用。默認離線本地逐字檢索 5039 部經，聯網時自動補充 CBETA 冊頁欄行頁碼、deerpark 導讀/辭典，以及 fojin 的全庫引文核驗、跨藏平行文、經注對讀與 39 部辭典；網絡不可用時自動切換到本地。Use for Chinese Buddhist canon / CBETA / Tripitaka / sutra quote source lookup, quote verification, parallels, commentaries, reading, dictionary, citation.
 ---
 
 # fodian — 佛典統一檢索
 
-一個入口，四層後端，統一輸出。**默認先本地精確檢索，再聯網補頁碼、核驗與導讀，失敗自動降級。**
+一個入口，四層後端，統一輸出。**默認先本地精確檢索，再聯網補頁碼、核驗與導讀，失敗時自動切換。**
 
 | 後端 | 角色 | 何時用 | 數據 |
 |---|---|---|---|
@@ -56,7 +56,7 @@ description: 佛典統一檢索（本地大藏經 + CBETA + deerpark + fojin）�
 12. **`cite --line` 規則**：輸出 `plain` 或 BibTeX/RIS/CSL 時逐字使用 fojin 返回值，不要自行拼 URL。
 13. 結尾可簡短標注來源（如「來源：本地經庫 + CBETA API + fojin MCP」）。
 
-## 降級規則（腳本已內置，無需手工處理）
+## 切換規則（腳本已內置，無需手工處理）
 
 - `source`：本地逐字命中 → CBETA `find_source` 補頁碼；CBETA 不可用 → 本地出處（無頁碼）；本地未命中 → deerpark 全文檢索（標注未校驗）。
 - `verify`：本地逐字 + fojin 全庫；fojin 不可用 → 只報本地並提示無法全庫核驗。`--file` 模式按句切分（每句 ≥4 漢字），並發 3 路調用 fojin，默認最多 40 句。

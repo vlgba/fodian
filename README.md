@@ -1,6 +1,6 @@
 # fodian — 佛典統一檢索 Skill
 
-> 一個入口，四層後端，統一輸出。默認先本地精確檢索，再聯網補頁碼、核驗與導讀，失敗自動降級。
+> 一個入口，四層後端，統一輸出。默認先本地精確檢索，再聯網補頁碼、核驗與導讀，失敗時自動切換。
 
 `fodian` 是面向漢文大藏經（並延伸至巴利/藏文平行文）的 Agent Skill，適用於 WorkBuddy / Claude Code 等支持 `SKILL.md` 的環境。把「這句話出自哪部經」「是不是偽經」「歷代注疏怎麼講」「心經的藏文平行文是什麼」等需求收斂成一組統一 CLI 子命令，輸出可直接引用的 CBETA 標準格式。
 
@@ -15,14 +15,14 @@
 
 ## 核心特性
 
-- **離線優先**：斷網自動降級到本地經庫；`source` / `search` / `read` / `verify`（本地部分）仍可用。
+- **離線優先**：斷網時自動切換到本地經庫；`source` / `search` / `read` / `verify`（本地部分）仍可用。
 - **逐字校驗**：引文一律來自檢索結果，保持繁體原樣，不改字、不省略、不自動加標點。
 - **引文核驗**：`verify` 同時查本地 5039 部與 fojin 全庫，能區分「引文為真但出處錯」「行號不對」「藏經中不存在」；支持 `--file` 整篇逐句核驗。
 - **跨藏平行文**：`parallels` 查漢↔巴↔藏對齊（心經、維摩詰、法華、小品般若、阿含↔尼柯耶、法句經等）。
 - **經注對讀**：`commentaries` 返回歷代注家對某句經文的注疏，並強制聲明覆蓋邊界。
 - **標準引用**：`cite --line` 直接產出 CBETA 行首、URN、BibTeX / RIS / CSL-JSON。
 - **簡繁通吃**：詞組例外表（1058 條）+ 字表（3882 對，按 CBETA 用字校正）離線轉換，檢索時簡繁兩種寫法合併去重。
-- **多後端降級**：`read` deerpark → 本地 → fojin；`dict` deerpark → fojin；在線請求 7–20 秒超時、429/5xx 自動重試一次。
+- **多後端切換**：`read` deerpark → 本地 → fojin；`dict` deerpark → fojin；在線請求 7–20 秒超時、429/5xx 自動重試一次。
 - **結果緩存**：fojin 成功結果落盤 `~/.cache/fodian/fojin/`（TTL 30 天），重復核驗秒回，斷網命中緩存仍可用；`--no-cache` 或 `FODIAN_NO_CACHE=1` 可強制刷新。
 
 ## 安裝
@@ -129,7 +129,7 @@ $F cite --line T08n0235_p0749c22 --format bibtex
 5. `parallels`：空結果只說「該卷暫無對齊」，不能推斷「此經無平行文」；保留原語言。
 6. 檢索不到就如實說未找到，絕不憑記憶編造引文；區分經文原文與 deerpark 的 AI 導讀。
 
-## 降級規則
+## 切換規則
 
 - `source`：本地逐字 → CBETA `find_source` 補頁碼；CBETA 不可用 → 本地出處（無頁碼）；本地未命中 → deerpark 全文檢索（標注未校驗）。
 - `verify`：本地 + fojin；fojin 不可用 → 只報本地並提示無法全庫核驗。
@@ -144,7 +144,7 @@ $F cite --line T08n0235_p0749c22 --format bibtex
 
 ```
 fodian/
-├── SKILL.md                      Skill 入口：四後端表、決策樹、輸出規範、降級規則
+├── SKILL.md                      Skill 入口：四後端表、決策樹、輸出規範、切換規則
 ├── README.md
 ├── LICENSE
 ├── install.sh                    安裝腳本

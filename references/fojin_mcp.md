@@ -68,4 +68,4 @@
 - 查詢內容（引文、關鍵詞）會發送到 `fojin.ai` / `mcp.fojin.ai`，敏感材料不要發送。
 - 經注數據只覆蓋部分經（目前《金剛般若波羅蜜經》《阿毘達磨俱舍論》），且一部注疏約有一半未被對齊。
 - 核驗語料以漢文（CBETA）為主，不檢索巴利/藏/梵平行文；生僻字異體尚未折疊。
-- 服務不可達時：`verify` 降級為本地檢索；`parallels` / `commentaries` / `entity` 直接報錯退出。
+- 服務不可達時：`verify` 切換為本地檢索；`parallels` / `commentaries` / `entity` 直接報錯退出。
