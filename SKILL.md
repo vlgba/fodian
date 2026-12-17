@@ -10,7 +10,7 @@ description: 佛典统一检索（本地大藏经 + CBETA + deerpark）。当用
 | 后端 | 角色 | 何时用 | 数据 |
 |---|---|---|---|
 | 本地经库 `~/佛经库` | 逐字精确、离线可用 | 所有「找原文 / 找出处 / 搜词」 | CBETA XML P5，5039 部，繁体 |
-| CBETA API `cbdata.dila.edu.tw` | 学术引用（册/页/栏/行） | `source` 在线校验、简繁转换 | CBETA 2025.R3 |
+| CBETA API `cbdata.dila.edu.tw` | 学术引用（册/页/栏/行） | `source` 在线校验、简繁转换 | CBETA 2026.R3 |
 | deerpark.app 公开 API | 经题、元数据、AI 导读、辞典、故事、名句、Markdown 经文 | `info/title/toc/read/dict/story/highlight` | 4303 部 + 衍生内容 |
 
 脚本：`scripts/fodian.py`（依赖：Python 3 + `requests`、`aiohttp`；deerpark 用标准库 urllib）。
@@ -34,7 +34,7 @@ description: 佛典统一检索（本地大藏经 + CBETA + deerpark）。当用
 
 1. **引文必须逐字来自检索结果**，保持繁体原样，不改字、不省略、不自行加标点。用户用简体提问时，先按工具返回的繁体原文检索与引用。
 2. **出处格式**：优先直接使用 `source` 返回的 `citation`（含 CBETA 版本、册、经号、页栏行），例如
-   `《金剛般若波羅蜜經》：「應無所住而生其心」(CBETA 2025.R3, T08, no. 0235, p. 0749c22)`。
+   `《金剛般若波羅蜜經》：「應無所住而生其心」(CBETA 2026.R3, T08, no. 0235, p. 0749c22)`。
    离线时只有《经名》（CBETA T0235），要说明「未联网校验页码」。
 3. **附阅读链接**：`https://deerpark.app/cbeta/{work_id}`（多卷可加 `/{juan}`）。
 4. **区分来源层级**：`【原文】`是经文；`【AI 导读】`、`explanation`、`summary` 是 deerpark 的 AI 生成内容，转述时必须标注「AI 导读/解读」，不得混作经文。

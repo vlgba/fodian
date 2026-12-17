@@ -11,7 +11,7 @@
 | 後端 | 角色 | 何時使用 | 資料規模 |
 |---|---|---|---|
 | 本地經庫 `~/佛经库` | 逐字精確、離線可用 | 所有「找原文 / 找出處 / 搜詞」 | CBETA XML P5，5039 部，繁體 |
-| CBETA API `cbdata.dila.edu.tw` | 學術引用（冊 / 頁 / 欄 / 行） | `source` 線上校驗、簡繁轉換 | CBETA 2025.R3 |
+| CBETA API `cbdata.dila.edu.tw` | 學術引用（冊 / 頁 / 欄 / 行） | `source` 線上校驗、簡繁轉換 | CBETA 2026.R3 |
 | deerpark.app 公開 API | 經題、元資料、AI 導讀、辭典、故事、名句、Markdown 經文 | `info / title / toc / read / dict / story / highlight` | 4303 部 + 衍生內容 |
 
 - **離線優先**：無網路時自動降級到本地經庫，所有功能仍可用（頁碼校驗會標註「未聯網校驗」）。
@@ -112,7 +112,7 @@ python3 scripts/fodian.py cite T0235
 
 1. 引文必須逐字來自檢索結果，保持繁體原樣，不改字、不省略、不自行加標點。
 2. 出處優先採用 `source` 返回的 `citation`，例如：
-   `《金剛般若波羅蜜經》：「應無所住而生其心」(CBETA 2025.R3, T08, no. 0235, p. 0749c22)`。
+   `《金剛般若波羅蜜經》：「應無所住而生其心」(CBETA 2026.R3, T08, no. 0235, p. 0749c22)`。
 3. 附閱讀連結：`https://deerpark.app/cbeta/{work_id}`（多卷可加 `/{juan}`）。
 4. 區分來源層級：`【原文】` 是經文；`【AI 導讀】`、`explanation`、`summary` 屬 deerpark 的 AI 生成內容，轉述時須標註。
 5. 檢索不到就如實說明未找到，可建議換繁體或換關鍵詞，絕不憑記憶編造引文。
@@ -151,7 +151,7 @@ fodian/
 
 ## 資料來源與致謝
 
-- **CBETA 中華電子佛典協會**（<https://cbeta.org>）：大藏經底本與 API，資料版本 2025.R3。
+- **CBETA 中華電子佛典協會**（<https://cbeta.org>）：大藏經底本與 API，資料版本 2026.R3。
 - **deerpark.app**（<https://deerpark.app>）：公開 API、AI 導讀、辭典與閱讀連結。
 - **OpenCC**：簡繁對照表來源。
 

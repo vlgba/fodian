@@ -3,7 +3,7 @@
 **Base URL**: `https://cbdata.dila.edu.tw/stable/`（官方新端点，优先使用）
 **备用 URL**: `https://api.cbetaonline.cn`（旧端点，部分网络可用）
 **API 版本**: 3.6.9
-**资料版本**: 2025.R3
+**资料版本**: 2026.R3
 
 ---
 

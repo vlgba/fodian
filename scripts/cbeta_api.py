@@ -12,7 +12,7 @@ CBETA API 封装脚本
 - 备选 URL 自动切换
 
 API 版本: 3.6.9
-资料版本: 2025.R3
+资料版本: 2026.R3
 
 备选 Base URL（按优先级）：
 1. https://cbdata.dila.edu.tw/stable/  (官方新端点)
@@ -46,7 +46,7 @@ BASE_URLS = [
 # 默认使用第一个
 BASE_URL = BASE_URLS[0]["url"]
 API_PREFIX = BASE_URLS[0]["prefix"]
-CBETA_VERSION = "2025.R3"
+CBETA_VERSION = "2026.R3"
 TIMEOUT = 30
 
 # 简体字检测集合
@@ -917,7 +917,7 @@ class CbetaAPI:
             work=work,
             vol=vol,
             lb=lb,
-            version="2025.R3"
+            version="2026.R3"
         )
 
         return {
@@ -986,7 +986,7 @@ class CbetaAPI:
         except Exception:
             return None
 
-    def _format_citation(self, title: str, keyword: str, work: str, vol: str = "", lb: str = "", version: str = "2025.R3") -> str:
+    def _format_citation(self, title: str, keyword: str, work: str, vol: str = "", lb: str = "", version: str = "2026.R3") -> str:
         """生成标准 CBETA 引用格式."""
         # 册号优先使用传入的 vol（从 work_info 获取）
         # 如果没有传入 vol，则从 work 字串解析（work 格式如 T08n0235 或 T0235）
