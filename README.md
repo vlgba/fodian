@@ -29,8 +29,8 @@
 
 ```bash
 git clone https://github.com/vlgba/fodian.git
-bash fodian/install.sh                      # 默认装到 ~/.workbuddy-ai/skills/fodian
-# 或指定目录：bash fodian/install.sh ~/.claude/skills/fodian
+bash fodian/install.sh                      # 默認裝到 ~/.workbuddy-ai/skills/fodian
+# 或指定目錄：bash fodian/install.sh ~/.claude/skills/fodian
 ```
 
 依賴：Python 3.8+，`pip install requests aiohttp`（僅 CBETA 後端需要；deerpark/fojin 用標準庫 urllib）。
@@ -42,10 +42,10 @@ bash fodian/install.sh                      # 默认装到 ~/.workbuddy-ai/skill
 
 ```
 ~/佛经库/
-├── cbeta-xml/             CBETA 官方 XML P5（约 2.0G）
-├── 经文/                   5039 部干净繁体文本（约 774M）
-├── catalog.tsv            全库总目录（部类/经号/经名/译者/卷数/路径/字数）
-└── 工具/cbeta_gaiji/       生僻字对照表
+├── cbeta-xml/             CBETA 官方 XML P5（約 2.0G）
+├── 经文/                   5039 部乾淨繁體文本（約 774M）
+├── catalog.tsv            全庫總目錄（部類/經號/經名/譯者/卷數/路徑/字數）
+└── 工具/cbeta_gaiji/       生僻字對照表
 ```
 
 ### 自檢
@@ -53,8 +53,8 @@ bash fodian/install.sh                      # 默认装到 ~/.workbuddy-ai/skill
 ```bash
 python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py --version
 python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py doctor
-python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py            # 28 项回归测试（含在线与缓存）
-python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py --offline  # 仅离线/本地（15 项）
+python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py            # 28 項回歸測試（含在線與緩存）
+python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py --offline  # 僅離線/本地（15 項）
 ```
 
 ## 快速開始
@@ -62,36 +62,36 @@ python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py --offline  # 仅离线
 ```bash
 F="python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py"
 
-# 1. 一句话出自哪部经（本地逐字 → CBETA 补页码 → deerpark 链接）
-$F source "应无所住而生其心"
+# 1. 一句話出自哪部經（本地逐字 → CBETA 補頁碼 → deerpark 連結）
+$F source "應無所住而生其心"
 
-# 2. 核验引文真伪与出处（fojin 全库 + 本地）；核对所给引用与行号
+# 2. 核驗引文真偽與出處（fojin 全庫 + 本地）；核對所給引用與行號
 $F verify "應無所住而生其心"
 $F verify "應無所住而生其心" --cite T08n0235_p0749c22
-$F verify --file article.txt            # 整篇逐句核验
+$F verify --file article.txt            # 整篇逐句核驗
 
-# 3. 全文检索（--fojin 同时做全库语义检索）
-$F search "众生皆有佛性" --canon T --limit 8
-$F search "如来藏" --fojin
+# 3. 全文檢索（--fojin 同時做全庫語義檢索）
+$F search "眾生皆有佛性" --canon T --limit 8
+$F search "如來藏" --fojin
 
-# 4. 跨藏平行文 / 历代注疏 / 知识图谱
+# 4. 跨藏平行文 / 歷代注疏 / 知識圖譜
 $F parallels T0251 --limit 5
 $F commentaries "應無所住而生其心" --limit 10
 $F entity "龍樹"
 
-# 5. 阅读与认识一部经
+# 5. 閱讀與認識一部經
 $F read T0235 --juan 1
 $F info T0251
 $F toc T0262
-$F title "心经"
+$F title "心經"
 
-# 6. 辞典 / 故事 / 名句
+# 6. 辭典 / 故事 / 名句
 $F dict "如來藏"            # deerpark 五部
 $F dict "般若" --fojin      # fojin 39 部
 $F story "布施"
 $F highlight "空"
 
-# 7. 标准引用（经号 / 行级 BibTeX / RIS / CSL）
+# 7. 標準引用（經號 / 行級 BibTeX / RIS / CSL）
 $F cite T0235
 $F cite --line T08n0235_p0749c22
 $F cite --line T08n0235_p0749c22 --format bibtex
@@ -144,27 +144,27 @@ $F cite --line T08n0235_p0749c22 --format bibtex
 
 ```
 fodian/
-├── SKILL.md                      Skill 入口：四后端表、决策树、输出规范、降级规则
+├── SKILL.md                      Skill 入口：四後端表、決策樹、輸出規範、降級規則
 ├── README.md
 ├── LICENSE
-├── install.sh                    安装脚本
-├── .github/workflows/selftest.yml  定时回归（push + 每周一，监测 CBETA/deerpark/fojin 变化）
+├── install.sh                    安裝腳本
+├── .github/workflows/selftest.yml  定時回歸（push + 每周一，監測 CBETA/deerpark/fojin 變化）
 ├── references/
-│   ├── canon_codes.md            藏经代码（部类代号）
-│   ├── cbeta_endpoints.md        CBETA API 端点
-│   ├── citation_format.md        标准引用格式
-│   ├── deerpark_endpoints.md     deerpark 全端点
-│   ├── deerpark_recipes.md       deerpark 组合用法
-│   ├── fojin_mcp.md              fojin MCP 9 个工具、字段、覆盖边界
-│   └── local_library.md          本地经库结构、重建与更新
+│   ├── canon_codes.md            藏經代碼（部類代號）
+│   ├── cbeta_endpoints.md        CBETA API 端點
+│   ├── citation_format.md        標準引用格式
+│   ├── deerpark_endpoints.md     deerpark 全端點
+│   ├── deerpark_recipes.md       deerpark 組合用法
+│   ├── fojin_mcp.md              fojin MCP 9 個工具、字段、覆蓋邊界
+│   └── local_library.md          本地經庫結構、重建與更新
 └── scripts/
-    ├── fodian.py                 统一 CLI（15 个子命令）
-    ├── cbeta_api.py              CBETA API 封装（缓存、重试、限流）
-    ├── selftest.py               回归测试（28 项，支持 --offline）
-    ├── build_library.py          从零下载 CBETA XML 建本地经库
+    ├── fodian.py                 統一 CLI（15 個子命令）
+    ├── cbeta_api.py              CBETA API 封裝（緩存、重試、限流）
+    ├── selftest.py               回歸測試（28 項，支持 --offline）
+    ├── build_library.py          從零下載 CBETA XML 建本地經庫
     └── data/
-        ├── s2t.txt               简→繁字表（OpenCC 首候选，按 CBETA 用字校正）
-        └── s2t_phrases.txt       简→繁词组例外表（1058 条，最长匹配）
+        ├── s2t.txt               簡→繁字表（OpenCC 首候選，按 CBETA 用字校正）
+        └── s2t_phrases.txt       簡→繁詞組例外表（1058 條，最長匹配）
 ```
 
 ## 配套技能與 MCP
