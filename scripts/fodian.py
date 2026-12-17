@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """fodian — 佛典统一检索 CLI
 
-四层后端，自动降级：
+四層後端，自動切換：
   1. 本地经库 (~/佛经库, CBETA XML P5, 5039 部) —— 离线逐字精确检索
   2. CBETA API (cbdata.dila.edu.tw)          —— 学术引用（册/页/栏/行）
   3. deerpark.app 公开 API                    —— 经题/元数据/导读/辞典/故事/全文
@@ -1320,9 +1320,9 @@ def cmd_doctor(args):
     except Exception as e:
         checks.append(("Python 依赖 requests/aiohttp", False, str(e)))
     d = dp_json("/api/search/title?q=%E5%BF%83%E7%B6%93&limit=1")
-    checks.append(("deerpark.app", bool(d and d.get("results")), "在线" if d else "不可达（将降级本地）"))
+    checks.append(("deerpark.app", bool(d and d.get("results")), "在線" if d else "不可達（將切換到本地）"))
     api = cbeta()
-    ok, info = False, "不可用（将降级本地引用）"
+    ok, info = False, "不可用（將切換到本地引用）"
     if api:
         try:
             with contextlib.redirect_stdout(io.StringIO()):
@@ -1369,7 +1369,7 @@ def build_parser():
     sp.add_argument("--context", type=int, default=50, help="上下文摘录字数")
     sp.add_argument("--fojin", action="store_true", help="同时查询 fojin 语义检索（在线）")
 
-    sp = add("read", cmd_read, "读取经文（优先 deerpark Markdown，离线降级本地）")
+    sp = add("read", cmd_read, "讀取經文（優先 deerpark Markdown，離線切換到本地）")
     sp.add_argument("work")
     sp.add_argument("--juan", type=int, default=1)
     sp.add_argument("--max-chars", type=int, default=12000)

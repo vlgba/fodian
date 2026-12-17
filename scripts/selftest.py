@@ -84,7 +84,7 @@ def main():
     else:
         print("  [SKIP] 未安装本地经库（~/佛经库），跳过本地检索检查")
 
-    print("\n[4] 离线降级（模拟断网）")
+    print("\n[4] 離線切換（模擬斷網）")
     dead = {"https_proxy": "http://127.0.0.1:9", "http_proxy": "http://127.0.0.1:9",
             "HTTP_PROXY": "http://127.0.0.1:9", "HTTPS_PROXY": "http://127.0.0.1:9",
             "FODIAN_NO_CACHE": "1"}
@@ -140,7 +140,7 @@ def main():
     check("命中缓存时断网仍可返回", bool(d and d.get("verdict") == "exact"),
           f"verdict={d.get('verdict') if d else 'n/a'}")
     rc, d, out, err = run(["--no-cache", "verify", "應無所住而生其心", "--json"], env_extra=dead_nc)
-    check("--no-cache 断网 → 降级为仅本地", bool(d and d.get("verdict") is None),
+    check("--no-cache 斷網 → 切換為僅本地", bool(d and d.get("verdict") is None),
           f"verdict={d.get('verdict') if d else 'n/a'}")
     shutil.rmtree(cache_dir, ignore_errors=True)
 
