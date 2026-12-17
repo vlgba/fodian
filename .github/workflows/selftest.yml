@@ -1,0 +1,37 @@
+name: selftest
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 每週一 00:00 UTC（北京時間 08:00）：跑含線上後端的完整回歸，監測 CBETA / deerpark / fojin 變化
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+jobs:
+  offline:
+    name: 離線回歸（push）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝依賴
+        run: pip install -r requirements.txt
+      - name: 離線自測
+        run: python3 scripts/selftest.py --offline
+
+  online:
+    name: 完整回歸（線上後端）
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝依賴
+        run: pip install -r requirements.txt
+      - name: 完整自測
+        run: python3 scripts/selftest.py
