@@ -148,7 +148,9 @@ fodian/
 ├── README.md
 ├── LICENSE
 ├── install.sh                    安裝腳本
-├── .github/workflows/selftest.yml  定時回歸（push + 每周一，監測 CBETA/deerpark/fojin 變化）
+├── requirements.txt              Python 依賴（requests、aiohttp）
+├── CHANGELOG.md                  版本變更記錄
+├── .github/workflows/selftest.yml  定時回歸（push 跑離線、每週一跑線上，監測 CBETA/deerpark/fojin 變化）
 ├── references/
 │   ├── canon_codes.md            藏經代碼（部類代號）
 │   ├── cbeta_endpoints.md        CBETA API 端點

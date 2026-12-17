@@ -1,0 +1,31 @@
+# 變更記錄
+
+本檔案記錄 fodian 的重要變更。版本號採 [語意化版本](https://semver.org/lang/zh-TW/)，格式參考 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)。
+
+## [2.0.0] — 2026-12-17
+
+### 新增
+- 第四層後端 **fojin MCP**（`mcp.fojin.ai`，免密鑰）：全庫引文核驗、跨藏平行文、經注對讀、知識圖譜、39 部辭典與語義檢索。
+- 新子命令：`verify`（引文真偽與出處核驗，支援 `--cite` 與 `--file` 整篇逐句）、`parallels`（漢↔巴↔藏平行文）、`commentaries`（歷代注疏）、`entity`（人物／寺院／經典／宗派）。
+- `cite --line`／`--urn`：行首級引用，可輸出 BibTeX、RIS、CSL-JSON。
+- `dict --fojin`（39 部辭典）、`search --fojin`（全庫語義檢索）。
+- fojin 結果磁碟快取（`~/.cache/fodian/fojin/`，TTL 30 天，可用 `FODIAN_CACHE_DIR`、`FODIAN_CACHE_TTL`、`FODIAN_NO_CACHE`／`--no-cache` 調整）。
+- `scripts/selftest.py`：回歸測試（完整 28 項；`--offline` 15 項）。
+- `scripts/build_library.py`：從 CBETA 官方 XML P5 從零建本地經庫。
+- `install.sh`：一鍵安裝腳本。
+- `references/fojin_mcp.md`：fojin MCP 端點、欄位與覆蓋邊界。
+- `scripts/data/s2t_phrases.txt`：簡繁詞組例外表（1058 條）。
+- `LICENSE`（MIT）、`requirements.txt`、`CHANGELOG.md` 與 GitHub Actions 回歸工作流。
+- 文件全面改為繁體中文，並將「降級」統一改稱「切換」。
+
+### 變更
+- `fodian.py` 子命令由 11 個增至 15 個；版本號輸出 `fodian 2.0.0`。
+- `read` 新增第三層回退（deerpark → 本地 → fojin）；`dict` 預設 deerpark 五部、`--fojin` 39 部。
+- CBETA 資料版本標示更新為 `2026.R3`。
+
+## [1.0.0] — 2026-12-17
+
+### 新增
+- 初版：三層後端（本地經庫 `~/佛经库` + CBETA API + deerpark.app 公開 API）。
+- 11 個子命令：`source`、`search`、`read`、`info`、`title`、`toc`、`dict`、`story`、`highlight`、`cite`、`doctor`。
+- 離線逐字檢索 5039 部經、簡→繁本地對照表（3882 對）、標準 CBETA 引用格式輸出。
