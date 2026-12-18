@@ -2,6 +2,12 @@
 
 本檔案記錄 fodian 的重要變更。版本號採 [語意化版本](https://semver.org/lang/zh-TW/)，格式參考 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)。
 
+## [Unreleased] — 2026-12-18
+
+### 新增
+- `handbook/佛典深度研究提示詞手冊_三冊合一_v4.4.md`：單卷本提示詞手冊（27 條提示詞、12 條引擎規則、16 項校驗閘門、5 種工作流、地理圖志附錄）；README 與 README.en 補上連結。
+- `install.sh` 安裝時排除 `handbook/`，手冊僅留在倉庫，不進入技能目錄；腳本註解轉為繁體。
+
 ## [2.0.0] — 2026-12-17
 
 ### 新增

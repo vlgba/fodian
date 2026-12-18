@@ -181,6 +181,10 @@ fodian/
         └── s2t_phrases.txt       Simplified→Traditional phrase exceptions (1,058 entries)
 ```
 
+## Research Prompt Handbook
+
+A companion handbook (in Traditional Chinese) is available in [`handbook/`](handbook/佛典深度研究提示詞手冊_三冊合一_v4.4.md): 27 prompts, 12 engine rules, 16 delivery gates, five workflows, and a geographic gazetteer appendix (v4.4, 2026-12-18). It is a repository document and is not installed by `install.sh`.
+
 ## Related Skills & MCP
 
 fodian focuses on "find the text, verify the source, make the citation" and complements the following skills (each installed independently):
