@@ -60,6 +60,10 @@ def main():
     check("normalize_cite 行首→经号", fodian.normalize_cite("T08n0235_p0749c22") == "T0235")
     check("normalize_cite fojin URN 保留",
           fodian.normalize_cite("fojin:cbeta/T0235.1") == "fojin:cbeta/T0235.1")
+    check("異體字表已載入", len(fodian._load_variants()) >= 18,
+          f"{len(fodian._load_variants())} 字")
+    check("異體展開 恆≡恒", fodian.variant_forms("恆河沙") == ["恆河沙", "恒河沙"])
+    check("異體展開 缽≡鉢≡钵", set(fodian.variant_forms("缽")) == {"缽", "鉢", "钵"})
 
     print("\n[2] CLI 基本")
     p = subprocess.run([sys.executable, FODIAN, "--help"], capture_output=True, text=True)
@@ -69,6 +73,8 @@ def main():
     check("15 个子命令都在 --help 中", not missing, f"missing={missing}" if missing else "15/15")
     p = subprocess.run([sys.executable, FODIAN, "--version"], capture_output=True, text=True)
     check("--version 输出版本号", p.stdout.strip().startswith("fodian "), p.stdout.strip())
+    p = subprocess.run([sys.executable, FODIAN, "info", "--help"], capture_output=True, text=True)
+    check("info 支援 --juan/--limit", "--juan" in p.stdout and "--limit" in p.stdout)
 
     has_lib = os.path.isdir(fodian.TXT_DIR) and os.path.isfile(fodian.CATALOG)
 
@@ -131,6 +137,25 @@ def main():
     check("entity 龍樹有结果", bool(d and d.get("count", 0) > 0))
     rc, d, out, err = run(["cite", "--line", "T08n0235_p0749c22", "--json"])
     check("cite --line 返回 BibTeX", bool(d and d.get("bibtex") and "@book" in d["bibtex"]))
+
+    print("\n[5b] deerpark 導讀與異體互通")
+    rc, d, out, err = run(["info", "T0001", "--json"])
+    check("info 有 AI 導讀與逐卷導讀",
+          bool(d and d.get("summary") and d.get("juan_summary_total", 0) > 0),
+          f"juan_total={d.get('juan_summary_total') if d else 'n/a'}")
+    check("info 回傳逐卷導讀內容",
+          bool(d and isinstance(d.get("juan_summaries"), list) and d["juan_summaries"]),
+          f"呈現 {len((d or {}).get('juan_summaries') or [])} 篇")
+    rc, d, out, err = run(["info", "T0001", "--juan", "3", "--json"])
+    js = (d or {}).get("juan_summaries") or []
+    check("info --juan 只回指定卷", bool(js) and all(x.get("juan") == 3 for x in js),
+          f"卷數={[x.get('juan') for x in js]}")
+    rc, d, out, err = run(["dict", "恒河沙", "--json"])
+    check("dict 異體字互通（恒→恆）",
+          bool(d and d.get("entries") and d.get("term")), f"term={(d or {}).get('term')}")
+    rc, d, out, err = run(["dict", "缽", "--json"])
+    check("dict 異體字互通（缽）", bool(d and d.get("entries")),
+          f"term={(d or {}).get('term')}")
 
     print("\n[6] fojin 磁盘缓存")
     n_files = sum(len(fs) for _, _, fs in os.walk(cache_dir))

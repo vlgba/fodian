@@ -10,15 +10,22 @@ on:
 
 jobs:
   offline:
-    name: 離線回歸（push）
+    name: 離線回歸（push, Python ${{ matrix.python }}）
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.10", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
       - name: 安裝依賴
-        run: pip install -r requirements.txt
+        run: |
+          # aiohttp >=3.10 不再支援 Python 3.8，舊版才釘住
+          if [ "${{ matrix.python }}" = "3.8" ]; then pip install "aiohttp<3.10"; fi
+          pip install -r requirements.txt
       - name: 離線自測
         run: python3 scripts/selftest.py --offline
 

@@ -12,7 +12,7 @@
 |---|---|---|---|
 | Local library `~/佛经库` | Exact full-text search, works offline | `source` / `search` / offline `read` | CBETA XML P5, 5,039 texts, Traditional Chinese |
 | CBETA API `cbdata.dila.edu.tw` | Scholarly citation (volume/page/column/line) | `source` online page verification | CBETA 2026.R3 |
-| deerpark.app public API | Titles, metadata, AI guides, dictionaries, stories, highlights, Markdown texts | `info/title/toc/read/dict/story/highlight` | 4,303 works + derived content |
+| deerpark.app public API | Titles, metadata, AI guides, dictionaries, stories, highlights, Markdown texts | `info/title/toc/read/dict/story/highlight` | 4,303 full texts; 4,267 works with AI guides (19,306 guides) |
 | fojin MCP `mcp.fojin.ai` | Whole-corpus quote verification, cross-canon parallels, sutra-commentary alignment, knowledge graph, 39 dictionaries, semantic search | `verify/parallels/commentaries/entity/cite --line/search --fojin/dict --fojin` | 11,600+ texts, 660+ sources, no API key |
 
 ## Key Features
@@ -23,7 +23,7 @@
 - **Cross-canon parallels**: `parallels` finds Chinese ↔ Pali ↔ Tibetan alignments (Heart Sutra, Vimalakirti, Lotus Sutra, Aṣṭasāhasrikā, Āgama ↔ Nikāya, Dhammapada, etc.).
 - **Sutra–commentary reading**: `commentaries` returns classical commentaries on a given sentence and explicitly states coverage limits.
 - **Standard citations**: `cite --line` outputs CBETA line IDs, URNs, and BibTeX / RIS / CSL-JSON.
-- **Simplified & Traditional Chinese**: offline conversion via a 1,058-entry phrase exception table plus a 3,882-pair character table (calibrated to CBETA usage); searches merge and de-duplicate both scripts.
+- **Simplified, Traditional & variant forms**: offline conversion via a 1,058-entry phrase exception table, a 3,882-pair character table (calibrated to CBETA usage), and a variant-character table (20 chars / 8 groups, e.g. 恆≡恒, 缽≡鉢, 於≡于); searches expand and de-duplicate all equivalent forms, matching deerpark's 2026-12 behavior.
 - **Multi-backend switching**: `read` deerpark → local → fojin; `dict` deerpark → fojin; online requests time out after 7–20 s and retry once on 429/5xx.
 - **Result caching**: successful fojin responses are cached in `~/.cache/fodian/fojin/` (30-day TTL); repeat checks return instantly and still work offline from cache; `--no-cache` or `FODIAN_NO_CACHE=1` forces refresh.
 
@@ -122,7 +122,7 @@ Every subcommand supports `--json`. Work IDs may be written `T0235`, `T08n0235`,
 | `commentaries` | Classical commentaries on a sentence | fojin |
 | `entity` | Knowledge graph: people / temples / texts / schools | fojin |
 | `read` | Read a sutra (deerpark → local → fojin) | multi-backend |
-| `info` | Metadata and AI reading guide for a work | deerpark → local |
+| `info` | Metadata, AI guide and per-juan guides for a work (`--juan`/`--limit`) | deerpark → local |
 | `title` | Find work IDs by title / alias / translator | deerpark → local |
 | `toc` | Table of contents (chapters / juan) | deerpark |
 | `dict` | Term dictionary (5 deerpark; 39 with `--fojin`) | deerpark → fojin |
@@ -178,7 +178,8 @@ fodian/
     ├── build_library.py          Build the local library from CBETA XML
     └── data/
         ├── s2t.txt               Simplified→Traditional character table
-        └── s2t_phrases.txt       Simplified→Traditional phrase exceptions (1,058 entries)
+        ├── s2t_phrases.txt       Simplified→Traditional phrase exceptions (1,058 entries)
+        └── variants.txt          Variant-character equivalence groups (20 chars / 8 groups)
 ```
 
 ## Research Prompt Handbook

@@ -213,7 +213,7 @@ def http_get(url, timeout=DEERPARK_TIMEOUT):
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "fodian-skill/1.0",
+            "User-Agent": f"fodian-skill/{VERSION}",
             "Accept": "application/json, text/markdown;q=0.9, text/plain;q=0.8, */*;q=0.5",
         },
     )
@@ -296,7 +296,7 @@ def fojin_call(tool, arguments, timeout=FOJIN_TIMEOUT):
             headers={
                 "Content-Type": "application/json",
                 "Accept": "application/json, text/event-stream",
-                "User-Agent": "fodian-skill/1.1",
+                "User-Agent": f"fodian-skill/{VERSION}",
             },
         )
         try:
@@ -441,10 +441,53 @@ def to_traditional(text):
         return text
 
 
+_VARIANTS = None
+
+
+def _load_variants():
+    """異體字等價群組：char -> 同組其他字。Local, offline."""
+    global _VARIANTS
+    if _VARIANTS is None:
+        groups = []
+        p = os.path.join(SCRIPTS_DIR, "data", "variants.txt")
+        try:
+            with open(p, encoding="utf-8") as f:
+                for line in f:
+                    line = line.split("#", 1)[0].strip()
+                    if line:
+                        chars = line.split()
+                        if len(chars) > 1:
+                            groups.append(set(chars))
+        except Exception:
+            pass
+        m = {}
+        for g in groups:
+            for ch in g:
+                m.setdefault(ch, set()).update(g - {ch})
+        _VARIANTS = m
+    return _VARIANTS
+
+
+def variant_forms(text, cap=32):
+    """把字串中每個異體字展開為所有等價寫法（含原字），限量 cap 防止爆炸。"""
+    vm = _load_variants()
+    forms = [""]
+    for ch in text:
+        opts = [ch] + sorted(vm.get(ch, ()))
+        nxt = [a + b for a in forms for b in opts]
+        if len(nxt) > cap:
+            return forms
+        forms = nxt
+    return list(dict.fromkeys(forms))
+
+
 def search_variants(q, canon=None):
-    """简繁两种写法都搜并合并去重；返回 (trad, used, merged_paths)"""
+    """简繁＋异体写法都搜并合并去重；返回 (trad, used, merged_paths)"""
     trad = to_traditional(q)
-    variants = [trad] if trad == q else [trad, q]
+    # 简/繁两种写法，再各自展开异体；去重且限量
+    variants = list(dict.fromkeys(
+        v for base in ({trad, q}) for v in variant_forms(base)
+    ))
     seen, merged, counts = set(), [], []
     for v in variants:
         hs = local_find(v, canon=canon)
@@ -454,7 +497,7 @@ def search_variants(q, canon=None):
             if rp not in seen:
                 seen.add(rp)
                 merged.append(h)
-    used = next((v for v, n in counts if n), q)
+    used = next((v for v, n in counts if n), trad)
     return trad, used, merged
 
 
@@ -549,24 +592,35 @@ def cmd_source(args):
         warnings.append("CBETA 在线校验不可用，出处由本地经库给出（无册页栏行页码）")
     else:
         # 本地未命中，最后尝试 deerpark 全文检索
+        # 2026-12 起改用 /api/search/fulltext：原典优先排序；这里按 workId 去重，
+        # 避免同一部经的多个 chunk 占满结果（呼应 deerpark 新排序规则）
         term = urllib.parse.quote(used, safe="")
-        res = dp_json(f"/api/v1/fts/works/{term}?limit=5")
-        works = (res or {}).get("works") or []
+        res = dp_json(f"/api/search/fulltext?q={term}&limit=20")
+        raw_hits = (res or {}).get("results") or []
+        works, seen_w = [], set()
+        for h in raw_hits:
+            wid = (h.get("workId") or "").replace("cbeta:", "")
+            if not wid or wid in seen_w:
+                continue
+            seen_w.add(wid)
+            works.append({"id": wid, "title": h.get("title", ""),
+                          "byline": h.get("byline", ""),
+                          "snippet": clip(strip_html(h.get("rawText") or h.get("text") or "")[:400], 300)})
         if works:
             w = works[0]
             primary = {
-                "work_id": w.get("id", ""),
+                "work_id": w["id"],
                 "sid": "",
-                "title": w.get("title", ""),
-                "byline": w.get("byline", ""),
-                "citation": f"《{w.get('title', '')}》（CBETA {w.get('id', '')}）",
+                "title": w["title"],
+                "byline": w["byline"],
+                "citation": f"《{w['title']}》（CBETA {w['id']}）",
                 "lb": "",
-                "link": f"{DEERPARK}/cbeta/{w.get('id', '')}",
+                "link": f"{DEERPARK}/cbeta/{w['id']}",
                 "local_file": None,
-                "snippet": "",
+                "snippet": w["snippet"],
                 "verified_local": False,
             }
-            warnings.append("本地经库未逐字命中，结果来自 deerpark 全文检索（请核对原文）")
+            warnings.append("本地经库未逐字命中，结果来自 deerpark 全文检索（原典优先、已按经去重，请核对原文）")
         else:
             warnings.append("未找到出处")
 
@@ -696,6 +750,13 @@ def cmd_info(args):
     work = normalize_work_id(args.work)
     d = dp_json(f"/api/v1/work/{urllib.parse.quote(work, safe='')}")
     if d and not d.get("error"):
+        # deerpark 2026-12 起絕大多數經有逐卷導讀（juanSummaries）；依 --juan 過濾、--limit 限量
+        js = d.get("juanSummaries") or []
+        if isinstance(js, list) and getattr(args, "juan", None):
+            js = [x for x in js if x.get("juan") == args.juan]
+        limit = getattr(args, "limit", 20)
+        if isinstance(js, list) and limit:
+            js = js[:limit]
         res = {
             "work": work, "source": "deerpark.app",
             "title": d.get("title"), "alias": d.get("alias"), "byline": d.get("byline"),
@@ -703,6 +764,8 @@ def cmd_info(args):
             "juans": d.get("juans") or d.get("juans_count"),
             "chars": d.get("chars"), "hosted": d.get("hosted", True),
             "summary": d.get("summary"),
+            "juan_summaries": js,
+            "juan_summary_total": len(d.get("juanSummaries") or []),
             "link": (d.get("urls") or {}).get("read", f"{DEERPARK}/cbeta/{work}"),
         }
         lines = [
@@ -715,6 +778,16 @@ def cmd_info(args):
             lines.append("【提示】deerpark 未收录全文，仅有目录信息")
         if res.get("summary"):
             lines.append("【AI 导读】" + strip_html(res["summary"]))
+        total = res["juan_summary_total"]
+        if total:
+            scope = f"（卷 {args.juan}）" if getattr(args, "juan", None) else ""
+            lines.append(f"【AI 逐卷导读】{total} 篇{scope}，呈现 {len(js)} 篇：")
+            for x in js:
+                jn = x.get("juan")
+                txt = strip_html(x.get("summary", ""))
+                lines.append(f"  卷 {jn}：{clip(txt, 300)}")
+            if total > len(js):
+                lines.append(f"  …其余 {total - len(js)} 篇用 --juan N 或 --limit 调整")
         emit(res, args.json, lines)
         return
     row = local_file_for_work(work)
@@ -1374,8 +1447,10 @@ def build_parser():
     sp.add_argument("--juan", type=int, default=1)
     sp.add_argument("--max-chars", type=int, default=12000)
 
-    sp = add("info", cmd_info, "一部经的元数据与 AI 导读")
+    sp = add("info", cmd_info, "一部经的元数据与 AI 导读（含逐卷导读）")
     sp.add_argument("work")
+    sp.add_argument("--juan", type=int, default=None, help="只看指定卷的逐卷导读")
+    sp.add_argument("--limit", type=int, default=20, help="逐卷导读最多呈现几篇（默认 20）")
 
     sp = add("title", cmd_title, "按经题/别名/译者搜经号")
     sp.add_argument("query")

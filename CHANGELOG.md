@@ -8,10 +8,14 @@
 - 配套手冊更名為《佛典深度研究提示詞參考》，`handbook/` 內檔案改為 `佛典深度研究提示詞參考_v4.5.md`（v4.4 舊名已移除）。
 - v4.5 卷首宗旨表述濃縮為「深入經藏智慧如海」，增列願景「中華文化全景呈現」；內容仍為 27 條提示詞、12 條引擎規則、16 項校驗閘門、5 種工作流、地理圖志附錄。
 - README.md／README.en.md／CHANGELOG.md 的連結與說明同步更新。
+- 因應 deerpark.app 2026-12 更新：`info` 改用新增的逐卷導讀 `juanSummaries`（4,267 部／19,306 篇），新增 `--juan`／`--limit`；`source` 全文回退由 `/api/v1/fts/works` 改用 `/api/search/fulltext`（原典優先排序），並按 workId 去重避免同經佔滿結果；deerpark 後端規模說明更新為「4,303 部全文、4,267 部導讀」。
+- `deerpark_endpoints.md` 修正文件與實測的落差：dict 的 `suggest`／`lookup` 已做簡繁＋異體互通（非舊文件的「精確匹配、不轉換」）；全文檢索同；並註明 deerpark 的 `source.version` 仍回傳 `CBETA 2026.R2`（上游較慢），與 fodian 引用一律用 `2026.R3` 不可混用。
 
 ### 新增
 - `install.sh` 安裝時排除 `handbook/`，手冊僅留在倉庫，不進入技能目錄；腳本註解轉為繁體。
 - `references/canon_codes.md` 換用 CBETA 官方《經文格式說明》完整藏經代碼表：41 個代碼，逐項列出典籍中英全名、略稱／別稱、校勘略符與紙本資訊，並收錄【CB】與 `-CB` 略符規則；修正舊表代碼對應錯誤（如 `P` 實為永樂北藏），使用示例改為本技能實際 CLI 語法。
+- `scripts/data/variants.txt`：異體字等價表（20 字／8 組，如 恆≡恒、缽≡鉢≡钵、於≡于、祇≡祗≡衹），與 deerpark 2026-12 的互通行為對齊；`search_variants` 把簡、繁兩寫法再各自展開異體、多路檢索後合併去重（上限 32 種），離線查「恆河沙」與「恒河沙」、查「缽」與「鉢」召回一致。
+- `selftest.py` 補 deerpark 回歸：異體展開、`info` 導讀與逐卷導讀（`--juan` 過濾）、`dict` 異體互通；CI 離線矩陣擴為 Python 3.8／3.10／3.12（3.8 釘住 `aiohttp<3.10`）。User-Agent 版本字樣統一由 `VERSION` 派生。
 
 ## [2.0.0] — 2026-12-17
 

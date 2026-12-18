@@ -11,7 +11,7 @@ description: 佛典統一檢索（本地大藏經 + CBETA + deerpark + fojin）�
 |---|---|---|---|
 | 本地經庫 `~/佛经库` | 逐字精確、離線可用 | 所有「找原文 / 找出處 / 搜詞」 | CBETA XML P5，5039 部，繁體 |
 | CBETA API `cbdata.dila.edu.tw` | 學術引用（冊/頁/欄/行） | `source` 在線校驗、簡繁轉換 | CBETA 2026.R3 |
-| deerpark.app 公開 API | 經題、元數據、AI 導讀、辭典、故事、名句、Markdown 經文 | `info/title/toc/read/dict/story/highlight` | 4303 部 + 衍生內容 |
+| deerpark.app 公開 API | 經題、元數據、AI 導讀、辭典、故事、名句、Markdown 經文 | `info/title/toc/read/dict/story/highlight` | 4,303 部全文；4,267 部導讀（19,306 篇） |
 | fojin MCP `mcp.fojin.ai` | 全庫引文核驗、跨藏平行文、經注對讀、知識圖譜、39 部辭典、語義檢索 | `verify/parallels/commentaries/entity/dict --fojin/search --fojin` | 11,600+ 文本，660+ 源，免密鑰 |
 
 腳本：`scripts/fodian.py`（依賴：Python 3 + `requests`、`aiohttp`；deerpark/fojin 用標準庫 urllib）。
@@ -23,7 +23,7 @@ description: 佛典統一檢索（本地大藏經 + CBETA + deerpark + fojin）�
 2. **這句話是真的嗎 / 出處對不對 / 是不是偽經** → `verify "<句子>" [--cite T0235] [--juan 1]`（fojin 全庫逐字 + 本地經庫；`--cite` 也接受行首 `T08n0235_p0749c22`，會自動歸一化為經號；引文為真但出處錯會明確指出）；**整篇文章逐句核驗** → `verify --file article.txt [--max-sentences 40]`
 3. **主題/關鍵詞檢索** → `search "<詞>" [--canon T] [--limit 8]`；加 `--fojin` 同時做全庫語義檢索（「哪部經講到…」）
 4. **讀經文** → `read T0235 [--juan 1] [--max-chars 12000]`（deerpark Markdown，斷網讀本地）
-5. **認識一部經** → `info T0235`（經名/譯者/卷數/字數/AI 導讀）→ `toc T0235`（品目）
+5. **認識一部經** → `info T0235`（經名/譯者/卷數/字數/AI 導讀＋逐卷導讀）→ `toc T0235`（品目）。只看某卷導讀：`info T0001 --juan 3`；控制呈現篇數：`--limit 20`。逐卷導讀同屬 AI 生成，須標「AI 導讀」。
 6. **知道經名找經號** → `title "金剛經"`（支持簡體、拼音縮寫 `jgj`）
 7. **解釋佛教名相** → `dict "如來藏"`（deerpark 五部）；`dict "如來藏" --fojin`（fojin 39 部辭典，條目更多）
 8. **找故事 / 名句** → `story "布施"` / `highlight "空"`
@@ -58,7 +58,7 @@ description: 佛典統一檢索（本地大藏經 + CBETA + deerpark + fojin）�
 
 ## 切換規則（腳本已內置，無需手工處理）
 
-- `source`：本地逐字命中 → CBETA `find_source` 補頁碼；CBETA 不可用 → 本地出處（無頁碼）；本地未命中 → deerpark 全文檢索（標注未校驗）。
+- `source`：本地逐字命中 → CBETA `find_source` 補頁碼；CBETA 不可用 → 本地出處（無頁碼）；本地未命中 → deerpark 全文檢索 `/api/search/fulltext`（原典優先排序、按經號去重，標注未校驗）。
 - `verify`：本地逐字 + fojin 全庫；fojin 不可用 → 只報本地並提示無法全庫核驗。`--file` 模式按句切分（每句 ≥4 漢字），並發 3 路調用 fojin，默認最多 40 句。
 - `read`：deerpark Markdown 優先 → 失敗讀本地 `经文/` 文件 → 仍無則用 fojin `read_passage`。
 - `info/title/toc`：deerpark 優先 → 失敗用本地 `catalog.tsv` 兜底。
@@ -69,7 +69,8 @@ description: 佛典統一檢索（本地大藏經 + CBETA + deerpark + fojin）�
 - fojin 成功結果寫入本地磁盤緩存 `~/.cache/fodian/fojin/`（默認 TTL 30 天）：同一引文/查詢第二次直接秒回，**斷網時命中緩存仍可返回**。需要最新結果時加全局參數 `--no-cache`（寫在子命令前，如 `fodian.py --no-cache verify ...`）或設 `FODIAN_NO_CACHE=1`；可用 `FODIAN_CACHE_DIR`、`FODIAN_CACHE_TTL`（秒）調整。
 - 本地庫位置可用環境變量 `CBETA_HOME` 覆蓋（默認 `~/佛经库`）；fojin MCP 地址可用 `FOJIN_MCP_URL` 覆蓋（默認 `https://mcp.fojin.ai/mcp`）。
 - 本地逐字檢索優先 `rg`，其次 `grep`，都不可用時退回純 Python 遍歷（Windows 可用）。
-- 簡→繁轉換：詞組例外表 `scripts/data/s2t_phrases.txt`（1058 條，最長匹配，修正「云何→雲何」「迴向→迴向」等）+ 字表 `scripts/data/s2t.txt`（3882 對，按 CBETA 用字校正 眾→眾、為→為、偽→偽），離線可用；表缺失時才退回 CBETA `sc2tc`。檢索時簡繁兩種寫法都搜並合併去重。
+- 簡→繁轉換：詞組例外表 `scripts/data/s2t_phrases.txt`（1058 條，最長匹配，修正「云何→雲何」「迴向→迴向」等）+ 字表 `scripts/data/s2t.txt`（3882 對，按 CBETA 用字校正 眾→眾、為→為、偽→偽），離線可用；表缺失時才退回 CBETA `sc2tc`。
+- 異體字互通：`scripts/data/variants.txt`（20 字／8 組，如 恆≡恒、缽≡鉢≡钵、於≡于、祇≡祗≡衹）。`search_variants` 會把簡、繁兩寫法再各自展開異體，多路檢索後合併去重（上限 32 種寫法），與 deerpark 2026-12 的互通行為對齊。因此查「恆河沙」與「恒河沙」、查「缽」與「鉢」本地召回一致。
 
 ## 參考文件
 

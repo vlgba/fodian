@@ -87,8 +87,8 @@ Base URL：`https://deerpark.app`。線上文件：https://deerpark.app/apidocs
   }
 }
 ```
-- `summary` / `juanSummaries` 是 deerpark 的 AI 導讀，可能為 `null` / `[]`。
-- `source` 是經文的來源版本：`version` 為本站所依據的 CBETA 發行版，`juans[].updated` 為該卷在 CBETA 的最後校訂日期。引用經文時可一併註明版本。
+- `summary` / `juanSummaries` 是 deerpark 的 AI 導讀，可能為 `null` / `[]`。**2026-12 起導讀大幅補全**：有導讀的經由 211 部增至 4,267 部（近全藏），共 19,306 篇；原有 4,280 篇亦經重新校對改正事實錯誤。`juanSummaries` 為逐卷導讀（每篇 `{ "juan": n, "summary": "..." }`），`fodian info [--juan N] [--limit M]` 會呈現。導讀為 AI 生成，引用時須標「AI 導讀」，不得當經文。
+- `source` 是經文的來源版本：`version` 為本站所依據的 CBETA 發行版，`juans[].updated` 為該卷在 CBETA 的最後校訂日期。**注意**：deerpark 的 `source.version` 截至本次實測仍標 `CBETA 2026.R2`（上游更新較慢），而 fodian 自己的 `citation` 一律用 `2026.R3`；兩者不可混用，引用以 fodian 輸出為準。此處範例保留 deerpark 回傳原值。
 - 未收錄全文的作品（乾隆藏 L、印順著作 Y 等）回 `200` 且 `hosted: false`：
 
 ```json
@@ -159,7 +159,7 @@ Markdown 純文字。結構：
 
 ## 全文檢索（走資料庫）
 
-三個端點都會：簡體 → 繁體、去除標點、BM25 檢索（單字改用子串匹配，較慢）。
+三個端點都會：**簡繁＋異體字互通**（2026-12 更新；如 恆河沙＝恒河沙、鉢＝缽、于＝於）、去除標點、BM25 檢索（單字改用子串匹配，較慢）。2026-12 另調整排序：大正藏經律論等原典優先，同一部經不再佔滿整頁。
 
 ### `GET /api/v1/fts/works/{term}?limit={≤100}&page={n}`
 
@@ -225,11 +225,11 @@ Markdown 純文字。結構：
 
 ### `GET /api/v1/dict/suggest/{term}` → `string[]`
 
-前綴/包含匹配的候選詞，最多 50，簡體自動轉繁體。
+前綴/包含匹配的候選詞，最多 50；2026-12 起簡繁與異體字互通（實測「于」與「於」、「鉢」與「缽」回傳同一組候選詞）。
 
 ### `GET /api/v1/dict/lookup/{term}`
 
-精確匹配（區分繁簡、不做轉換）。找不到回 `404 {"error":"Word not found"}`。
+**2026-12 起簡繁與異體字互通**：實測 `lookup("恒河沙")`／`lookup("恆河沙")`、`("缽")`／`("鉢")`、`("於一切法得自在轉")`／`("于一切法得自在转")` 皆回傳條目（`word` 保留查詢時的寫法）。找不到回 `404 {"error":"Word not found"}`。
 
 ```json
 {

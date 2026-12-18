@@ -12,7 +12,7 @@
 |---|---|---|---|
 | 本地經庫 `~/佛经库` | 逐字精確、離線可用 | `source` / `search` / 離線 `read` | CBETA XML P5，5039 部，繁體 |
 | CBETA API `cbdata.dila.edu.tw` | 學術引用（冊/頁/欄/行） | `source` 在線校驗頁碼 | CBETA 2026.R3 |
-| deerpark.app 公開 API | 經題、元數據、AI 導讀、辭典、故事、名句、Markdown 經文 | `info/title/toc/read/dict/story/highlight` | 4303 部 + 衍生內容 |
+| deerpark.app 公開 API | 經題、元數據、AI 導讀、辭典、故事、名句、Markdown 經文 | `info/title/toc/read/dict/story/highlight` | 4,303 部全文；4,267 部導讀（19,306 篇） |
 | fojin MCP `mcp.fojin.ai` | 全庫引文核驗、跨藏平行文、經注對讀、知識圖譜、39 部辭典、語義檢索 | `verify/parallels/commentaries/entity/cite --line/search --fojin/dict --fojin` | 11,600+ 文本，660+ 源，免密鑰 |
 
 ## 核心特性
@@ -23,7 +23,7 @@
 - **跨藏平行文**：`parallels` 查漢↔巴↔藏對齊（心經、維摩詰、法華、小品般若、阿含↔尼柯耶、法句經等）。
 - **經注對讀**：`commentaries` 返回歷代注家對某句經文的注疏，並強制聲明覆蓋邊界。
 - **標準引用**：`cite --line` 直接產出 CBETA 行首、URN、BibTeX / RIS / CSL-JSON。
-- **簡繁通吃**：詞組例外表（1058 條）+ 字表（3882 對，按 CBETA 用字校正）離線轉換，檢索時簡繁兩種寫法合併去重。
+- **簡繁＋異體通吃**：詞組例外表（1058 條）+ 字表（3882 對，按 CBETA 用字校正）+ 異體字表（20 字／8 組，如 恆≡恒、缽≡鉢、於≡于）離線轉換，檢索時所有等價寫法合併去重，與 deerpark 2026-12 的互通行為對齊。
 - **多後端切換**：`read` deerpark → 本地 → fojin；`dict` deerpark → fojin；在線請求 7–20 秒超時、429/5xx 自動重試一次。
 - **結果緩存**：fojin 成功結果落盤 `~/.cache/fodian/fojin/`（TTL 30 天），重復核驗秒回，斷網命中緩存仍可用；`--no-cache` 或 `FODIAN_NO_CACHE=1` 可強制刷新。
 
@@ -122,7 +122,7 @@ $F cite --line T08n0235_p0749c22 --format bibtex
 | `commentaries` | 歷代注家對某句經文的注疏 | fojin |
 | `entity` | 知識圖譜：人物/寺院/經典/宗派 | fojin |
 | `read` | 讀經文（deerpark → 本地 → fojin） | 多後端 |
-| `info` | 一部經的元數據與 AI 導讀 | deerpark → 本地 |
+| `info` | 一部經的元數據與 AI 導讀＋逐卷導讀（`--juan`/`--limit`） | deerpark → 本地 |
 | `title` | 按經題/別名/譯者搜經號 | deerpark → 本地 |
 | `toc` | 目錄（品/卷） | deerpark |
 | `dict` | 名相辭典（五部；`--fojin` 39 部） | deerpark → fojin |
@@ -181,7 +181,8 @@ fodian/
     ├── build_library.py          從零下載 CBETA XML 建本地經庫
     └── data/
         ├── s2t.txt               簡→繁字表（OpenCC 首候選，按 CBETA 用字校正）
-        └── s2t_phrases.txt       簡→繁詞組例外表（1058 條，最長匹配）
+        ├── s2t_phrases.txt       簡→繁詞組例外表（1058 條，最長匹配）
+        └── variants.txt          異體字等價表（20 字／8 組，與 deerpark 互通對齊）
 ```
 
 ## 佛典深度研究提示詞手冊
