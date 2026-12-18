@@ -15,7 +15,7 @@ description: 佛典統一檢索（本地大藏經 + CBETA + deerpark + fojin）�
 | fojin MCP `mcp.fojin.ai` | 全庫引文核驗、跨藏平行文、經注對讀、知識圖譜、39 部辭典、語義檢索 | `verify/parallels/commentaries/entity/dict --fojin/search --fojin` | 11,600+ 文本，660+ 源，免密鑰 |
 
 腳本：`scripts/fodian.py`（依賴：Python 3 + `requests`、`aiohttp`；deerpark/fojin 用標準庫 urllib）。
-路徑均可用絕對路徑 `python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py ...`。
+安裝路徑由 `install.sh` 動態判定：優先 `~/.workbuddy/skills/fodian`，舊 `~/.workbuddy-ai/skills/fodian` 僅作向後相容；亦可用 `FODIAN_HOME` 指定。指令可用絕對路徑 `python3 "<安裝目錄>/scripts/fodian.py" ...`；安裝目錄可用 `bash "<安裝目錄>/install.sh" --print-target` 或 README 的動態定位片段取得。
 
 ## 決策樹：先跑什麼
 

@@ -2,19 +2,25 @@
 
 由 CBETA 官方 XML P5 轉換而來，`fodian.py` 的 `source / search / read / info / verify` 離線路徑直接讀取它。
 
+下列 `$D` 為動態解析的 fodian 安裝目錄（可用 `FODIAN_HOME` 指定；新路徑優先、舊路徑相容）：
+
+```bash
+D="$(for d in "${FODIAN_HOME:-}" "$HOME/.workbuddy/skills/fodian" "$HOME/.workbuddy-ai/skills/fodian"; do [ -n "$d" ] && [ -f "$d/scripts/fodian.py" ] && { printf '%s' "$d"; break; }; done)"
+```
+
 ## 從零搭建
 
 ```bash
 # 1) 下載 CBETA xml-p5（約 540MB，解壓約 2.0G）與 cbeta_gaiji，並轉換 + 生成目錄
-python3 ~/.workbuddy-ai/skills/fodian/scripts/build_library.py --download
+python3 "$D/scripts/build_library.py" --download
 # GitHub 直連慢時用鏡像：
-python3 ~/.workbuddy-ai/skills/fodian/scripts/build_library.py --download --mirror https://gh-proxy.com/
+python3 "$D/scripts/build_library.py" --download --mirror https://gh-proxy.com/
 
 # 2) 已有 XML、只重新轉換：
-python3 ~/.workbuddy-ai/skills/fodian/scripts/build_library.py
+python3 "$D/scripts/build_library.py"
 
 # 3) 只重建 catalog.tsv：
-python3 ~/.workbuddy-ai/skills/fodian/scripts/build_library.py --catalog-only
+python3 "$D/scripts/build_library.py" --catalog-only
 ```
 
 腳本會自動下載、解壓、去掉校勘異文/注釋/腳注、還原生僻字、去除 `<lb>` 源碼換行，並寫入 `catalog.tsv`（約 1–2 分鍾）。
@@ -50,7 +56,7 @@ cd ~/佛经库/cbeta-xml && git pull
 cd ~/佛经库 && python3 scripts/convert.py && python3 scripts/build_catalog.py
 
 # 自檢
-python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py doctor
+python3 "$D/scripts/fodian.py" doctor
 ```
 
 注意：`scripts/build_library.py` 已內置上述兩個修復；若從上游 `dazangjing-skill` 重新拉取 `convert.py`，需要重新打上補丁（`fodian/scripts` 自帶 `build_library.py`，不依賴它）。

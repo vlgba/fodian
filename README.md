@@ -31,9 +31,11 @@
 
 ```bash
 git clone https://github.com/vlgba/fodian.git
-bash fodian/install.sh                      # 默認裝到 ~/.workbuddy-ai/skills/fodian
+bash fodian/install.sh                      # 動態判定：優先裝到 ~/.workbuddy/skills/fodian
 # 或指定目錄：bash fodian/install.sh ~/.claude/skills/fodian
 ```
+
+安裝目錄由腳本動態判定：優先 `~/.workbuddy/skills/fodian`（WorkBuddy 現行路徑），僅當該 `skills` 目錄不存在時才退回舊版 `~/.workbuddy-ai/skills/fodian`。可用 `bash fodian/install.sh --print-target` 查看解析結果，或設 `FODIAN_HOME=/你的/路徑` 明確指定。
 
 依賴：Python 3.8+，`pip install requests aiohttp`（僅 CBETA 後端需要；deerpark/fojin 用標準庫 urllib）。
 本地逐字檢索優先用 `rg`，沒有則用 `grep`，都沒有則退回純 Python 遍歷（Windows 可用）。
@@ -63,16 +65,19 @@ Agent 應執行：clone 倉庫 → `bash fodian/install.sh`（或指定目標目
 ### 自檢
 
 ```bash
-python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py --version
-python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py doctor
-python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py            # 37 項回歸測試（含在線、deerpark 導讀與緩存）
-python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py --offline  # 僅離線/本地（19 項）
+# 動態定位安裝目錄（可用 FODIAN_HOME 指定；新路徑優先、舊路徑相容）
+D="$(for d in "${FODIAN_HOME:-}" "$HOME/.workbuddy/skills/fodian" "$HOME/.workbuddy-ai/skills/fodian"; do [ -n "$d" ] && [ -f "$d/scripts/fodian.py" ] && { printf '%s' "$d"; break; }; done)"
+python3 "$D/scripts/fodian.py" --version
+python3 "$D/scripts/fodian.py" doctor
+python3 "$D/scripts/selftest.py"            # 40 項回歸測試（含在線、deerpark 導讀與緩存）
+python3 "$D/scripts/selftest.py" --offline  # 僅離線/本地（22 項）
 ```
 
 ## 快速開始
 
 ```bash
-F="python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py"
+# D 為上節動態解析出的安裝目錄；若跳過上節，先執行該節的 D="..." 一行
+F="python3 $D/scripts/fodian.py"
 
 # 1. 一句話出自哪部經（本地逐字 → CBETA 補頁碼 → deerpark 連結）
 $F source "應無所住而生其心"
@@ -177,7 +182,7 @@ fodian/
 └── scripts/
     ├── fodian.py                 統一 CLI（15 個子命令）
     ├── cbeta_api.py              CBETA API 封裝（緩存、重試、限流）
-    ├── selftest.py               回歸測試（37 項，支援 --offline 19 項）
+    ├── selftest.py               回歸測試（40 項，支援 --offline 22 項）
     ├── build_library.py          從零下載 CBETA XML 建本地經庫
     └── data/
         ├── s2t.txt               簡→繁字表（OpenCC 首候選，按 CBETA 用字校正）

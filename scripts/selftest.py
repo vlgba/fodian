@@ -73,6 +73,16 @@ def main():
     check("15 个子命令都在 --help 中", not missing, f"missing={missing}" if missing else "15/15")
     p = subprocess.run([sys.executable, FODIAN, "--version"], capture_output=True, text=True)
     check("--version 输出版本号", p.stdout.strip().startswith("fodian "), p.stdout.strip())
+    installer = os.path.join(os.path.dirname(HERE), "install.sh")
+    p = subprocess.run(["bash", installer, "--print-target"], capture_output=True, text=True)
+    check("install.sh 動態解析目標目錄",
+          p.returncode == 0 and p.stdout.strip().endswith("/skills/fodian"), p.stdout.strip())
+    p = subprocess.run(["bash", installer, "--print-target", "/tmp/fodian-target"],
+                       capture_output=True, text=True)
+    check("install.sh 支援明確指定目標", p.stdout.strip() == "/tmp/fodian-target", p.stdout.strip())
+    p = subprocess.run(["bash", installer, "--print-target"], capture_output=True, text=True,
+                       env=dict(os.environ, FODIAN_HOME="/tmp/fodian-env"))
+    check("install.sh 支援 FODIAN_HOME", p.stdout.strip() == "/tmp/fodian-env", p.stdout.strip())
     p = subprocess.run([sys.executable, FODIAN, "info", "--help"], capture_output=True, text=True)
     check("info 支援 --juan/--limit", "--juan" in p.stdout and "--limit" in p.stdout)
 

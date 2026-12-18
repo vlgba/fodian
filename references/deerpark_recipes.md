@@ -77,7 +77,7 @@ curl -s "https://deerpark.app/api/v1/text/T0262/7" > /tmp/T0262-7.md
 ```bash
 # 先看辭典有哪些相關詞條
 curl -s "https://deerpark.app/api/v1/dict/suggest/阿賴耶識" | jq -r '.[]' | head
-# 精確查（用 suggest 回來的繁體詞形）
+# 查釋義（整詞匹配，簡繁、異體互通）
 curl -s "https://deerpark.app/api/v1/dict/lookup/阿賴耶識" | jq -r '.data[] | "【\(.dict)】\(.expl | gsub("<[^>]*>"; ""))"'
 
 # 想看經論原文怎麼用這個詞：
@@ -146,5 +146,5 @@ curl -s -o /dev/null -w '%{redirect_url}\n' "https://deerpark.app/api/v1/downloa
 
 ## 10. 用戶用簡體提問
 
-所有搜索端點都會自動簡→繁（`金刚经` → `金剛經`；`应无所住` → `應無所住`），唯一例外是 `dict/lookup`（先過 `dict/suggest`）。
+所有搜索端點（含辭典）都簡繁互通（`金刚经` → `金剛經`；`应无所住` → `應無所住`），常見異體字也互通（`恒`/`恆`、`钵`/`缽`/`鉢`、`于`/`於`）。
 回覆時引文保持繁體原文，解說可用用戶的語言。

@@ -31,9 +31,11 @@
 
 ```bash
 git clone https://github.com/vlgba/fodian.git
-bash fodian/install.sh                      # default target: ~/.workbuddy-ai/skills/fodian
+bash fodian/install.sh                      # auto-detected target: ~/.workbuddy/skills/fodian
 # or specify a directory: bash fodian/install.sh ~/.claude/skills/fodian
 ```
+
+The install target is resolved dynamically: `~/.workbuddy/skills/fodian` is preferred (current WorkBuddy path); the legacy `~/.workbuddy-ai/skills/fodian` is used only when that `skills` directory does not exist. Run `bash fodian/install.sh --print-target` to see the resolved path, or set `FODIAN_HOME=/your/path` to override.
 
 Dependencies: Python 3.8+, `pip install requests aiohttp` (only needed by the CBETA backend; deerpark/fojin use the standard library `urllib`).
 Local full-text search prefers `rg`, falls back to `grep`, then to a pure-Python scan (works on Windows).
@@ -63,16 +65,19 @@ Default path `~/佛经库`, overridable with the `CBETA_HOME` environment variab
 ### Self-check
 
 ```bash
-python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py --version
-python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py doctor
-python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py            # 37 regression tests (online, deerpark guides + cache)
-python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py --offline  # offline/local only (19 tests)
+# Resolve the install directory dynamically (override with FODIAN_HOME; new path first)
+D="$(for d in "${FODIAN_HOME:-}" "$HOME/.workbuddy/skills/fodian" "$HOME/.workbuddy-ai/skills/fodian"; do [ -n "$d" ] && [ -f "$d/scripts/fodian.py" ] && { printf '%s' "$d"; break; }; done)"
+python3 "$D/scripts/fodian.py" --version
+python3 "$D/scripts/fodian.py" doctor
+python3 "$D/scripts/selftest.py"            # 40 regression tests (online, deerpark guides + cache)
+python3 "$D/scripts/selftest.py" --offline  # offline/local only (22 tests)
 ```
 
 ## Quick Start
 
 ```bash
-F="python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py"
+# D is the directory resolved in the previous section; run that D="..." line first if skipped
+F="python3 $D/scripts/fodian.py"
 
 # 1. Which sutra contains this sentence (local exact → CBETA page ref → deerpark link)
 $F source "應無所住而生其心"
@@ -174,7 +179,7 @@ fodian/
 └── scripts/
     ├── fodian.py                 Unified CLI (15 subcommands)
     ├── cbeta_api.py              CBETA API wrapper (cache, retry, rate limit)
-    ├── selftest.py               Regression tests (37; --offline runs 19)
+    ├── selftest.py               Regression tests (40; --offline runs 22)
     ├── build_library.py          Build the local library from CBETA XML
     └── data/
         ├── s2t.txt               Simplified→Traditional character table
