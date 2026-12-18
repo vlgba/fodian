@@ -167,7 +167,7 @@ fodian/
 │   └── 佛典深度研究提示詞參考_v4.5.md
 ├── .github/workflows/selftest.yml  定時回歸（push 跑離線、每週一跑線上，監測 CBETA/deerpark/fojin 變化）
 ├── references/
-│   ├── canon_codes.md            藏經代碼（部類代號）
+│   ├── canon_codes.md            CBETA 官方完整藏經代碼表（41 個代碼、略符、紙本資訊）
 │   ├── cbeta_endpoints.md        CBETA API 端點
 │   ├── citation_format.md        標準引用格式
 │   ├── deerpark_endpoints.md     deerpark 全端點

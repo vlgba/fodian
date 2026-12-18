@@ -164,7 +164,7 @@ fodian/
 ├── CHANGELOG.md                  Version history
 ├── .github/workflows/selftest.yml  Scheduled regression (offline on push, online every Monday)
 ├── references/
-│   ├── canon_codes.md            Canon codes
+│   ├── canon_codes.md            Official CBETA canon code table (41 codes, sigla, print sources)
 │   ├── cbeta_endpoints.md        CBETA API endpoints
 │   ├── citation_format.md        Citation formats
 │   ├── deerpark_endpoints.md     deerpark endpoints
