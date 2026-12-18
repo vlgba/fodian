@@ -163,8 +163,8 @@ fodian/
 ├── install.sh                    安裝腳本
 ├── requirements.txt              Python 依賴（requests、aiohttp）
 ├── CHANGELOG.md                  版本變更記錄
-├── handbook/                     佛典深度研究提示詞手冊（不隨 install.sh 安裝）
-│   └── 佛典深度研究提示詞手冊_三冊合一_v4.4.md
+├── handbook/                     佛典深度研究提示詞參考（不隨 install.sh 安裝）
+│   └── 佛典深度研究提示詞參考_v4.5.md
 ├── .github/workflows/selftest.yml  定時回歸（push 跑離線、每週一跑線上，監測 CBETA/deerpark/fojin 變化）
 ├── references/
 │   ├── canon_codes.md            藏經代碼（部類代號）
@@ -188,7 +188,7 @@ fodian/
 
 配套手冊收錄 **27 條提示詞**、12 條引擎規則、16 項校驗閘門、5 種工作流與地理圖志附錄，以「深入經藏，智慧如海」為唯一宗旨：
 
-- [三冊合一 v4.4（地理圖志增補版）](handbook/佛典深度研究提示詞手冊_三冊合一_v4.4.md) — 單卷本，2026-12-18
+- [v4.5（單卷本．地理圖志增補版）](handbook/佛典深度研究提示詞參考_v4.5.md) — 2026-12-18；宗旨「深入經藏智慧如海」，願景「中華文化全景呈現」
 
 手冊與技能配套但不隨 `install.sh` 安裝；需要時直接從倉庫 `handbook/` 取用。
 
