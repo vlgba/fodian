@@ -71,7 +71,7 @@ Base URL：`https://deerpark.app`。線上文件：https://deerpark.app/apidocs
   "creators": [
     { "id": "A001583", "name": "鳩摩羅什", "dynasty": "姚秦", "workCount": 54, "url": "https://deerpark.app/creator/%E9%B3%A9%E6%91%A9%E7%BE%85%E4%BB%80" }
   ],
-  "source": { "name": "CBETA", "version": "CBETA 2026.R2", "juans": [ { "juan": 1, "updated": "2026-02-09" } ] },
+  "source": { "name": "CBETA", "version": "CBETA 2026.R3", "juans": [ { "juan": 1, "updated": "2026-02-09" } ] },
   "summary": "這部經記錄了佛在舍衛國祇樹給孤獨園與弟子須菩提的一場對話……",
   "juanSummaries": [ { "juan": 1, "summary": "..." } ],
   "urls": {
@@ -88,7 +88,7 @@ Base URL：`https://deerpark.app`。線上文件：https://deerpark.app/apidocs
 }
 ```
 - `summary` / `juanSummaries` 是 deerpark 的 AI 導讀，可能為 `null` / `[]`。**2026-12 起導讀大幅補全**：有導讀的經由 211 部增至 4,267 部（近全藏），共 19,306 篇；原有 4,280 篇亦經重新校對改正事實錯誤。`juanSummaries` 為逐卷導讀（每篇 `{ "juan": n, "summary": "..." }`），`fodian info [--juan N] [--limit M]` 會呈現。導讀為 AI 生成，引用時須標「AI 導讀」，不得當經文。
-- `source` 是經文的來源版本：`version` 為本站所依據的 CBETA 發行版，`juans[].updated` 為該卷在 CBETA 的最後校訂日期。**注意**：deerpark 的 `source.version` 截至本次實測仍標 `CBETA 2026.R2`（上游更新較慢），而 fodian 自己的 `citation` 一律用 `2026.R3`；兩者不可混用，引用以 fodian 輸出為準。此處範例保留 deerpark 回傳原值。
+- `source` 是經文的來源版本：`version` 為本站所依據的 CBETA 發行版，`juans[].updated` 為該卷在 CBETA 的最後校訂日期。**版本一律以 CBETA 最新發行版為準（目前 `2026.R3`）**：deerpark 的 `source.version` 上游更新較慢（2026-12 實測仍見 `2026.R2`），故本文件範例與 fodian 的 `citation` 統一採 `2026.R3`，實際 API 回傳的舊版號應視為落後值，不作引用依據。
 - 未收錄全文的作品（乾隆藏 L、印順著作 Y 等）回 `200` 且 `hosted: false`：
 
 ```json

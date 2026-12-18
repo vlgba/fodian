@@ -9,7 +9,7 @@
 - v4.5 卷首宗旨表述濃縮為「深入經藏智慧如海」，增列願景「中華文化全景呈現」；內容仍為 27 條提示詞、12 條引擎規則、16 項校驗閘門、5 種工作流、地理圖志附錄。
 - README.md／README.en.md／CHANGELOG.md 的連結與說明同步更新。
 - 因應 deerpark.app 2026-12 更新：`info` 改用新增的逐卷導讀 `juanSummaries`（4,267 部／19,306 篇），新增 `--juan`／`--limit`；`source` 全文回退由 `/api/v1/fts/works` 改用 `/api/search/fulltext`（原典優先排序），並按 workId 去重避免同經佔滿結果；deerpark 後端規模說明更新為「4,303 部全文、4,267 部導讀」。
-- `deerpark_endpoints.md` 修正文件與實測的落差：dict 的 `suggest`／`lookup` 已做簡繁＋異體互通（非舊文件的「精確匹配、不轉換」）；全文檢索同；並註明 deerpark 的 `source.version` 仍回傳 `CBETA 2026.R2`（上游較慢），與 fodian 引用一律用 `2026.R3` 不可混用。
+- `deerpark_endpoints.md` 修正文件與實測的落差：dict 的 `suggest`／`lookup` 已做簡繁＋異體互通（非舊文件的「精確匹配、不轉換」）；全文檢索同。版本標示統一採 CBETA 最新發行版 `2026.R3`——deerpark 的 `source.version` 上游更新較慢（實測仍見 `R2`），文件範例與引用一律書寫 `R3`，舊版號視為落後值不作引用依據。
 
 ### 新增
 - `install.sh` 安裝時排除 `handbook/`，手冊僅留在倉庫，不進入技能目錄；腳本註解轉為繁體。
