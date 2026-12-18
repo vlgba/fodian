@@ -65,8 +65,8 @@ Agent 應執行：clone 倉庫 → `bash fodian/install.sh`（或指定目標目
 ```bash
 python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py --version
 python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py doctor
-python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py            # 28 項回歸測試（含在線與緩存）
-python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py --offline  # 僅離線/本地（15 項）
+python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py            # 37 項回歸測試（含在線、deerpark 導讀與緩存）
+python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py --offline  # 僅離線/本地（19 項）
 ```
 
 ## 快速開始
@@ -129,7 +129,7 @@ $F cite --line T08n0235_p0749c22 --format bibtex
 | `story` | 佛經故事 | deerpark |
 | `highlight` | 精華教授/名句 | deerpark |
 | `cite` | 標準引用；`--line/--urn` 給出行首/URN/BibTeX/RIS/CSL | 本地 + fojin |
-| `doctor` | 環境自檢（7 項） | 全部 |
+| `doctor` | 環境自檢（8 項） | 全部 |
 
 ## 輸出規範（SKILL.md 中約束 Agent）
 
@@ -177,7 +177,7 @@ fodian/
 └── scripts/
     ├── fodian.py                 統一 CLI（15 個子命令）
     ├── cbeta_api.py              CBETA API 封裝（緩存、重試、限流）
-    ├── selftest.py               回歸測試（28 項，支持 --offline）
+    ├── selftest.py               回歸測試（37 項，支援 --offline 19 項）
     ├── build_library.py          從零下載 CBETA XML 建本地經庫
     └── data/
         ├── s2t.txt               簡→繁字表（OpenCC 首候選，按 CBETA 用字校正）

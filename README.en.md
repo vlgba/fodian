@@ -65,8 +65,8 @@ Default path `~/佛经库`, overridable with the `CBETA_HOME` environment variab
 ```bash
 python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py --version
 python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py doctor
-python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py            # 28 regression tests (online + cache)
-python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py --offline  # offline/local only (15 tests)
+python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py            # 37 regression tests (online, deerpark guides + cache)
+python3 ~/.workbuddy-ai/skills/fodian/scripts/selftest.py --offline  # offline/local only (19 tests)
 ```
 
 ## Quick Start
@@ -129,7 +129,7 @@ Every subcommand supports `--json`. Work IDs may be written `T0235`, `T08n0235`,
 | `story` | Buddhist stories | deerpark |
 | `highlight` | Essential teachings / famous lines | deerpark |
 | `cite` | Standard citations; `--line/--urn` for line IDs / URN / BibTeX / RIS / CSL | local + fojin |
-| `doctor` | Environment self-check (7 checks) | all |
+| `doctor` | Environment self-check (8 checks) | all |
 
 ## Output Rules (enforced on the Agent via SKILL.md)
 
@@ -174,7 +174,7 @@ fodian/
 └── scripts/
     ├── fodian.py                 Unified CLI (15 subcommands)
     ├── cbeta_api.py              CBETA API wrapper (cache, retry, rate limit)
-    ├── selftest.py               Regression tests (28; supports --offline)
+    ├── selftest.py               Regression tests (37; --offline runs 19)
     ├── build_library.py          Build the local library from CBETA XML
     └── data/
         ├── s2t.txt               Simplified→Traditional character table
