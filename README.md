@@ -69,7 +69,7 @@ Agent 應執行：clone 倉庫 → `bash fodian/install.sh`（或指定目標目
 D="$(for d in "${FODIAN_HOME:-}" "$HOME/.workbuddy/skills/fodian" "$HOME/.workbuddy-ai/skills/fodian"; do [ -n "$d" ] && [ -f "$d/scripts/fodian.py" ] && { printf '%s' "$d"; break; }; done)"
 python3 "$D/scripts/fodian.py" --version
 python3 "$D/scripts/fodian.py" doctor
-python3 "$D/scripts/selftest.py"            # 40 項回歸測試（含在線、deerpark 導讀與緩存）
+python3 "$D/scripts/selftest.py"            # 43 項回歸測試（含在線、deerpark 導讀與緩存）
 python3 "$D/scripts/selftest.py" --offline  # 僅離線/本地（22 項）
 ```
 
@@ -182,7 +182,7 @@ fodian/
 └── scripts/
     ├── fodian.py                 統一 CLI（15 個子命令）
     ├── cbeta_api.py              CBETA API 封裝（緩存、重試、限流）
-    ├── selftest.py               回歸測試（40 項，支援 --offline 22 項）
+    ├── selftest.py               回歸測試（43 項，支援 --offline 22 項）
     ├── build_library.py          從零下載 CBETA XML 建本地經庫
     └── data/
         ├── s2t.txt               簡→繁字表（OpenCC 首候選，按 CBETA 用字校正）

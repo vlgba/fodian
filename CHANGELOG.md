@@ -11,15 +11,16 @@
 - 因應 deerpark.app 2026-12 更新：`info` 改用新增的逐卷導讀 `juanSummaries`（4,267 部／19,306 篇），新增 `--juan`／`--limit`；`source` 全文回退由 `/api/v1/fts/works` 改用 `/api/search/fulltext`（原典優先排序），並按 workId 去重避免同經佔滿結果；deerpark 後端規模說明更新為「4,303 部全文、4,267 部導讀」。
 - `deerpark_endpoints.md` 修正文件與實測的落差：dict 的 `suggest`／`lookup` 已做簡繁＋異體互通（非舊文件的「精確匹配、不轉換」）；全文檢索同。版本標示統一採 CBETA 最新發行版 `2026.R3`——deerpark 的 `source.version` 上游更新較慢（實測仍見 `R2`），文件範例與引用一律書寫 `R3`，舊版號視為落後值不作引用依據。
 - 安裝路徑改為動態判定：`install.sh` 預設優先 `~/.workbuddy/skills/fodian`（WorkBuddy 現行路徑），舊 `~/.workbuddy-ai/skills/fodian` 僅作向後相容；可用 `FODIAN_HOME` 或第一個參數指定。README（中英）、SKILL.md、`references/local_library.md` 的路徑範例改為動態解析片段（`D=...`），不再寫死單一目錄。
+- `fodian.py` 與 `selftest.py` 的 CLI 輸出、`--help`、錯誤訊息與註解全面轉為繁體；保留路徑常數（`佛经库`／`经文/`）、doctor JSON key、簡轉繁測試輸入與異體字對照範例原文，避免破壞功能與下游比對。
 - `scripts/build_library.py` 的部類名對照表依 CBETA 官方《藏經代碼》表校正（`A` 趙城金藏、`B` 大藏經補編、`D` 國圖善本佛典等），與 `references/canon_codes.md` 一致；此前只修在本機技能副本，現回推上游。`references/deerpark_recipes.md` 同步辭典簡繁＋異體互通的描述。
 
 ### 新增
 - `install.sh` 安裝時排除 `handbook/`，手冊僅留在倉庫，不進入技能目錄；腳本註解轉為繁體。
 - `references/canon_codes.md` 換用 CBETA 官方《經文格式說明》完整藏經代碼表：41 個代碼，逐項列出典籍中英全名、略稱／別稱、校勘略符與紙本資訊，並收錄【CB】與 `-CB` 略符規則；修正舊表代碼對應錯誤（如 `P` 實為永樂北藏），使用示例改為本技能實際 CLI 語法。
 - `scripts/data/variants.txt`：異體字等價表（20 字／8 組，如 恆≡恒、缽≡鉢≡钵、於≡于、祇≡祗≡衹），與 deerpark 2026-12 的互通行為對齊；`search_variants` 把簡、繁兩寫法再各自展開異體、多路檢索後合併去重（上限 32 種），離線查「恆河沙」與「恒河沙」、查「缽」與「鉢」召回一致。
-- `selftest.py` 補 deerpark 回歸：異體展開、`info` 導讀與逐卷導讀（`--juan` 過濾）、`dict` 異體互通；另補 3 項 `install.sh` 路徑判定測試（預設解析、明確指定、`FODIAN_HOME`）。回歸測試由 28 項增至 **40 項**（`--offline` 由 15 增至 **22 項**）。CI 離線矩陣擴為 Python 3.8／3.10／3.12（3.8 釘住 `aiohttp<3.10`）。User-Agent 版本字樣統一由 `VERSION` 派生。
+- `selftest.py` 補 deerpark 回歸：異體展開、`info` 導讀與逐卷導讀（`--juan` 過濾）、`dict` 異體互通；另補 3 項 `install.sh` 路徑判定測試（預設解析、明確指定、`FODIAN_HOME`）、`verify --file` 批次核驗計數、doctor 項數與 JSON key 穩定性守護。回歸測試由 28 項增至 **43 項**（`--offline` 由 15 增至 **22 項**）。CI 離線矩陣擴為 Python 3.8／3.10／3.12（3.8 釘住 `aiohttp<3.10`）。User-Agent 版本字樣統一由 `VERSION` 派生。
 - `install.sh` 新增 `--print-target`（只印出解析後的目標目錄，不安裝），供文件與回歸測試使用。
-- README.md／README.en.md 的測試項數（28→40、15→22）與 `doctor` 項數（7→8）同步更新為實測值。
+- README.md／README.en.md 的測試項數（28→43、15→22）與 `doctor` 項數（7→8）同步更新為實測值。
 
 ## [2.0.0] — 2026-12-17
 
