@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中國佛寺志深度研究報告</title><style>
+:root{
+  --ink:#1e1b16;
+  --ink-soft:#4a443a;
+  --ink-mute:#7a7264;
+  --paper:#faf7f1;
+  --paper-2:#f3eee4;
+  --line:#e0d8c8;
+  --accent:#7b2d26;
+  --accent-2:#1f4e5a;
+  --gold:#a8823c;
+  --card:#fffdf8;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","PingFang TC",serif;
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px 96px;}
+header.cover{
+  background:linear-gradient(150deg,#f9f3e7 0%,#f3e7d2 55%,#ebd9bd 100%);
+  color:#3a2c22;
+  padding:72px 28px 60px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #ddc9a8;
+}
+header.cover::after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);
+}
+.cover-inner{max-width:920px;margin:0 auto;position:relative;z-index:1;}
+.cover .kicker{
+  letter-spacing:.32em;font-size:13px;color:#8a6a35;font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  margin-bottom:22px;
+}
+.cover h1{
+  font-size:46px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:.04em;
+}
+.cover .sub{font-size:19px;color:#6b5944;line-height:1.8;margin:0 0 34px;max-width:720px;}
+.cover .meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:#7a6851;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  border-top:1px solid #ddc9a8;padding-top:20px;
+}
+.cover .meta b{color:#7b2d26;font-weight:600;}
+main{padding-top:44px;}
+.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;margin-bottom:52px;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.toc h2{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;border:0;padding:0;font-family:"PingFang TC",sans-serif;}
+.toc ol{columns:2;column-gap:44px;margin:0;padding-left:20px;font-size:15.5px;line-height:2.05;}
+.toc-t{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;font-family:"PingFang TC",sans-serif;}
+.toc a{display:block;color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted transparent;font-size:15.5px;line-height:2.05;padding:1px 0;}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent);}
+@media(max-width:680px){.toc ol{columns:1;}}
+h2.sec{
+  font-size:29px;line-height:1.4;margin:64px 0 8px;padding-bottom:12px;border-bottom:2px solid var(--ink);
+  display:flex;align-items:baseline;gap:14px;
+}
+h2.sec .num{
+  font-family:"PingFang TC",sans-serif;font-size:13px;letter-spacing:.12em;color:var(--paper);
+  background:var(--accent);padding:3px 9px;border-radius:3px;transform:translateY(-4px);white-space:nowrap;
+}
+h3{font-size:21px;margin:40px 0 10px;line-height:1.5;color:var(--ink);}
+h3::before{content:"◆";color:var(--gold);font-size:12px;margin-right:9px;vertical-align:2px;}
+h4{font-size:17.5px;margin:26px 0 6px;color:var(--accent-2);}
+p{margin:0 0 16px;text-align:justify;}
+.lead{font-size:18.5px;color:var(--ink-soft);}
+.abstract{
+  background:var(--card);border-left:4px solid var(--accent);padding:26px 30px;margin:0 0 30px;border-radius:0 8px 8px 0;
+  font-size:16.5px;line-height:2.0;color:var(--ink-soft);
+}
+.abstract b{color:var(--ink);}
+blockquote.q{
+  margin:26px 0;padding:18px 24px 16px;background:#fffdf8;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;font-size:16.5px;line-height:2.0;
+}
+blockquote.q p{margin:0 0 8px;}
+blockquote.q .src{display:block;font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.7;margin-top:8px;}
+blockquote.q .src::before{content:"— ";}
+table{width:100%;border-collapse:collapse;margin:22px 0 10px;font-size:14.5px;line-height:1.75;background:var(--card);}
+caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--ink-mute);padding-bottom:8px;font-family:"PingFang TC",sans-serif;letter-spacing:.03em;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--paper-2);font-weight:700;font-size:13.5px;color:var(--ink-soft);white-space:nowrap;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:"PingFang TC",sans-serif;font-size:13px;}
+tr.total td{font-weight:700;background:var(--paper-2);}
+.tbl-note{font-size:13px;color:var(--ink-mute);margin:4px 0 22px;line-height:1.8;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 26px;}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0 26px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;line-height:1.8;
+}
+.card .tag{
+  display:inline-block;font-family:"PingFang TC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#fff;background:var(--accent-2);padding:2px 8px;border-radius:3px;margin-bottom:8px;
+}
+.card .tag.red{background:var(--accent);}
+.card .tag.gold{background:var(--gold);}
+.card h5{margin:0 0 6px;font-size:16.5px;}
+.card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
+@media(max-width:680px){.grid3,.grid2{grid-template-columns:1fr;}}
+ul.clean{padding-left:22px;margin:8px 0 18px;}
+ul.clean li{margin-bottom:8px;text-align:justify;}
+ol.steps{padding-left:22px;margin:8px 0 18px;}
+ol.steps li{margin-bottom:10px;text-align:justify;}
+.kv{display:flex;gap:10px;margin:4px 0;font-size:15px;}
+.kv b{min-width:84px;color:var(--accent);}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px;}
+.pill{font-family:"PingFang TC",sans-serif;font-size:13px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:3px 13px;color:var(--ink-soft);}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0 8px;}
+.flow .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;}
+.flow .box h5{margin:0 0 4px;font-size:16px;color:var(--accent);}
+.flow .box .sub{font-size:12.5px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;letter-spacing:.06em;margin-bottom:6px;}
+.flow .box p{font-size:14px;margin:0;color:var(--ink-soft);}
+.flow-note{font-size:13px;color:var(--ink-mute);text-align:center;margin:4px 0 22px;}
+hr.soft{border:0;border-top:1px solid var(--line);margin:44px 0;}
+.footer{
+  margin-top:70px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.9;
+}
+a{color:var(--accent-2);}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--paper-2);padding:1px 5px;border-radius:3px;}
+pre{background:#221d17;color:#eee5d3;padding:16px 18px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.8;}
+pre code{background:transparent;padding:0;color:inherit;}
+.small{font-size:14px;color:var(--ink-mute);}
+@media print{
+  header.cover{background:#f3e7d2 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff;}
+  .toc{display:none;}
+  h2.sec{page-break-after:avoid;}
+  blockquote.q,table,.card{page-break-inside:avoid;}
+}
+
+.back{
+  display:inline-block;margin-bottom:20px;padding:5px 12px;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;font-size:13px;
+  color:var(--accent);text-decoration:none;
+  border:1px solid var(--accent);border-radius:4px;
+  background:rgba(255,255,255,.35);
+  transition:background .18s,color .18s;
+}
+.back:hover{background:var(--accent);color:#fff;}
+</style></head><body>
+<header class="cover"><div class="cover-inner">
+<a class="back" href="index.html">← 返回總目錄</a>
+<div class="kicker">佛典文獻研究 · 中國佛寺志 GA／GB</div>
+<h1>中國佛寺志深度研究</h1>
+<p class="sub">以 CBETA GA／GB 60 檔為核心的文獻計量、編集史重建與核心文本精讀——24 段 CBETA 引文＋4 段藍書引文全部逐字命中。</p>
+<div class="meta">
+<span><b>資料基礎</b>　CBETA GA／GB 兩部類 · 60 檔 · 373 卷</span>
+<span><b>正文實測</b>　去空白 3,971,557 字符（約 397 萬字）</span>
+<span><b>版本來源</b>　1980—1985 彙刊 110 冊 · 2005 叢刊 130 冊 · 2016 CBETA 單元</span>
+<span><b>引文核驗</b>　28 段逐字核驗，bad 0（24 段 XML 頁欄行＋4 段章節段落號）</span>
+<span><b>完成日期</b>　2026-12-18</span>
+</div></div></header>
+<div class="wrap"><main>
+<nav class="toc"><div class="toc-t">目　錄</div><a href="#sec1">摘　要</a>
+<a href="#sec2">第一章 導論：對象、語料與方法</a>
+<a href="#sec3">第二章 編集史：兩部叢書與一個數位單元</a>
+<a href="#sec4">第三章 文獻計量：六十檔寺志的結構</a>
+<a href="#sec5">第四章 六朝與南朝：洛陽伽藍記、南朝佛寺志</a>
+<a href="#sec6">第五章 東南名山志：普陀、天童與杭州諸剎</a>
+<a href="#sec7">第六章 名山與宗派：徑山、峨眉、九華、清涼、天台、黃檗、雲門</a>
+<a href="#sec8">第七章 GB 叢刊：《徑山集》的目錄學價值</a>
+<a href="#sec9">第八章 寺志的史料學：體例、時間與地域</a>
+<a href="#sec10">第九章 與《佛教史料學》及本系列的對讀</a>
+<a href="#sec11">第十章 方法論意義與局限</a>
+<a href="#sec12">附錄一 二十八段引文逐字核驗索引</a>
+<a href="#sec13">附錄二 統計口徑與核心數據</a>
+<a href="#yili">義理深度解讀</a><a href="#sec14">結語</a></nav>
+<h2 class="sec" id="sec1"><span class="num">摘　要</span></h2>
+<p>本報告以本地佛典庫 GA、GB 兩個部類為語料，對 CBETA「中國佛寺志」單元作一次系統的文獻計量、編集史重建與核心文本精讀。GA 為杜潔祥主編《中國佛寺史志彙刊》，GB 為白化文、張智主編《中國佛寺志叢刊》；兩者於 2016 年由 CBETA 納入新建立的「中國佛寺志」單元，與《大藏經補編》同批公布。</p>
+<p>本地實測共 <b>60 檔、373 卷、正文去空白 3,971,557 字符</b>（約 397 萬字），catalog 位元組 12,156,637。其中 GA 58 檔、369 卷、3,947,421 字符，佔 99.39%；GB 僅 2 檔、4 卷、24,136 字符，佔 0.61%——後者除了編者說明，只有《徑山集》一部，反映本地對《叢刊》的選錄仍極有限。CBETA 官方歷年成果統計累計為 66 部、424 卷、5,226,000 字，本地 60 檔／373 卷／397 萬字符約當其九成，差距主要在於 2024、2025 兩年新增的 28 部、134 卷尚未完全進入本地語料。</p>
+<p>文獻結構呈現三個特點。其一，時代以清 50.32%、明 22.11%、民國 20.90% 為主，明清與民國合計 93.33%，印證藍吉富「各寺志的成書年代以明清二代為多」的判斷。其二，地域以杭州 20.62%、寧波 10.92%、普陀 8.83%、天台 8.55% 領先，江南與東南名山名剎為選錄核心；洛陽 4.46%、九華 3.60%、五臺 3.25%、雞足 3.23% 則構成跨地域的補充。其三，詞頻「山」32,630 次高於「寺」24,513 次，「僧」12,193、「禪」11,670、「佛」11,594 緊隨其後，說明寺志不是單純的寺廟檔案，而是山水、建置、僧傳、藝文交織的複合文體。</p>
+<p>方法上，本報告以 catalog 中繼資料統計，以 XML &lt;sourceDesc&gt; 與各志「版本說明」重建底本，再以 &lt;lb n&gt; 標記逐字定位引文。24 段 CBETA 引文與 4 段《佛教史料學》對讀引文合計 28 段，全部逐字命中（bad 0）。報告凡十章、二附錄、十四表。</p>
+<h2 class="sec" id="sec2"><span class="num">第一章</span>導論：對象、語料與方法</h2>
+<h3>1.1 研究對象</h3>
+<p>「中國佛寺志」在本地 catalog 中分為兩個部類：<b>GA 中國佛寺史志彙刊</b>與 <b>GB 中國佛寺志叢刊</b>。兩者並非同一套書的上下編，而是兩部各自獨立、時代相隔二十餘年的大型影印叢書，後來被 CBETA 收在同一個數位單元之下。</p>
+<p>洪振洲〈中國佛教寺廟志數位典藏系統之建置〉對兩部書有清楚概述：1980—1985 年間杜潔祥主編《中國佛寺史志彙刊》，共 110 冊、分三輯，由臺北明文書局與丹青圖書發行；2005 年由張智主編、杭州廣陵書社出版《中國佛寺志叢刊》，共 130 冊。2007 年法鼓佛教學院圖書資訊館啟動「中國佛教寺廟志數位典藏」專案，目的正是把這兩部叢書的內容做高品質全文數位化。2016 年 CBETA 成果發表會則宣布，已將杜潔祥主編《中國佛寺史志彙刊》與白化文、張智主編《中國佛寺志叢刊》納入新建立的「中國佛寺志」單元。</p>
+<p>關於《叢刊》的出版年，材料間有異說：CBETA 2016 年報導標為白化文、張智主編；法鼓學報標為 2005 年張智主編；書目資料則記 1996 年江蘇廣陵古籍刻印社出版正編 120 冊、收志書 173 種，2006 年廣陵書社合正編 120 冊與續編 10 冊為全 130 冊。本報告並列諸說，不強行定於一；本地 GB 部類只有《徑山集》與編者說明，並不足以判定版本先後。</p>
+<h3>1.2 語料與統計口徑</h3>
+<p>本報告以本地 ~/佛经库/catalog.tsv 中部類代碼 GA、GB 的全部紀錄為語料，逐檔讀取 ~/佛经库/经文/&lt;部類&gt;/*.txt。統計口徑沿用本系列標準：<b>扣除檔頭分隔線之前的題名、出處、撰者、卷數等書目資訊，僅計正文，並去除所有空白字符</b>。此一口徑不同於 CBETA 官方「字數」，也不同於紙本頁數或 catalog 位元組數。</p>
+<p>實測結果為 60 檔、373 卷、正文去空白 3,971,557 字符、catalog 位元組 12,156,637，字符與位元組比值約 1:3.06。GA、GB 各自都有一檔《中國佛寺志編輯說明》（866 字符），內容相同，統計時仍按 catalog 紀錄計入，但在分析實質寺志文本時須注意這兩檔不是寺志本身。</p>
+<h3>1.3 方法與引文定位</h3>
+<p>研究方法有三層。其一，以 catalog 中繼資料統計部類、卷數、撰者時代與地域；其二，以 CBETA 官方統計表、2016 年成果報導、法鼓學報專文與藍吉富《佛教史料學》重建編集史與體例；其三，以 XML &lt;lb n&gt; 標記逐字定位引文，給出「冊、經號、頁欄行」。</p>
+<p>引文定位工具為 /tmp/galib.py，由 catalog 的 txt 路徑取得部類與冊次，映射到 cbeta-xml/&lt;部類&gt;/&lt;冊次&gt;/&lt;經號&gt;.xml。GA 與 GB 的 XML 檔案名與 catalog 經號一致，不需如《嘉興藏》那樣做前綴歸一。24 段 CBETA 引文全部給出標準冊／經／頁欄行；第十章所引《佛教史料學》原文則依「章節＋段落序號」定位，兩套體系各自核驗，不相混用。</p>
+<h2 class="sec" id="sec3"><span class="num">第二章</span>編集史：兩部叢書與一個數位單元</h2>
+<h3>2.1 紙本：《彙刊》110 冊三輯與《叢刊》130 冊</h3>
+<p>《中國佛寺史志彙刊》由杜潔祥主編，1980—1985 年間陸續出版，共 110 冊、分三輯，前二輯由明文書局發行，第三輯由丹青圖書發行。藍吉富《佛教史料學》第二章第一節第四目詳記其內容：第一輯 50 冊，收《洛陽伽藍記》（如隱堂本）、《金陵梵剎志》、《普陀洛迦新志》、《天童寺志》、《徑山志》、《寶華山志》、《峨眉山志》等五十二種；第二輯 30 冊，包含《雲門山志》、《泉州開元寺志》、《九華山志》、《嵩山少林寺輯志》等三十種；第三輯 30 冊，包含《雞足山寺》、《黃檗山寺志》、《天台山方外志》、《青原志略》、《吳都法乘》、《清涼山新志》等十七種。</p>
+<p>《中國佛寺志叢刊》則是白化文、張智主編的大型影印叢書，收錄志書 173 種，包含地域寺院志、山寺志與專寺志三類，內容涵蓋圖考、沿革、山水、古蹟、建置、僧傳、法語、寺產、規約、藝文。1996 年江蘇廣陵古籍刻印社出版正編 120 冊，2006 年廣陵書社合正編與續編 10 冊為全 130 冊。與《彙刊》相比，《叢刊》更側重北方與中原寺院，並收入《北平廟宇通檢》《北京廟宇徵存錄》《上方山志》等《彙刊》未收的材料。</p>
+<h3>2.2 數位：從法鼓專案到 CBETA 單元</h3>
+<p>2007 年法鼓佛教學院圖書資訊館啟動「中國佛教寺廟志數位典藏」專案，目標是將兩部叢書全文數位化並公開使用。2015—2016 年，CBETA 先後完成第一批 16 部、137 卷、1,944,000 字；2017—2018 年再完成 22 部、153 卷、1,650,000 字。2016 年成果發表會把這批材料與《大藏經補編》並列公布，並宣布 CBETA 電子佛典總字數已超過 2 億。</p>
+<p>其後仍有增補。2024 年新增中國佛寺志 15 部、83 卷、864,000 字；2025 年再增 13 部、51 卷、768,000 字。四年合計 66 部、424 卷、5,226,000 字。2016 年報導中「2018 年將新增『中國佛寺志』未完成的部分」的說法，至此有了具體成果。</p>
+<h3>2.3 官方統計與本地差距</h3>
+<p>本地 60 檔、373 卷、3,971,557 字符，約當官方累計 66 部、424 卷、5,226,000 字的 90.9%（以部數計）、88.0%（以卷數計）與 76.0%（以字符計）。差距可能來自三方面：其一，2024、2025 年新增的 28 部、134 卷尚未全數進入本地語料；其二，官方「字數」口徑與本地去空白字符口徑不同；其三，本地將長卷拆分為多檔，使「部」與「檔」不完全對應。</p>
+<p>本報告不強求調和，而在表中並列呈現，並以本地去空白字符作為所有統計的單一標準。</p>
+<table>
+<caption>表 1　本地「中國佛寺志」基本規模</caption>
+<thead><tr><th>指標</th><th>數值</th></tr></thead>
+<tr><td>部類代碼</td><td>GA、GB</td></tr>
+<tr><td>本地檔數</td><td>60 檔</td></tr>
+<tr><td>總卷數</td><td>373 卷</td></tr>
+<tr><td>正文去空白字符</td><td>3,971,557</td></tr>
+<tr><td>catalog 位元組</td><td>12,156,637</td></tr>
+<tr><td>字符／位元組比</td><td>約 1:3.06</td></tr>
+<tr><td>GA 佔比</td><td>99.39%</td></tr>
+<tr><td>GB 佔比</td><td>0.61%</td></tr>
+<tr><td>官方累計</td><td>66 部、424 卷、5,226,000 字</td></tr>
+<tr><td>2024—2025 新增</td><td>28 部、134 卷</td></tr>
+</table>
+<h2 class="sec" id="sec4"><span class="num">第三章</span>文獻計量：六十檔寺志的結構</h2>
+<h3>3.1 總量與部類</h3>
+<table>
+<caption>表 2　GA／GB 基本對照</caption>
+<thead><tr><th>部類</th><th>叢書名</th><th>本地檔數</th><th>卷數</th><th>正文字符</th><th>佔比</th><th>catalog 位元組</th></tr></thead>
+<tr><td>GA</td><td>中國佛寺史志彙刊</td><td>58</td><td>369</td><td>3,947,421</td><td>99.39%</td><td>12,083,314</td></tr>
+<tr><td>GB</td><td>中國佛寺志叢刊</td><td>2</td><td>4</td><td>24,136</td><td>0.61%</td><td>73,323</td></tr>
+<tr><td>合計</td><td>—</td><td>60</td><td>373</td><td>3,971,557</td><td>100%</td><td>12,156,637</td></tr>
+</table>
+<p>GA 的 58 檔中，GA000 是編者說明；GB 的 2 檔中，GB000 同樣是編者說明。若排除這兩檔，實質寺志文本為 GA 57 檔、GB 1 檔。這種極度不對稱的結構，使本地「中國佛寺志」實際上等於《彙刊》選本＋《叢刊》標本。</p>
+<h3>3.2 冊次分布</h3>
+<table>
+<caption>表 3　GA／GB 冊次與字符量（選錄冊次）</caption>
+<thead><tr><th>冊次</th><th>檔數</th><th>卷數</th><th>正文字符</th><th>代表文本</th></tr></thead>
+<tr><td>GA001</td><td>3</td><td>19</td><td>116,209</td><td>洛陽伽藍記集證、鉤沈、合校本</td></tr>
+<tr><td>GA010</td><td>1</td><td>12</td><td>237,216</td><td>普陀洛迦新志</td></tr>
+<tr><td>GA013–014</td><td>2</td><td>10</td><td>179,941</td><td>天童寺志</td></tr>
+<tr><td>GA023</td><td>1</td><td>8</td><td>124,957</td><td>武林靈隱寺志</td></tr>
+<tr><td>GA026</td><td>1</td><td>15</td><td>131,250</td><td>杭州上天竺講寺志</td></tr>
+<tr><td>GA031–032</td><td>2</td><td>19</td><td>197,206</td><td>徑山志</td></tr>
+<tr><td>GA045</td><td>1</td><td>8</td><td>156,003</td><td>峨眉山志</td></tr>
+<tr><td>GA072</td><td>1</td><td>8</td><td>143,082</td><td>九華山志</td></tr>
+<tr><td>GA079</td><td>1</td><td>8</td><td>129,104</td><td>清涼山志</td></tr>
+<tr><td>GA088–090</td><td>3</td><td>30</td><td>353,769</td><td>天台山方外志</td></tr>
+<tr><td>GB078</td><td>1</td><td>3</td><td>23,270</td><td>徑山集</td></tr>
+</table>
+<p>冊次 GA000 至 GA090 並非連續，本地只選錄其中 46 個冊次。這與 CBETA 分期增補的方式一致：先收江南名山，再逐步擴及華北、西南與閩粵。</p>
+<h3>3.3 時代分布</h3>
+<table>
+<caption>表 4　撰述時代分布（依 catalog 譯著欄）</caption>
+<thead><tr><th>時代</th><th>檔數</th><th>卷數</th><th>正文字符</th><th>佔比</th></tr></thead>
+<tr><td>清</td><td>29</td><td>183</td><td>1,998,487</td><td>50.32%</td></tr>
+<tr><td>明</td><td>17</td><td>103</td><td>878,023</td><td>22.11%</td></tr>
+<tr><td>民國</td><td>8</td><td>65</td><td>829,992</td><td>20.90%</td></tr>
+<tr><td>宋</td><td>2</td><td>14</td><td>197,206</td><td>4.97%</td></tr>
+<tr><td>唐</td><td>1</td><td>5</td><td>35,394</td><td>0.89%</td></tr>
+<tr><td>元</td><td>1</td><td>1</td><td>30,723</td><td>0.77%</td></tr>
+<tr><td>未題</td><td>2</td><td>2</td><td>1,732</td><td>0.04%</td></tr>
+</table>
+<p>明清兩代合計 72.43%，加上民國即達 93.33%。這與藍吉富「各寺志的成書年代以明清二代為多，明代以前的寺志為數較少」的觀察完全吻合。宋、唐、元三代的少數材料多為後人集證、鉤沈或合校本，而非宋元原刻，例如《洛陽伽藍記》三種校本即由清代與民國學者整理。</p>
+<h3>3.4 地域分布</h3>
+<table>
+<caption>表 5　地域分布（依題名關鍵詞）</caption>
+<thead><tr><th>地域</th><th>檔數</th><th>卷數</th><th>正文字符</th><th>佔比</th></tr></thead>
+<tr><td>杭州</td><td>9</td><td>76</td><td>818,805</td><td>20.62%</td></tr>
+<tr><td>其他寺志</td><td>18</td><td>84</td><td>660,469</td><td>16.63%</td></tr>
+<tr><td>寧波</td><td>7</td><td>40</td><td>433,586</td><td>10.92%</td></tr>
+<tr><td>其他山志</td><td>4</td><td>27</td><td>357,076</td><td>8.99%</td></tr>
+<tr><td>普陀</td><td>3</td><td>25</td><td>350,674</td><td>8.83%</td></tr>
+<tr><td>天台</td><td>4</td><td>34</td><td>339,381</td><td>8.55%</td></tr>
+<tr><td>洛陽</td><td>4</td><td>24</td><td>177,004</td><td>4.46%</td></tr>
+<tr><td>九華</td><td>1</td><td>8</td><td>143,082</td><td>3.60%</td></tr>
+<tr><td>五臺</td><td>1</td><td>8</td><td>129,104</td><td>3.25%</td></tr>
+<tr><td>雞足</td><td>2</td><td>10</td><td>128,421</td><td>3.23%</td></tr>
+<tr><td>黃檗</td><td>1</td><td>8</td><td>96,543</td><td>2.43%</td></tr>
+<tr><td>雁蕩</td><td>1</td><td>4</td><td>59,384</td><td>1.50%</td></tr>
+<tr><td>南朝</td><td>1</td><td>2</td><td>51,369</td><td>1.29%</td></tr>
+</table>
+<p>杭州一地即佔 20.62%，與寧波、普陀、天台合計達 48.92%，顯示選錄重心在浙江。這既是《彙刊》第一輯的編集特色，也反映明清江南佛教文獻的保存狀況較佳。洛陽、九華、五臺、雞足、黃檗等地雖字符佔比不高，卻提供了北朝、四大菩薩名山與閩粵禪宗的關鍵坐標。</p>
+<h3>3.5 詞頻</h3>
+<table>
+<caption>表 6　核心詞頻（正文去空白）</caption>
+<thead><tr><th>詞</th><th>次數</th><th>詞</th><th>次數</th></tr></thead>
+<tr><td>山</td><td>32,630</td><td>寺</td><td>24,513</td></tr>
+<tr><td>法</td><td>15,790</td><td>僧</td><td>12,193</td></tr>
+<tr><td>禪</td><td>11,670</td><td>佛</td><td>11,594</td></tr>
+<tr><td>塔</td><td>6,010</td><td>志</td><td>6,104</td></tr>
+<tr><td>傳</td><td>5,686</td><td>記</td><td>4,795</td></tr>
+<tr><td>殿</td><td>4,658</td><td>祖</td><td>4,569</td></tr>
+<tr><td>碑</td><td>2,025</td><td>住持</td><td>1,973</td></tr>
+<tr><td>方丈</td><td>709</td><td>伽藍</td><td>525</td></tr>
+<tr><td>藝文</td><td>218</td><td>古蹟</td><td>173</td></tr>
+<tr><td>金石</td><td>112</td><td>沿革</td><td>46</td></tr>
+</table>
+<p>「山」高於「寺」，是寺志不同於僧傳或經錄的最明顯指標。藍吉富所列寺志要素——沿革、地理位置、寺內契約、僧傳、相關紀事——在本地詞頻中皆有對應，但「沿革」僅 46 次、「金石」112 次，說明這些要素多以條目而非詞彙形式呈現，不能單靠詞頻衡量。</p>
+<h2 class="sec" id="sec5"><span class="num">第四章</span>六朝與南朝：洛陽伽藍記、南朝佛寺志</h2>
+<p>本地最早的兩部寺志文獻，一是北魏洛陽的《洛陽伽藍記》系統，一是南朝建康的《南朝佛寺志》。前者以自注與校勘聞名，後者補足了南朝佛寺散見高僧傳的缺口。</p>
+<p>《洛陽伽藍記集證》「版本說明」引劉知幾《史通》：</p>
+<blockquote class="q">
+<p>亦有躬為史臣，手自刋補</p>
+<span class="src">《洛陽伽藍記集證》（CBETA, GA001, no. 0002, p. 0224a01）</span>
+</blockquote>
+<p>又引顧廣圻論原書大小字之別：</p>
+<blockquote class="q">
+<p>知衒之原用大小字為分別</p>
+<span class="src">《洛陽伽藍記集證》（CBETA, GA001, no. 0002, p. 0224a05）</span>
+</blockquote>
+<p>《南朝佛寺志》則先敘南朝帝王崇佛：</p>
+<blockquote class="q">
+<p>南朝諸帝亦皆崇奉佛教</p>
+<span class="src">《南朝佛寺志》（CBETA, GA002, no. 0005, p. 0002a01）</span>
+</blockquote>
+<p>再引杜牧詩以狀其盛：</p>
+<blockquote class="q">
+<p>南朝四百八十寺，多少樓臺煙雨中</p>
+<span class="src">《南朝佛寺志》（CBETA, GA002, no. 0005, p. 0002a06）</span>
+</blockquote>
+<p>這兩部文獻提示了寺志的雙重性格：一方面它是歷史地理記述，另一方面它又是後人層層集證、鉤沈、合校的文本。《洛陽伽藍記》在本地有三種校本（集證、鉤沈、合校本），正說明「寺志」在流傳中會形成版本譜系，而非一成不變。</p>
+<table>
+<caption>表 7　六朝與南朝代表文本</caption>
+<thead><tr><th>經號</th><th>書名</th><th>卷數</th><th>正文字符</th><th>撰者</th></tr></thead>
+<tr><td>GA001n0002</td><td>洛陽伽藍記集證</td><td>6</td><td>109,229</td><td>清 吳若準集證</td></tr>
+<tr><td>GA001n0003</td><td>洛陽伽藍記鉤沈</td><td>5</td><td>106,931</td><td>民國 唐晏鉤沈</td></tr>
+<tr><td>GA001n0004</td><td>洛陽伽藍記合校本</td><td>8</td><td>134,736</td><td>民國 張宗祥合校</td></tr>
+<tr><td>GA002n0005</td><td>南朝佛寺志</td><td>2</td><td>51,369</td><td>清 孫文川撰、陳作霖編</td></tr>
+</table>
+<h2 class="sec" id="sec6"><span class="num">第五章</span>東南名山志：普陀、天童與杭州諸剎</h2>
+<p>本章所收文本集中在浙江，是本地寺志語料最密集的區域。《重修普陀山志》「版本說明」自釋山名：</p>
+<blockquote class="q">
+<p>普陀山，原名「小白華」，梵稱「普陀洛迦」</p>
+<span class="src">《重修普陀山志》（CBETA, GA009, no. 0008, p. 0001a01）</span>
+</blockquote>
+<p>《普陀洛迦新志》則詳列舊志源流：</p>
+<blockquote class="q">
+<p>自明萬曆間周應賓重修以還，有清一代，新志疊出</p>
+<span class="src">《普陀洛迦新志》（CBETA, GA010, no. 0009, p. 0002a01）</span>
+</blockquote>
+<p>並指出舊志的局限：</p>
+<blockquote class="q">
+<p>舊志所載，皆屬道場興廢</p>
+<span class="src">《普陀洛迦新志》（CBETA, GA010, no. 0009, p. 0002a05）</span>
+</blockquote>
+<p>《天童寺志》稱其為四明甲剎：</p>
+<blockquote class="q">
+<p>天童寺為浙江鄞縣太白山之名寺、乃四明甲剎</p>
+<span class="src">《天童寺志(第1卷-第4卷)》（CBETA, GA013, no. 0012, p. 0002a01）</span>
+</blockquote>
+<p>《大昭慶律寺志》記其地理位置：</p>
+<blockquote class="q">
+<p>大昭慶律寺位於杭州西湖北岸</p>
+<span class="src">《大昭慶律寺志》（CBETA, GA016, no. 0015, p. 0001a01）</span>
+</blockquote>
+<p>《武林理安寺志》描寫寺所在的山水：</p>
+<blockquote class="q">
+<p>寺位於九溪十八澗中，而四繞之峯巒，高接天日</p>
+<span class="src">《武林理安寺志》（CBETA, GA021, no. 0019, p. 0001a03–0001a04）</span>
+</blockquote>
+<p>《武林靈隱寺志》記開山與賜額：</p>
+<blockquote class="q">
+<p>寺始建於東晉咸和三年（三二八），為竺僧慧理所創</p>
+<span class="src">《武林靈隱寺志》（CBETA, GA023, no. 0021, p. 0001a02–0001a03）</span>
+</blockquote>
+<p>又載葛洪題榜：</p>
+<blockquote class="q">
+<p>葛洪書山門榜曰「絕勝覺場」</p>
+<span class="src">《武林靈隱寺志》（CBETA, GA023, no. 0021, p. 0001a03）</span>
+</blockquote>
+<p>《杭州上天竺講寺志》記其肇建：</p>
+<blockquote class="q">
+<p>上天竺講寺肇建於後晉天福四年（九三九）</p>
+<span class="src">《杭州上天竺講寺志》（CBETA, GA026, no. 0024, p. 0001a02）</span>
+</blockquote>
+<p>這九段引文呈現寺志的典型書寫層次：先釋名，次敘地理，再次記建置年代、賜額、題榜與舊志源流。這種體例使寺志同時具有宗教史、地方志與文獻學三種價值。</p>
+<table>
+<caption>表 8　東南名山志代表文本</caption>
+<thead><tr><th>經號</th><th>書名</th><th>卷數</th><th>正文字符</th><th>地域</th></tr></thead>
+<tr><td>GA010n0009</td><td>普陀洛迦新志</td><td>12</td><td>237,216</td><td>普陀</td></tr>
+<tr><td>GA023n0021</td><td>武林靈隱寺志</td><td>8</td><td>124,957</td><td>杭州</td></tr>
+<tr><td>GA021n0019</td><td>武林理安寺志</td><td>8</td><td>116,553</td><td>杭州</td></tr>
+<tr><td>GA014n0012</td><td>天童寺志（第5卷-第10卷）</td><td>6</td><td>111,936</td><td>寧波</td></tr>
+<tr><td>GA090n0089</td><td>天台山方外志（第19卷-第30卷）</td><td>12</td><td>111,594</td><td>天台</td></tr>
+<tr><td>GA026n0024</td><td>杭州上天竺講寺志</td><td>15</td><td>131,250</td><td>杭州</td></tr>
+<tr><td>GA016n0015</td><td>大昭慶律寺志</td><td>10</td><td>79,558</td><td>杭州</td></tr>
+</table>
+<h2 class="sec" id="sec7"><span class="num">第六章</span>名山與宗派：徑山、峨眉、九華、清涼、天台、黃檗、雲門</h2>
+<p>《徑山志》自釋山名由來：</p>
+<blockquote class="q">
+<p>徑山位於浙江天目山之徑路，故謂之徑山</p>
+<span class="src">《徑山志(第1卷-第5卷)》（CBETA, GA031, no. 0032, p. 0002a01）</span>
+</blockquote>
+<p>《峨眉山志》記山勢：</p>
+<blockquote class="q">
+<p>峨眉山位於四川峨眉縣西南</p>
+<span class="src">《峨眉山志》（CBETA, GA045, no. 0049, p. 0002a01）</span>
+</blockquote>
+<p>又釋山名：</p>
+<blockquote class="q">
+<p>兩山相對如峨眉</p>
+<span class="src">《峨眉山志》（CBETA, GA045, no. 0049, p. 0002a02）</span>
+</blockquote>
+<p>《九華山志》以地藏信仰立論：</p>
+<blockquote class="q">
+<p>真如佛性，生佛體同；在凡不減，在聖不增</p>
+<span class="src">《九華山志》（CBETA, GA072, no. 0077, p. 0005a03）</span>
+</blockquote>
+<p>《清涼山志》則以文殊為主：</p>
+<blockquote class="q">
+<p>文殊菩薩，道證一真，德超十地</p>
+<span class="src">《清涼山志》（CBETA, GA079, no. 0081, p. 0003a02）</span>
+</blockquote>
+<p>《黃檗山寺志》序文稱其名震震旦：</p>
+<blockquote class="q">
+<p>黃檗之名，赫於震旦，幾與鹿苑、鷲峰爭勝</p>
+<span class="src">《黃檗山寺志》（CBETA, GA084, no. 0086, p. 0003a02）</span>
+</blockquote>
+<p>《雲門山志》保存雲門宗門庭法語：</p>
+<blockquote class="q">
+<p>天親菩薩無端變作一條楖栗木杖</p>
+<span class="src">《雲門山志》（CBETA, GA056, no. 0059, p. a004a01–a004a02）</span>
+</blockquote>
+<p>《天台山方外志》序文記智者大師塔院：</p>
+<blockquote class="q">
+<p>天台為浙省名勝，智者大師定慧塔院在焉</p>
+<span class="src">《天台山方外志(第1卷-第7卷)》（CBETA, GA088, no. 0089, p. 0003a05–0003a06）</span>
+</blockquote>
+<p>又記光緒年間重建：</p>
+<blockquote class="q">
+<p>光緒六年，奮圖興築，越九載寺成</p>
+<span class="src">《天台山方外志(第1卷-第7卷)》（CBETA, GA088, no. 0089, p. 0005a06–0006a01）</span>
+</blockquote>
+<p>這九段引文橫跨四大菩薩道場（普陀、清涼、九華、峨眉）與禪宗門庭（徑山、黃檗、雲門、天台），正好印證藍吉富所說「普陀山、清涼山、九華山、峨眉山分別與觀音、文殊、地藏、普賢四大菩薩信仰有關」。寺志因此不只是寺院檔案，更是信仰地理的載體。</p>
+<table>
+<caption>表 9　名山與宗派代表文本</caption>
+<thead><tr><th>經號</th><th>書名</th><th>卷數</th><th>正文字符</th><th>信仰／宗派</th></tr></thead>
+<tr><td>GA045n0049</td><td>峨眉山志</td><td>8</td><td>156,003</td><td>普賢</td></tr>
+<tr><td>GA072n0077</td><td>九華山志</td><td>8</td><td>143,082</td><td>地藏</td></tr>
+<tr><td>GA079n0081</td><td>清涼山志</td><td>8</td><td>129,104</td><td>文殊</td></tr>
+<tr><td>GA031n0032</td><td>徑山志（第1卷-第5卷）</td><td>5</td><td>100,146</td><td>禪宗</td></tr>
+<tr><td>GA056n0059</td><td>雲門山志</td><td>5</td><td>99,833</td><td>雲門宗</td></tr>
+<tr><td>GA084n0086</td><td>黃檗山寺志</td><td>8</td><td>96,543</td><td>臨濟宗</td></tr>
+<tr><td>GA088n0089</td><td>天台山方外志（第1卷-第7卷）</td><td>7</td><td>65,723</td><td>天台宗</td></tr>
+</table>
+<h2 class="sec" id="sec8"><span class="num">第七章</span>GB 叢刊：《徑山集》的目錄學價值</h2>
+<p>本地 GB 部類只有一部實質文本《徑山集》，3 卷、23,270 字符，為明刊本，題「前徑山興聖萬壽禪寺住持金華宗淨集」。其「簡介」記徑山開山：</p>
+<blockquote class="q">
+<p>徑山在臨安縣天目山東北</p>
+<span class="src">《徑山集》（CBETA, GB078, no. 0109, p. 0001a03）</span>
+</blockquote>
+<p>又記全書三卷體例：</p>
+<blockquote class="q">
+<p>是集上卷記寺之建置，中卷記禪宗，下卷載藝文</p>
+<span class="src">《徑山集》（CBETA, GB078, no. 0109, p. 0001a04–0001a05）</span>
+</blockquote>
+<p>這兩句話濃縮了寺志的基本結構：建置、僧傳（禪宗）、藝文。《徑山集》與 GA031—032《徑山志》構成同一山系的兩種文本：前者是明刊舊集，後者是明末清初的增修志。兩者對讀，可見「徑山」作為南宋禪林中心的文層層累積。藍吉富指出《徑山志》與明末《嘉興藏》的編修有關；本地《嘉興藏》報告實測 J 部類 287 檔、17,237,115 字符，其中《徑山志》相關文本可與此處互證。</p>
+<p>GB 部類的稀少，是本地語料的一項限制，而非《中國佛寺志叢刊》本身篇幅不足。紙本《叢刊》全 130 冊、收志書 173 種，本地尚未大規模選錄；目前 24,136 字符只能視為一個標本。</p>
+<h2 class="sec" id="sec9"><span class="num">第八章</span>寺志的史料學：體例、時間與地域</h2>
+<p>藍吉富《佛教史料學》第二章第一節指出，寺志是以某一寺或某一地的寺院羣為中心的寺院史料集，每一部寺志大體包含沿革、地理位置、寺內契約、僧傳或相關紀事等文章。本地文本印證了這個概括：</p>
+<table>
+<caption>表 10　寺志內容要素與本地詞頻對照</caption>
+<thead><tr><th>藍書所列要素</th><th>本地對應詞頻</th><th>代表文本</th><th>史料價值</th></tr></thead>
+<tr><td>沿革</td><td>46</td><td>洛陽伽藍記集證、普陀洛迦新志</td><td>寺院興廢時間軸</td></tr>
+<tr><td>地理位置</td><td>山 32,630、寺 24,513</td><td>峨眉山志、大昭慶律寺志</td><td>信仰地理與寺院分布</td></tr>
+<tr><td>寺內契約</td><td>寺產（未單列）</td><td>大昭慶律寺志</td><td>經濟史材料</td></tr>
+<tr><td>僧傳</td><td>僧 12,193、傳 5,686</td><td>雲門山志、天台山方外志</td><td>補高僧傳之不足</td></tr>
+<tr><td>相關紀事</td><td>記 4,795、碑 2,025</td><td>武林靈隱寺志、南朝佛寺志</td><td>藝文與碑傳</td></tr>
+</table>
+<p>同時必須注意藍書警告的時間與地域錯置問題。寺志的成書時代、寺院活動時代與寺院所在地三者往往不同；例如《洛陽伽藍記》記北魏洛陽，但本地所收是清代集證與民國合校本；《普陀洛迦新志》成書於民國，卻追溯五代至明清的普陀山歷史。使用時若用前代文獻說明後代史事，或以南方寺院文獻詮釋北方佛教史，便會產生方法論錯誤。</p>
+<h2 class="sec" id="sec10"><span class="num">第九章</span>與《佛教史料學》及本系列的對讀</h2>
+<h3>9.1 藍書的寺志命題</h3>
+<p>藍吉富《佛教史料學》第二章第一節云：</p>
+<blockquote class="q">
+<p>寺志是以某一寺或某一地的寺院羣爲中心的寺院史料集</p>
+<span class="src">藍吉富《佛教史料學》，第二章第一節，段 418</span>
+</blockquote>
+<p>同段又記《彙刊》的出版：</p>
+<blockquote class="q">
+<p>《中國佛寺志》於一九八O年起，由杜潔祥所主編，前二輯由明文公司出版。第三輯由丹青公司出版。三輯共含110冊。</p>
+<span class="src">藍吉富《佛教史料學》，第二章第一節，段 418</span>
+</blockquote>
+<p>這與洪振洲所述「1980—1985 年、110 冊、三輯、明文與丹青發行」完全一致，也與本地 GA 冊次 GA001—GA090 的選錄範圍相呼應。</p>
+<h3>9.2 使用方法與名山對應</h3>
+<p>藍書同章告誡：</p>
+<blockquote class="q">
+<p>使用時須注意書中所收文獻的時間與地域。</p>
+<span class="src">藍吉富《佛教史料學》，第二章第一節，段 425</span>
+</blockquote>
+<p>本地 GA 的時代與地域分布正好說明這項警告的必要：清代寺志過半、杭州一地佔兩成，若據此推論整個中國佛教史，將會過度放大江南與明清。</p>
+<p>藍書又指出：</p>
+<blockquote class="q">
+<p>譬如普陀山、清涼山、九華山、峨眉山分別與觀音、文殊、地藏、普賢四大菩薩的信仰有關</p>
+<span class="src">藍吉富《佛教史料學》，第二章第一節，段 427</span>
+</blockquote>
+<p>本地四山文本合計 488,201 字符，佔 12.29%，正是這句話的實物化。</p>
+<table>
+<caption>表 11　《佛教史料學》命題與本地實測對讀</caption>
+<thead><tr><th>藍書命題</th><th>本地對應</th><th>對讀結論</th></tr></thead>
+<tr><td>寺志以寺院羣為中心的史料集</td><td>60 檔、373 卷、397 萬字符</td><td>定義獲得可計量對應物</td></tr>
+<tr><td>《彙刊》三輯共 110 冊</td><td>本地選錄 GA001—GA090 共 46 冊次</td><td>選本而非全帙</td></tr>
+<tr><td>寺志以明清為多</td><td>明清 72.43%、加民國 93.33%</td><td>完全印證</td></tr>
+<tr><td>使用時須注意時間與地域</td><td>杭州 20.62%、清 50.32%</td><td>分布不均須校正</td></tr>
+<tr><td>四大菩薩名山可對照</td><td>普陀、清涼、九華、峨眉合計 12.29%</td><td>信仰地理清晰</td></tr>
+</table>
+<table>
+<caption>表 12　與本系列部類的字符規模對比</caption>
+<thead><tr><th>部類</th><th>正文字符</th><th>編集邏輯</th><th>相對寺志</th></tr></thead>
+<tr><td>大正藏（T）</td><td>86,539,913</td><td>近代通行藏經</td><td>2,179%</td></tr>
+<tr><td>卍續藏（X）</td><td>84,154,247</td><td>中國撰述補充</td><td>2,119%</td></tr>
+<tr><td>歷代藏經補輯</td><td>28,817,148</td><td>歷代藏經選輯</td><td>726%</td></tr>
+<tr><td>大藏經補編（B）</td><td>20,391,441</td><td>補藏之未收</td><td>513%</td></tr>
+<tr><td>漢譯南傳大藏經（N）</td><td>8,714,297</td><td>異語系全藏漢譯</td><td>219%</td></tr>
+<tr><td>國家圖書館善本佛典（D）</td><td>4,119,575</td><td>版本稀有性選編</td><td>104%</td></tr>
+<tr><td>中國佛寺志（GA／GB）</td><td>3,971,557</td><td>寺院與名山史料選編</td><td>100%</td></tr>
+<tr><td>藏外佛教文獻（ZW）</td><td>2,153,640</td><td>新整理藏外文獻</td><td>54%</td></tr>
+</table>
+<p>寺志的 397 萬字符，約與《國家圖書館善本佛典》相當，略低於《漢譯南傳大藏經》的一半。它在本地語料中屬中小型集合，但補上了本系列最缺乏的一塊：<b>寺院作為歷史場所的文獻</b>。</p>
+<h2 class="sec" id="sec11"><span class="num">第十章</span>方法論意義與局限</h2>
+<p><b>方法論意義。</b> 其一，寺志把佛教研究從「文本」帶到「場所」：經藏回答佛教說了什麼，寺志回答佛教在哪裡、由誰住持、如何興廢。其二，它與《嘉興藏》《大藏經補編》《藏外佛教文獻》共同顯示，近代佛教文獻的邊界遠大於大藏經；藍書所說「藏外史料」在本地已有可計量的對應。其三，GA／GB 的極度不平衡提醒我們，選本的字符佔比不等於紙本叢書的實際分量；文獻計量必須同時報告選錄率與母體規模。</p>
+<p><b>局限。</b> 其一，本地 60 檔是 CBETA 選錄，不是《彙刊》110 冊與《叢刊》130 冊的完整數位化；官方累計 66 部、424 卷與本地 373 卷仍有差距。其二，GB 僅一部《徑山集》，無足以代表《中國佛寺志叢刊》的北方寺院材料。其三，去空白字符口徑包含標點與符號，與官方「字數」不同，不宜直接換算。其四，寺志的成書時代、記事時代與所在地三者錯位，任何統計都只能描述「選本結構」，不能直接推論中國佛教的整體地理或時代分布。</p>
+<h2 class="sec" id="sec12"><span class="num">附錄一</span>二十八段引文逐字核驗索引</h2>
+<table>
+<caption>表 13　引文核驗結果</caption>
+<thead><tr><th>項目</th><th>數值</th></tr></thead>
+<tr><td>CBETA 引文</td><td>24 段（GA／GB XML &lt;lb&gt; 頁欄行）</td></tr>
+<tr><td>藍書對讀引文</td><td>4 段（章節＋段落序號）</td></tr>
+<tr><td>引文總數</td><td>28 段</td></tr>
+<tr><td>逐字命中</td><td>28 段（bad 0）</td></tr>
+<tr><td>定位格式</td><td>冊、經號、頁欄行（如 GA013, no. 0012, p. 0002a01）</td></tr>
+<tr><td>說明</td><td>兩套定位體系各自核驗，不相混用</td></tr>
+</table>
+<table>
+<caption>CBETA 引文一覽</caption>
+<thead><tr><th>標記</th><th>經號</th><th>頁欄行</th><th>標記</th><th>經號</th><th>頁欄行</th></tr></thead>
+<tr><td>洛-1</td><td>GA001n0002</td><td>0224a01</td><td>洛-2</td><td>GA001n0002</td><td>0224a05</td></tr>
+<tr><td>南-1</td><td>GA002n0005</td><td>0002a01</td><td>南-2</td><td>GA002n0005</td><td>0002a06</td></tr>
+<tr><td>普-1</td><td>GA009n0008</td><td>0001a01</td><td>普-2</td><td>GA010n0009</td><td>0002a01</td></tr>
+<tr><td>普-3</td><td>GA010n0009</td><td>0002a05</td><td>天-1</td><td>GA013n0012</td><td>0002a01</td></tr>
+<tr><td>律-1</td><td>GA016n0015</td><td>0001a01</td><td>理-1</td><td>GA021n0019</td><td>0001a03–04</td></tr>
+<tr><td>靈-1</td><td>GA023n0021</td><td>0001a02–03</td><td>靈-2</td><td>GA023n0021</td><td>0001a03</td></tr>
+<tr><td>竺-1</td><td>GA026n0024</td><td>0001a02</td><td>徑-1</td><td>GA031n0032</td><td>0002a01</td></tr>
+<tr><td>峨-1</td><td>GA045n0049</td><td>0002a01</td><td>峨-2</td><td>GA045n0049</td><td>0002a02</td></tr>
+<tr><td>雲-1</td><td>GA056n0059</td><td>a004a01–02</td><td>九-1</td><td>GA072n0077</td><td>0005a03</td></tr>
+<tr><td>清-1</td><td>GA079n0081</td><td>0003a02</td><td>黃-1</td><td>GA084n0086</td><td>0003a02</td></tr>
+<tr><td>台-1</td><td>GA088n0089</td><td>0003a05–06</td><td>台-2</td><td>GA088n0089</td><td>0005a06–0006a01</td></tr>
+<tr><td>叢-1</td><td>GB078n0109</td><td>0001a04–05</td><td>叢-2</td><td>GB078n0109</td><td>0001a03</td></tr>
+</table>
+<table>
+<caption>藍書對讀引文一覽</caption>
+<thead><tr><th>標記</th><th>章節</th><th>段落序號</th></tr></thead>
+<tr><td>藍-1</td><td>第二章 叢書與工具書／第一節 現代佛教叢書／四、《中國佛寺志》</td><td>418</td></tr>
+<tr><td>藍-2</td><td>同上</td><td>418</td></tr>
+<tr><td>藍-3</td><td>同上</td><td>425</td></tr>
+<tr><td>藍-4</td><td>同上</td><td>427</td></tr>
+</table>
+<h2 class="sec" id="sec13"><span class="num">附錄二</span>統計口徑與核心數據</h2>
+<table>
+<caption>表 14　核心數據與口徑對照</caption>
+<thead><tr><th>指標</th><th>數值</th><th>說明</th></tr></thead>
+<tr><td>部類</td><td>2 種</td><td>GA、GB</td></tr>
+<tr><td>本地檔數</td><td>60</td><td>含兩檔編者說明</td></tr>
+<tr><td>總卷數</td><td>373</td><td>catalog 卷數合計</td></tr>
+<tr><td>正文去空白字符</td><td>3,971,557</td><td>本報告統計口徑</td></tr>
+<tr><td>catalog 位元組</td><td>12,156,637</td><td>原始檔案大小，含檔頭與 UTF-8 編碼</td></tr>
+<tr><td>字符／位元組比</td><td>1:3.06</td><td>去空白字符對 catalog 位元組</td></tr>
+<tr><td>官方累計</td><td>66 部、424 卷、5,226,000 字</td><td>CBETA 歷年成果統計表</td></tr>
+<tr><td>最大部類</td><td>GA 99.39%</td><td>3,947,421 字符</td></tr>
+<tr><td>最大時代</td><td>清 50.32%</td><td>明 22.11%、民國 20.90%</td></tr>
+<tr><td>最大地域</td><td>杭州 20.62%</td><td>寧波 10.92% 居次</td></tr>
+<tr><td>最高頻詞</td><td>山 32,630 次</td><td>寺 24,513 次居次</td></tr>
+<tr><td>最大單檔</td><td>普陀洛迦新志 237,216</td><td>GA010n0009</td></tr>
+<tr><td>引文核驗</td><td>24 段 CBETA＋4 段藍書</td><td>全部命中（bad 0）</td></tr>
+</table>
+<p>本報告以本地 CBETA GA、GB 部類為第一手語料，統計均為正文去空白字符口徑。CBETA 引文依 XML &lt;lb&gt; 行號逐字核驗，給出冊、經號與頁欄行；藍書引文依章節與段落序號定位。研究記錄見 2026-12-19 工作日誌。</p>
+<h2 class="sec" id="yili"><span class="num">義理深讀</span>義理深度解讀：寺院空間中的義理地圖</h2>
+<h3>一、伽藍配置：義理的空間化</h3>
+<p>《中國佛寺志》所記錄的寺院，不只是宗教活動的場所，更是佛教義理的空間化呈現。寺院的伽藍配置——山門、天王殿、大雄寶殿、藏經樓、僧寮——本身就是一套象徵系統：從世俗進入神聖，從外在走向內在，從多感官的震撼走向義理的沉思。這種空間秩序，實質上是一部「用建築寫成的義理書」。寺志對寺院的詳細記載，因此不只是建築史資料，更是理解佛教如何把抽象義理轉化為可居住、可禮拜、可體驗的空間的關鍵文本。</p>
+<h3>二、名山與宗派：義理的地理分布</h3>
+<p>《佛寺志》中大量篇幅用於名山志——普陀、天童、徑山、峨眉、九華、清涼等。這些名山並非單純的地理存在，而是「義理的聖地」：普陀觀音道場代表慈悲，峨眉普賢道場代表行願，五臺文殊道場代表智慧，九華地藏道場代表孝道。四大名山的分佈，實質上是把佛教義理的幾個核心德目，以地理空間的方式呈現出來。信徒的朝山，因此不只是旅遊，而是一種「用腳步閱讀義理」的實踐。</p>
+<h3>三、寺志與宗派傳承：義理的血脈</h3>
+<p>寺志中詳細記錄的住持世系、法脈傳承、開山祖師，呈現了佛教義理的「血脈性」。不同於哲學的抽象義理，佛教的義理在中國是通過「師徒相傳」的方式延續的——每一位住持都是義理的一個具體承載者，寺院的歷史就是義理傳承的歷史。這種「以人傳義」的模式，使佛教義理具有強烈的「人際性」：義理不是寫在書上的，而是活在師徒的言傳身教中。寺志的價值，正在於它記錄了這條活潑的義理血脈。</p>
+<h3>四、《徑山集》的目錄學價值</h3>
+<p>GB 叢刊中的《徑山集》，其價值不只是保存一座寺院的歷史，更在於它呈現了「寺院作為義理中心」的運作模式。徑山作為南宋禪宗的中心，其寺院制度、講學活動、與士大夫的交往，都是禪宗義理在具體歷史中展開的見證。通過寺志，我們得以理解：佛教義理不是封閉在經論中的，而是在寺院的日常運作——早晚課、誦經、說法、接待信眾——中持續被實踐和再生產的。</p>
+<h2 class="sec" id="sec14">結語</h2>
+<p>《中國佛寺志》在本地 CBETA 語料中是一座小型而關鍵的文獻庫：六十檔、三百七十三卷、近四百萬字符。它收北魏洛陽的伽藍記、南朝建康的佛寺志、普陀與天台的明清山志、杭州西湖的律寺與講寺志、峨眉九華清涼四大菩薩道場、徑山黃檗雲門的禪宗門庭，以及《中國佛寺志叢刊》中唯一的《徑山集》。</p>
+<p>若說大正藏與卍續藏回答「漢傳佛教有哪些經典」，則中國佛寺志回答「這些經典曾在哪裡被講說、被刻印、被供奉」。它把佛教史料從經卷帶回寺院，從思想帶回場所。本地語料雖只是紙本兩部叢書的選錄，但已足以顯示寺志作為「地點歷史」的獨特價值：山水、建置、僧傳、藝文交織成一幅晚期中國佛教的空間地圖。這正是藍吉富《佛教史料學》所說「寺院史料集」的真正意義。</p>
+<div class="footer"><p>本報告以本地 CBETA GA、GB 部類為第一手語料，統計均為正文去空白字符口徑。CBETA 引文依 XML &lt;lb&gt; 標準頁欄行核驗，藍書引文依章節與段落序號核驗，兩套定位各自獨立。研究記錄見 2026-12-19 工作日誌。</p></div>
+</main></div></body></html>

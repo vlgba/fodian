@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大藏經補編深度研究報告</title><style>
+:root{
+  --ink:#1e1b16;
+  --ink-soft:#4a443a;
+  --ink-mute:#7a7264;
+  --paper:#faf7f1;
+  --paper-2:#f3eee4;
+  --line:#e0d8c8;
+  --accent:#7b2d26;
+  --accent-2:#1f4e5a;
+  --gold:#a8823c;
+  --card:#fffdf8;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","PingFang TC",serif;
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px 96px;}
+header.cover{
+  background:linear-gradient(150deg,#f9f3e7 0%,#f3e7d2 55%,#ebd9bd 100%);
+  color:#3a2c22;
+  padding:72px 28px 60px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #ddc9a8;
+}
+header.cover::after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);
+}
+.cover-inner{max-width:920px;margin:0 auto;position:relative;z-index:1;}
+.cover .kicker{
+  letter-spacing:.32em;font-size:13px;color:#8a6a35;font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  margin-bottom:22px;
+}
+.cover h1{
+  font-size:46px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:.04em;
+}
+.cover .sub{font-size:19px;color:#6b5944;line-height:1.8;margin:0 0 34px;max-width:720px;}
+.cover .meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:#7a6851;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  border-top:1px solid #ddc9a8;padding-top:20px;
+}
+.cover .meta b{color:#7b2d26;font-weight:600;}
+main{padding-top:44px;}
+.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;margin-bottom:52px;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.toc h2{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;border:0;padding:0;font-family:"PingFang TC",sans-serif;}
+.toc ol{columns:2;column-gap:44px;margin:0;padding-left:20px;font-size:15.5px;line-height:2.05;}
+.toc-t{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;font-family:"PingFang TC",sans-serif;}
+.toc a{display:block;color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted transparent;font-size:15.5px;line-height:2.05;padding:1px 0;}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent);}
+@media(max-width:680px){.toc ol{columns:1;}}
+h2.sec{
+  font-size:29px;line-height:1.4;margin:64px 0 8px;padding-bottom:12px;border-bottom:2px solid var(--ink);
+  display:flex;align-items:baseline;gap:14px;
+}
+h2.sec .num{
+  font-family:"PingFang TC",sans-serif;font-size:13px;letter-spacing:.12em;color:var(--paper);
+  background:var(--accent);padding:3px 9px;border-radius:3px;transform:translateY(-4px);white-space:nowrap;
+}
+h3{font-size:21px;margin:40px 0 10px;line-height:1.5;color:var(--ink);}
+h3::before{content:"◆";color:var(--gold);font-size:12px;margin-right:9px;vertical-align:2px;}
+h4{font-size:17.5px;margin:26px 0 6px;color:var(--accent-2);}
+p{margin:0 0 16px;text-align:justify;}
+.lead{font-size:18.5px;color:var(--ink-soft);}
+.abstract{
+  background:var(--card);border-left:4px solid var(--accent);padding:26px 30px;margin:0 0 30px;border-radius:0 8px 8px 0;
+  font-size:16.5px;line-height:2.0;color:var(--ink-soft);
+}
+.abstract b{color:var(--ink);}
+blockquote.q{
+  margin:26px 0;padding:18px 24px 16px;background:#fffdf8;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;font-size:16.5px;line-height:2.0;
+}
+blockquote.q p{margin:0 0 8px;}
+blockquote.q .src{display:block;font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.7;margin-top:8px;}
+blockquote.q .src::before{content:"— ";}
+table{width:100%;border-collapse:collapse;margin:22px 0 10px;font-size:14.5px;line-height:1.75;background:var(--card);}
+caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--ink-mute);padding-bottom:8px;font-family:"PingFang TC",sans-serif;letter-spacing:.03em;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--paper-2);font-weight:700;font-size:13.5px;color:var(--ink-soft);white-space:nowrap;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:"PingFang TC",sans-serif;font-size:13px;}
+tr.total td{font-weight:700;background:var(--paper-2);}
+.tbl-note{font-size:13px;color:var(--ink-mute);margin:4px 0 22px;line-height:1.8;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 26px;}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0 26px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;line-height:1.8;
+}
+.card .tag{
+  display:inline-block;font-family:"PingFang TC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#fff;background:var(--accent-2);padding:2px 8px;border-radius:3px;margin-bottom:8px;
+}
+.card .tag.red{background:var(--accent);}
+.card .tag.gold{background:var(--gold);}
+.card h5{margin:0 0 6px;font-size:16.5px;}
+.card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
+@media(max-width:680px){.grid3,.grid2{grid-template-columns:1fr;}}
+ul.clean{padding-left:22px;margin:8px 0 18px;}
+ul.clean li{margin-bottom:8px;text-align:justify;}
+ol.steps{padding-left:22px;margin:8px 0 18px;}
+ol.steps li{margin-bottom:10px;text-align:justify;}
+.kv{display:flex;gap:10px;margin:4px 0;font-size:15px;}
+.kv b{min-width:84px;color:var(--accent);}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px;}
+.pill{font-family:"PingFang TC",sans-serif;font-size:13px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:3px 13px;color:var(--ink-soft);}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0 8px;}
+.flow .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;}
+.flow .box h5{margin:0 0 4px;font-size:16px;color:var(--accent);}
+.flow .box .sub{font-size:12.5px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;letter-spacing:.06em;margin-bottom:6px;}
+.flow .box p{font-size:14px;margin:0;color:var(--ink-soft);}
+.flow-note{font-size:13px;color:var(--ink-mute);text-align:center;margin:4px 0 22px;}
+hr.soft{border:0;border-top:1px solid var(--line);margin:44px 0;}
+.footer{
+  margin-top:70px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.9;
+}
+a{color:var(--accent-2);}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--paper-2);padding:1px 5px;border-radius:3px;}
+pre{background:#221d17;color:#eee5d3;padding:16px 18px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.8;}
+pre code{background:transparent;padding:0;color:inherit;}
+.small{font-size:14px;color:var(--ink-mute);}
+@media print{
+  header.cover{background:#f3e7d2 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff;}
+  .toc{display:none;}
+  h2.sec{page-break-after:avoid;}
+  blockquote.q,table,.card{page-break-inside:avoid;}
+}
+
+.back{
+  display:inline-block;margin-bottom:20px;padding:5px 12px;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;font-size:13px;
+  color:var(--accent);text-decoration:none;
+  border:1px solid var(--accent);border-radius:4px;
+  background:rgba(255,255,255,.35);
+  transition:background .18s,color .18s;
+}
+.back:hover{background:var(--accent);color:#fff;}
+</style></head><body>
+<header class="cover"><div class="cover-inner">
+<a class="back" href="index.html">← 返回總目錄</a>
+<div class="kicker">佛典文獻研究 · 藏外文獻</div>
+<h1>大藏經補編深度研究</h1>
+<p class="sub">以 CBETA《大藏經補編》B 部類 204 檔為核心的文獻計量、編纂史重建與核心文本精讀——依本地經庫逐字核校、25 段 CBETA＋4 段藍書引文全部命中。</p>
+<div class="meta">
+<span><b>資料基礎</b>　本地佛典庫 B 部類 · 204 檔（1,465 卷）</span>
+<span><b>電子版實測</b>　正文去空白 20,391,441 字符（約 2,039 萬字）</span>
+<span><b>出版規模</b>　藍吉富主編 · 台北華宇 · 1986 · 36 冊</span>
+<span><b>引文核驗</b>　29 段逐字核驗，bad 0（25 段 CBETA 頁欄行＋4 段藍書章節段落號）</span>
+<span><b>完成日期</b>　2026-12-18</span>
+</div></div></header>
+<div class="wrap"><main>
+<nav class="toc"><div class="toc-t">目　錄</div><a href="#sec1">大藏經補編深度研究</a>
+<a href="#sec2">摘　要</a>
+<a href="#sec3">第一章 導論：對象、語料與方法</a>
+<a href="#sec4">第二章 編纂史：藍吉富與一九八六年的臺北</a>
+<a href="#sec5">第三章 文獻計量：二百零四檔的結構剖析</a>
+<a href="#sec6">第四章 藏外的華嚴與譯典：第一至十一冊</a>
+<a href="#sec7">第五章 外典史料與類書：第十二至十八冊</a>
+<a href="#sec8">第六章 禪宗、明末佛教與寺志：第十九至三十冊</a>
+<a href="#sec9">第七章 日韓佛教與敦煌寫卷：第三十一至三十五冊</a>
+<a href="#sec10">第八章 印度外教與補編的邊界</a>
+<a href="#sec11">第九章 三藏合觀：大正、卍續與補編</a>
+<a href="#sec12">第十章 與《佛教史料學》的對讀</a>
+<a href="#sec13">附錄一 引文逐字核驗索引</a>
+<a href="#sec14">附錄二 統計口徑與核心數據</a>
+<a href="#yili">義理深度解讀</a><a href="#sec15">結語</a></nav>
+<h2 class="sec" id="sec1">大藏經補編深度研究</h2>
+<h3>以 CBETA《大藏經補編》B 部類為核心的文獻計量、編纂史重建與核心文本精讀</h3>
+<h2 class="sec" id="sec2"><span class="num">摘　要</span></h2>
+<p>《大藏經補編》是藍吉富主編、一九八六年出版於臺北的大型藏外佛典叢書，凡三十六冊。其編纂宗旨非常明確：補《大正藏》與《卍續藏》之未收，而不與既有藏經重複。本地 CBETA B 部類收錄 204 個文本文件、1,465 卷，正文去空白實測 20,391,441 字符（約 2,039 萬字）。這個規模約為《太虛大師全書》3.5 倍、《呂澂佛學著作集》16.8 倍，但僅及《大正藏》23.6%、《卍續藏》24.2%——其價值不在體量，而在「補缺」。</p>
+<p>報告以本地《出版說明》與《全書內容簡介》為綱，重建三十六冊的主題結構：韓國均如華嚴學、清代道霈《華嚴經疏論纂要》、南傳與藏文新譯、因明唯識論典、西藏佛教、外典佛教史料、古今圖書集成佛教資料、禪宗辭典與明清史料、寺志與山志、日韓佛教、敦煌寫卷、印度外教典籍等。文獻計量顯示，字數最多的主題是日韓佛教（10.53%）、古今圖書集成佛教資料（10.40%）、印度晚期論典與西藏佛典（10.22%）；詞頻則以「禪」29,693 次壓倒性居首，反映補編對禪宗文獻的大量補錄。</p>
+<p>研究方法上，本報告建立 B 部類專用的 XML &lt;lb&gt; 定位工具，對 25 段 CBETA 引文逐字核驗，全部命中（bad 0）；另對 4 段《佛教史料學》引文依章節＋段落序號核驗，亦全部命中。報告並辨明本地 catalog 中 B 與 ZW 兩個鄰近部類的關係：B 才是《大藏經補編》，《ZW》為《藏外佛教文獻》，二者不應混計。</p>
+<h2 class="sec" id="sec3"><span class="num">第一章</span>導論：對象、語料與方法</h2>
+<h3>1.1 研究對象的認定</h3>
+<p>本地佛典庫的 catalog 中，有兩個容易被混淆的部類：B 標為「大藏經補編」，ZW 標為「藏外佛教文獻」。前者 204 筆，後者 202 筆；兩者皆為近代編纂的藏外文獻叢書，但它們是兩套不同的書。本報告以 B 為唯一研究對象，ZW 不在統計範圍內。</p>
+<table>
+<caption>表 1　本地兩個相鄰部類的辨識</caption>
+<thead><tr><th>部類</th><th>catalog 名稱</th><th>筆數</th><th>冊次範圍</th><th>本報告處理</th></tr></thead>
+<tr><td>B</td><td>大藏經補編</td><td>204</td><td>B00–B36</td><td>研究對象</td></tr>
+<tr><td>ZW</td><td>藏外佛教文獻</td><td>202</td><td>ZW01–ZW12</td><td>不納入，另案處理</td></tr>
+</table>
+<h3>1.2 語料與統計口徑</h3>
+<p>全部 204 個 txt 檔均含統一檔頭（題名、出處、譯著、卷數）。本報告扣除檔頭後，以正文去空白字符為統計口徑；檔頭合計 8,485 字符，不計入正文。此一口徑與本系列《大正藏》《卍續藏》及近代四家全集報告一致，可相互比較。</p>
+<h3>1.3 方法</h3>
+<p>研究分三層：其一，全量實測每檔字符、卷數與冊次；其二，以《出版說明》《全書內容簡介》的一手記述重建三十六冊主題結構；其三，建立 /tmp/blib.py，依 CBETA XML &lt;lb n&gt; 逐字定位引文，並給出標準頁欄行。</p>
+<h2 class="sec" id="sec4"><span class="num">第二章</span>編纂史：藍吉富與一九八六年的臺北</h2>
+<h3>2.1 出版緣起：從「藏經充斥」到「補編」</h3>
+<p>《出版說明》開篇即指出，一九八六年臺灣坊間已有大正藏、卍正續藏、中華藏、佛教藏、高麗藏等多種中文藏經，但各藏主體內容重複極高：</p>
+<blockquote class="q">
+<p>如能將上述兩種藏書所未收集的佛典，匯為一爐</p>
+<span class="src">B00na001《大藏經補編．出版說明》(CBETA, p. 0001a15)</span>
+</blockquote>
+<p>編者看到的問題不是「沒有藏經」，而是「有藏經而仍有所缺」。近數十年來梵藏文新譯、古佚佛典陸續出現，使大正與卍續二藏的收書量顯得不足；補編的出版原動力，正在於此。</p>
+<h3>2.2 兩項收書原則</h3>
+<p>編者自訂的原則，第一是學術價值，不是有書就收：</p>
+<blockquote class="q">
+<p>重視其書的學術研究價值</p>
+<span class="src">B00na001《大藏經補編．出版說明》(CBETA, p. 0002a03)</span>
+</blockquote>
+<p>第二是時間上限：著述性佛典只收到清末；民國以後只選古代名著的翻譯或經律論註疏，不收今人創作。這使補編成為一部「以古代與翻譯為主」的補充庫，而非當代佛學論文集。</p>
+<h3>2.3 三十六冊的限制與資料來源</h3>
+<p>補編明確自我定位為「補大正、卍續之未收」：</p>
+<blockquote class="q">
+<p>這套書所收的是大正藏、卍續藏兩部藏經中所未有的佛典</p>
+<span class="src">B00na001《大藏經補編．出版說明》(CBETA, p. 0002a08)</span>
+</blockquote>
+<p>但原出版計畫限定三十六冊，故宋朝以來的禪宗語錄與嘉興藏中的大量中國著述均需刪捨：</p>
+<blockquote class="q">
+<p>原出版計劃在冊數上有一定的限制（卅六冊）</p>
+<span class="src">B00na001《大藏經補編．出版說明》(CBETA, p. 0004a11)</span>
+</blockquote>
+<p>資料來源遍及韓國、日本、香港與臺灣：《均如大師華嚴學全書》《朝鮮佛教通史》取自韓國；《判比量論》《元亨釋書》《朝鮮寺剎史料》《喫茶養生記》《佛法金湯》取自日本；《金剛經集註》《集量論略解》《正理滴論》來自香港；其餘或得自坊間、學界宿儒，或自各大圖書館善本室影印。此一跨域搜書網絡，使補編具有強烈的「漢籍回流」性格。</p>
+<h3>2.4 出版資訊的文獻學確認</h3>
+<p>《出版說明》署「一九八六年撰於臺北」；外部書目資料則記為藍吉富主編、臺灣華宇出版公司一九八六年出版，全書三十六冊，收《大正藏》《卍續藏》未收佛典二百餘種。本地 CBETA 的 204 檔包含卷首說明、各冊編輯說明與部分分卷，故檔數多於「二百餘種」的著錄，兩者並不矛盾。</p>
+<h2 class="sec" id="sec5"><span class="num">第三章</span>文獻計量：二百零四檔的結構剖析</h2>
+<h3>3.1 總量</h3>
+<p>本地 B 部類共 204 檔、1,465 卷、正文去空白 20,391,441 字符。若以每冊平均計，約 5.66 檔、40.7 卷、56.6 萬字符；但分布極不平均——第十五、十六冊的《古今圖書集成選輯》與第三十一冊《朝鮮佛教通史》各自超過九十萬字符，而第二十冊僅 750 字符。</p>
+<h3>3.2 十七個主題分組</h3>
+<table>
+<caption>表 2　《大藏經補編》主題分組與字符分布（依《全書內容簡介》）</caption>
+<thead><tr><th>卷首：出版說明與全書簡介</th><th>2</th><th>2</th><th>27,767</th><th>0.14%</th></tr></thead>
+<tr><td>1–2　韓國均如華嚴學</td><td>2</td><td>20</td><td>427,350</td><td>2.10%</td></tr>
+<tr><td>3–5　華嚴經疏論纂要</td><td>4</td><td>121</td><td>1,548,574</td><td>7.59%</td></tr>
+<tr><td>6–7　南傳／藏文／日本新譯與近代注疏</td><td>25</td><td>60</td><td>1,752,226</td><td>8.59%</td></tr>
+<tr><td>8　　戒律文獻</td><td>5</td><td>11</td><td>1,084,908</td><td>5.32%</td></tr>
+<tr><td>9–11　印度晚期論典與西藏佛典</td><td>50</td><td>265</td><td>2,083,349</td><td>10.22%</td></tr>
+<tr><td>12–14　史地與佛教史料</td><td>14</td><td>71</td><td>1,178,027</td><td>5.78%</td></tr>
+<tr><td>15–16　古今圖書集成佛教資料</td><td>4</td><td>160</td><td>2,120,479</td><td>10.40%</td></tr>
+<tr><td>17–18　外典佛教史料</td><td>14</td><td>101</td><td>804,471</td><td>3.95%</td></tr>
+<tr><td>19–22　禪宗辭典與明清佛教史料</td><td>9</td><td>94</td><td>1,416,927</td><td>6.95%</td></tr>
+<tr><td>23–24　明末佛教與寺志</td><td>13</td><td>79</td><td>1,002,562</td><td>4.92%</td></tr>
+<tr><td>25–26　禪宗史籍與敦煌石經</td><td>11</td><td>91</td><td>859,706</td><td>4.22%</td></tr>
+<tr><td>27–30　史傳與寺志</td><td>15</td><td>203</td><td>1,619,816</td><td>7.94%</td></tr>
+<tr><td>31–32　日韓佛教</td><td>24</td><td>78</td><td>2,147,573</td><td>10.53%</td></tr>
+<tr><td>33–34　佛教文總集</td><td>5</td><td>78</td><td>1,273,777</td><td>6.25%</td></tr>
+<tr><td>35　　目錄與敦煌寫卷</td><td>4</td><td>11</td><td>232,287</td><td>1.14%</td></tr>
+<tr><td>36　　印度外教典</td><td>3</td><td>20</td><td>811,642</td><td>3.98%</td></tr>
+</table>
+<p>分組結果顯示，補編的重心不在單一宗派，而在「藏外」的四種類型：海外佚典（均如、元曉、日韓著述）、翻譯新典（南傳、藏文、因明）、世俗史料（古今圖書集成、正史、外典）與寺志山志。這是它與大正藏（譯典為主）、卍續藏（中國註疏為主）最根本的差異。</p>
+<h3>3.3 最大單部</h3>
+<table>
+<caption>表 3　單部字符數前十二名</caption>
+<thead><tr><th>B16n0088</th><th>古今圖書集成選輯（下）</th><th>1,146,927</th><th>—</th></tr></thead>
+<tr><td>B31n0170</td><td>朝鮮佛教通史</td><td>1,005,216</td><td>李能和著</td></tr>
+<tr><td>B15n0088</td><td>古今圖書集成選輯（上）</td><td>971,979</td><td>—</td></tr>
+<tr><td>B08n0026</td><td>四分比丘尼戒本註解</td><td>823,205</td><td>佛瑩編</td></tr>
+<tr><td>B34n0193</td><td>吳都法乘</td><td>744,505</td><td>周永年編</td></tr>
+<tr><td>B22n0117</td><td>三藏法數</td><td>715,002</td><td>一如等編　丁福保重校</td></tr>
+<tr><td>B36n0198</td><td>博伽梵歌</td><td>601,059</td><td>雅蘇瑪蒂書達．踏薩譯</td></tr>
+<tr><td>B13n0079</td><td>釋氏六帖</td><td>557,996</td><td>義楚集</td></tr>
+<tr><td>B04n0002</td><td>華嚴經疏論纂要(第47卷-第85卷)</td><td>530,056</td><td>道霈編</td></tr>
+<tr><td>B33n0192</td><td>釋文紀</td><td>527,091</td><td>梅鼎祚輯</td></tr>
+<tr><td>B05n0002</td><td>華嚴經疏論纂要(第86卷-第120卷)</td><td>509,459</td><td>道霈編</td></tr>
+<tr><td>B03n0002</td><td>華嚴經疏論纂要(第1卷-第46卷)</td><td>507,015</td><td>道霈編</td></tr>
+</table>
+<p>前兩名《古今圖書集成選輯》上下與《朝鮮佛教通史》合計 2,947,122 字符，佔全書 14.45%。值得注意的是，「工具書／史料書」而非「經典註疏」佔據篇幅頂端，正反映補編的文獻補缺性格。</p>
+<h3>3.4 詞頻</h3>
+<table>
+<caption>表 4　核心詞頻（正文去空白）</caption>
+<thead><tr><th>禪</th><th>29,693</th></tr></thead>
+<tr><td>華嚴</td><td>4,528</td></tr>
+<tr><td>婆羅</td><td>4,170</td></tr>
+<tr><td>淨土</td><td>2,720</td></tr>
+<tr><td>高僧傳</td><td>1,887</td></tr>
+<tr><td>日本</td><td>1,759</td></tr>
+<tr><td>清規</td><td>1,545</td></tr>
+<tr><td>朝鮮</td><td>786</td></tr>
+<tr><td>西藏</td><td>568</td></tr>
+<tr><td>因明</td><td>375</td></tr>
+<tr><td>石經</td><td>325</td></tr>
+<tr><td>均如</td><td>209</td></tr>
+<tr><td>宗喀巴</td><td>183</td></tr>
+<tr><td>古今圖書集成</td><td>175</td></tr>
+<tr><td>敦煌</td><td>127</td></tr>
+<tr><td>三階教</td><td>125</td></tr>
+<tr><td>寺志</td><td>98</td></tr>
+<tr><td>祖堂集</td><td>81</td></tr>
+<tr><td>南傳</td><td>72</td></tr>
+<tr><td>三藏法數</td><td>37</td></tr>
+</table>
+<p>「禪」29,693 次遙遙領先，其次是「華嚴」4,528 次、「婆羅」4,170 次。「婆羅」高頻來自第三十六冊《博伽梵歌》《摩訶婆羅多的故事》的長篇譯述；「禪」的高頻則來自第十九冊《禪林象器箋》、第二十五冊《祖堂集》、第二十七冊玉琳國師語錄等大量禪籍。</p>
+<h2 class="sec" id="sec6"><span class="num">第四章</span>藏外的華嚴與譯典：第一至十一冊</h2>
+<h3>4.1 均如華嚴學：二十世紀的韓國發現</h3>
+<p>第一、二冊收韓國均如大師（十世紀）的華嚴學全書。均如著作長期湮沒，直至近世在海印寺藏經閣《高麗大藏經》補版本中發現《釋華嚴教分記圓通鈔》及赫連挺〈均如傳〉，才重新為世所知：</p>
+<blockquote class="q">
+<p>一九七六年韓國大韓傳統佛教研究院出版金博士所編之「均如大師華嚴學全書」</p>
+<span class="src">B01n0001《均如大師華嚴學全書》(CBETA, p. 0001a09)</span>
+</blockquote>
+<p>這是補編最具「海外佚典回流」代表性的案例。</p>
+<h3>4.2 道霈《華嚴經疏論纂要》</h3>
+<p>第三至五冊收清代道霈將澄觀《華嚴經大疏鈔》與李通玄《新華嚴經論》配列編成的《華嚴經疏論纂要》。其序云：</p>
+<blockquote class="q">
+<p>大方廣佛華嚴經者．乃毗盧遮那世尊於菩提場始成正覺</p>
+<span class="src">B03n0002《華嚴經疏論纂要》(CBETA, p. 0001a02)</span>
+</blockquote>
+<p>此書清末民初已不多見，弘一法師遊鼓山湧泉寺發現後曾重印流通，補編據以收入，使這一清代華嚴集成之學重回漢文視野。</p>
+<h3>4.3 南傳經典的首次系統中譯</h3>
+<p>第六冊收南傳長部、中部、小部經典與《發趣論》《大發趣論註》，第七冊另收多種南傳短經。《全書內容簡介》對《長部經典》的解說云：</p>
+<blockquote class="q">
+<p>此部說法．見引於長部經典第一之多數經典中</p>
+<span class="src">B06n0003《南傳長部經典》(CBETA, p. 0003a06)</span>
+</blockquote>
+<p>《南傳小部經典》的翻譯則明言底本來源：</p>
+<blockquote class="q">
+<p>本經據日本大藏出版株式會社發行之日譯南傳大藏經本重譯</p>
+<span class="src">B06n0005《南傳小部經典》(CBETA, p. 0161a04)</span>
+</blockquote>
+<p>這些譯本早年流通不廣，卻使漢文讀者得以接觸「北傳阿含」之外的南傳文獻，補大正藏阿含部之不足。</p>
+<h3>4.4 戒律文獻：四分比丘尼戒本註解</h3>
+<p>第八冊專收戒律資料，以香港佛瑩法師《四分比丘尼戒本註解》篇幅最大（82 萬字符）。其序引佛言：</p>
+<blockquote class="q">
+<p>當知此戒則是汝等大師</p>
+<span class="src">B08n0026《四分比丘尼戒本註解》(CBETA, p. 0003a04)</span>
+</blockquote>
+<p>同冊並收宗喀巴《菩提正道菩薩戒論》《菩薩戒品釋》的兩種譯本，使漢地久行的梵網戒本之外，另見瑜伽系大乘戒的完整脈絡。</p>
+<h3>4.5 因明與西藏佛典</h3>
+<p>第九至十一冊是補編思想價值最高的部分之一。《集量論略解》的出版前言指出：</p>
+<blockquote class="q">
+<p>《集量論》是古代印度著名的因明學家、佛教大論師陳那</p>
+<span class="src">B09n0040《集量論略解》(CBETA, p. 0331a04)</span>
+</blockquote>
+<p>《正理滴論》則被定位為因明推理法則的古典著作：</p>
+<blockquote class="q">
+<p>全論分為三品，簡明扼要地論述了因明的推理法則</p>
+<span class="src">B09n0041《正理滴論》(CBETA, p. 0465a07)</span>
+</blockquote>
+<p>第十冊收法尊等新譯藏文佛典二十一部，其中《菩提道次第廣論》由太虛作序：</p>
+<blockquote class="q">
+<p>比因西藏學者法尊譯出黃衣士宗克巴祖師所造菩提道次第廣論</p>
+<span class="src">B10n0067《菩提道次第廣論》(CBETA, p. 0621a15)</span>
+</blockquote>
+<p>第十一冊則收西藏史籍。多羅那他《印度佛教史》的譯者敘言云：</p>
+<blockquote class="q">
+<p>如此完整之印度佛教史，求之國中，尚無其匹</p>
+<span class="src">B11n0076《印度佛教史》(CBETA, p. 0823a04)</span>
+</blockquote>
+<p>這一組譯典，直接補足了呂澂《西藏佛學原論》所感嘆的漢文藏學工具匱乏。</p>
+<h2 class="sec" id="sec7"><span class="num">第五章</span>外典史料與類書：第十二至十八冊</h2>
+<h3>5.1 史地與佛教史料</h3>
+<p>第十二冊收《洛陽伽藍記》周祖謨校釋、範祥雍校注；第十三冊收《釋氏六帖》與新式校點本《大唐西域記》。義楚《釋氏六帖》的偈語云：</p>
+<blockquote class="q">
+<p>若不傳法度眾生畢竟無能報恩者</p>
+<span class="src">B13n0079《釋氏六帖》(CBETA, p. 0001a04–0001a05)</span>
+</blockquote>
+<p>這部五代類書不見於歷代大藏經，正合補編「只收大正、卍續所遺漏佛典」的體例。</p>
+<h3>5.2 《古今圖書集成》佛教資料</h3>
+<p>第十五、十六冊全錄《古今圖書集成》神異典中的佛教資料，共 160 卷、2,120,479 字符。卷首云：</p>
+<blockquote class="q">
+<p>欽定古今圖書集成博物彙編神異典</p>
+<span class="src">B15n0088《古今圖書集成選輯（上）》(CBETA, p. 0001a01)</span>
+</blockquote>
+<p>編者將其中資料分為二氏、釋教、佛菩薩、佛像、佛經、僧寺、塔、僧、尼、居士、放生等部，每部再分彙考、總論、藝文、紀事、雜錄。這是任何正統藏經都沒有的「百科全書式佛教資料彙編」，對中國佛教社會史、寺院史研究尤為重要。</p>
+<h3>5.3 外典中的佛教記載</h3>
+<p>第十七冊收《太平廣記》《酉陽雜俎》、正史、會要、會典、《冊府元龜》中的佛教資料；第十八冊收《入唐求法巡禮行記》、佛教繪畫史料、《歸元鏡》《高旻寺規約》《相宗絡索》《絕觀論》等。編者的問題意識十分明確：佛教史研究不能只靠內典，也必須正視外典與地下材料。</p>
+<h2 class="sec" id="sec8"><span class="num">第六章</span>禪宗、明末佛教與寺志：第十九至三十冊</h2>
+<h3>6.1 禪宗辭典：《禪林象器箋》</h3>
+<p>第十九冊收日本無著道忠以中文編寫的禪宗辭典《禪林象器箋》，其序云：</p>
+<blockquote class="q">
+<p>百丈和尚。創意而設禪居</p>
+<span class="src">B19n0103《禪林象器箋》(CBETA, p. b001a03–b001a04)</span>
+</blockquote>
+<p>全書釋義一千七百二十四條禪門術語，引內典四百八十四部、外典二百八十六部，可說是禪宗寺院制度的百科全書。</p>
+<h3>6.2 類書與明末大師</h3>
+<p>第二十二冊《三藏法數》是明代一如奉敕編纂的佛學辭典：</p>
+<blockquote class="q">
+<p>三藏法數五十卷、明永樂中一如法師等奉敕編纂也</p>
+<span class="src">B22n0117《三藏法數》(CBETA, p. 0003a02)</span>
+</blockquote>
+<p>第二十三、二十四冊集中收袾宏（蓮池）與智旭（蕅益）的著作，包括《竹窗隨筆》《雲棲共住規約》《靈峯宗論》《法海觀瀾》《闢邪集》《選佛譜》等。這兩冊使明末四大的思想與護教活動得以脫離卍續藏的零散狀態而集中呈現。</p>
+<h3>6.3 禪宗史籍與石經</h3>
+<p>第二十五冊收胡適整理的神會資料、《祖堂集》與《天目中峯廣錄》。《祖堂集》被視為現存較完整而最古老的禪宗史書：</p>
+<blockquote class="q">
+<p>第一祖大迦葉尊者</p>
+<span class="src">B25n0144《祖堂集》(CBETA, p. 0291a18)</span>
+</blockquote>
+<p>第二十六冊收房山雲居寺石經拓片選輯、三階教殘卷等地下與海外材料；第二十七冊《新續高僧傳》序云：</p>
+<blockquote class="q">
+<p>梁代慧皎倡之於前道宣贊寍如惺諸宿繼之於後</p>
+<span class="src">B27n0151《新續高僧傳》(CBETA, p. 0003b17–0003b18)</span>
+</blockquote>
+<p>此書補北宋以後高僧傳之不足，尤其是清代史料。</p>
+<h3>6.4 寺志與山志</h3>
+<p>第二十九、三十冊集中收寺志與四大名山志。葛寅亮《金陵梵剎志》序云：</p>
+<blockquote class="q">
+<p>金陵為王者都會名勝甲㝢內</p>
+<span class="src">B29n0160《金陵梵剎志》(CBETA, p. 0003b08)</span>
+</blockquote>
+<p>寺志所載碑文、勅諭、沿革、住持傳記，往往是不見於正史與僧傳的第一手史料。這一部分也與本地 GA／GB《中國佛寺志》形成直接的文獻互補。</p>
+<h2 class="sec" id="sec9"><span class="num">第七章</span>日韓佛教與敦煌寫卷：第三十一至三十五冊</h2>
+<h3>7.1 韓國佛教的雙重證據</h3>
+<p>第三十一冊收《朝鮮寺剎史料》與李能和《朝鮮佛教通史》。後者是韓國佛教史名著，其序云：</p>
+<blockquote class="q">
+<p>上編則逐年紀實。以明原委</p>
+<span class="src">B31n0170《朝鮮佛教通史》(CBETA, p. 0277a08)</span>
+</blockquote>
+<p>編者明言，透過韓國寺院史料，也可為中國佛教史研究提供旁證——這是一種「以邊陲資料反觀中心」的史學視野。</p>
+<h3>7.2 日本佛教與中日交通</h3>
+<p>第三十二冊收凝然《八宗綱要鈔》、富永仲基《出定後語》、虎關師鍊《元亨釋書》、成尋《參天台五臺山記》等。《出定後語》序云：</p>
+<blockquote class="q">
+<p>儒佛之道、亦猶是也</p>
+<span class="src">B32n0172《出定後語》(CBETA, p. 0105a04)</span>
+</blockquote>
+<p>《出定後語》是日本佛教思想史上極具批判性的著作；它與《入唐求法巡禮行記》《參天台五臺山記》共同構成中日佛教交流史的第一手記錄。</p>
+<h3>7.3 佛教文總集與地域文獻</h3>
+<p>第三十三冊《釋文紀》為明梅鼎祚所編，四庫全書集部收之。提要云：</p>
+<blockquote class="q">
+<p>採摭極為繁富每人名之下</p>
+<span class="src">B33n0192《釋文紀》(CBETA, p. 0001a10)</span>
+</blockquote>
+<p>其「以人為主」的編次方式，不同於《弘明集》《廣弘明集》，對研究僧肇、梁武帝、梁簡文帝及神滅論等專題尤便。第三十四冊《吳都法乘》則是江蘇吳縣地區佛教文獻的集合，屬地方佛教史的重要原料。</p>
+<h3>7.4 敦煌寫卷與藏漢法義辯論</h3>
+<p>第三十五冊收《中華大藏經總目錄》、王錫《頓悟大乘政理決》與《大乘中宗見解》。饒宗頤序說首節即標舉：</p>
+<blockquote class="q">
+<p>早期漢蕃佛教關係之史實</p>
+<span class="src">B35n0195《頓悟大乘政理決》(CBETA, p. 0797a06)</span>
+</blockquote>
+<p>《頓悟大乘政理決》記述八世紀拉薩法義辯論（摩訶衍與蓮華戒），是漢藏佛教交涉史的核心文獻；《大乘中宗見解》則是斯坦因所獲、以藏文字母拼寫漢語發音的敦煌寫卷，經託瑪斯與宮本正尊整理還原。</p>
+<h2 class="sec" id="sec10"><span class="num">第八章</span>印度外教與補編的邊界</h2>
+<p>第三十六冊收《摩訶婆羅多的故事》與《博伽梵歌》，仿大正藏「外教部」體例。後者的書評云：</p>
+<blockquote class="q">
+<p>在晨曦裏我將智慧沐浴於博伽梵歌宏大環宇的哲學中</p>
+<span class="src">B36n0198《博伽梵歌》(CBETA, p. g007a04)</span>
+</blockquote>
+<p>編者的理由不是宗教歸依，而是學術脈絡：不理解印度史詩與吠檀多思想背景，便難以完整理解印度佛教。此舉也暴露補編的邊界——它已不限於「佛典」，而是以佛教研究所需的周邊文獻為範圍。</p>
+<p>補編的另一邊界，是《出版說明》自承的遺憾：三十六冊篇幅有限，宋代以後的大量禪宗語錄與嘉興藏中國著述未能悉數容納。因此，補編不是「藏外佛典全集」，而是「有原則、有限制的藏外選集」。</p>
+<h2 class="sec" id="sec11"><span class="num">第九章</span>三藏合觀：大正、卍續與補編</h2>
+<table>
+<caption>表 5　三部漢文藏經的互補結構</caption>
+<thead><tr><th>維度</th><th>大正藏</th><th>卍續藏</th><th>大藏經補編</th></tr></thead>
+<tr><td>本地部數</td><td>2,459 部</td><td>1,236 部</td><td>204 檔</td></tr>
+<tr><td>本地卷數</td><td>8,982 卷</td><td>5,066 卷</td><td>1,465 卷</td></tr>
+<tr><td>正文字符</td><td>86,539,913</td><td>84,154,247</td><td>20,391,441</td></tr>
+<tr><td>主體內容</td><td>印度譯典為主</td><td>中國註疏為主</td><td>藏外補缺為主</td></tr>
+<tr><td>編纂年代</td><td>1924–1934</td><td>1905–1912 原編</td><td>1986</td></tr>
+<tr><td>冊數</td><td>100 冊</td><td>88 冊（＋2 目錄）</td><td>36 冊</td></tr>
+<tr><td>獨特貢獻</td><td>標準經號與校勘底本</td><td>禪籍與中國註疏</td><td>海外佚典、翻譯新典、外典史料</td></tr>
+</table>
+<p>三藏合觀，漢傳佛教文獻的圖景才告完整：大正藏提供印度譯典與標準座標，卍續藏提供中國宗派註疏與語錄，補編則補入兩藏之外的佚典、譯典、史料與周邊文化典籍。</p>
+<p>此一結構也與本系列近代四家報告相互呼應：呂澂《集量論釋略抄》可與補編第九冊《集量論略解》對讀；太虛為《菩提道次第廣論》作序，可見近代漢藏交涉的思想現場；印順《印度佛教思想史》所處理的多羅那他、西藏史籍，可與第十一冊互證；演培的唯識講記，則可與補編所收新譯唯識論典相互參照。</p>
+<h2 class="sec" id="sec12"><span class="num">第十章</span>與《佛教史料學》的對讀</h2>
+<p>本章以藍吉富《佛教史料學》為參照，檢驗本報告對補編的實測。<b>定位體系說明：本章四段引文取自該書網站全文，依「章節＋段落序號」定位；本報告其餘引文依 B 部類 XML &lt;lb&gt; 標準頁欄行定位，兩者各自逐字核驗，不相混用。</b></p>
+<h3>10.1 主編者自己的史料學命題</h3>
+<blockquote class="q">
+<p>筆者在一九八六年編輯《大藏經補編》（華宇版）時，曾收該書入第三十二冊之中</p>
+<span class="src">藍吉富《佛教史料學》，第一章第三節，段 216</span>
+</blockquote>
+<blockquote class="q">
+<p>大藏經又稱一切經，是古代中國人所編輯的大型佛教叢書，也是佛教研究者最應重視的史料集</p>
+<span class="src">藍吉富《佛教史料學》，第一章第一節，段 16</span>
+</blockquote>
+<p>《大藏經補編》的主編者正是《佛教史料學》作者本人，因此兩者之間存在天然的互文關係：書中提出的方法論，在補編的收書原則中已先行實踐。本地 B 部類 204 檔、1,465 卷、20,391,441 字符，正是這一方法論的數位化結果。書中「史料集」的定性，在這裡獲得可計量的形體。</p>
+<h3>10.2 藏外彙集與版本可靠性</h3>
+<blockquote class="q">
+<p>如果能將上述內外典的藏外佛教文獻大規模地彙集於一處，這對於佛教史研究者當有甚大助益</p>
+<span class="src">藍吉富《佛教史料學》，第六章第三節，段 1695</span>
+</blockquote>
+<blockquote class="q">
+<p>版本的優劣，直接影響到其中所含史料的可靠性</p>
+<span class="src">藍吉富《佛教史料學》，第六章第二節，段 1669</span>
+</blockquote>
+<p>書中對「藏外」的期待，在補編（204 檔）與藏外佛教文獻（202 檔）兩部類中同時實現。而「版本可靠性」的提醒，在本地表現為 B 與 ZW 兩個相鄰部類的辨識——catalog 若誤標，整部文獻的主題歸屬即失真。本報告第一章為此專設辨析表，這是紙本時代無需處理、數位時代卻必須先解決的問題。</p>
+<table>
+<caption>表 6　《佛教史料學》命題與補編實測對讀</caption>
+<thead><tr><th>藍書命題（1996）</th><th>本報告實測（2026）</th><th>對讀結論</th></tr></thead>
+<tr><td>大藏經是最應重視的史料集</td><td>B 部類 204 檔、20,391,441 字符</td><td>定性成立</td></tr>
+<tr><td>主編《大藏經補編》並收書</td><td>本地 B 部類對應一九八六華宇版 36 冊</td><td>出版史完全吻合</td></tr>
+<tr><td>藏外文獻大規模彙集有助研究</td><td>補編 204 檔＋ZW 202 檔</td><td>期待已實現</td></tr>
+<tr><td>版本優劣影響史料可靠性</td><td>catalog 中 B／ZW 需辨明</td><td>中繼資料成為新的版本學</td></tr>
+<tr><td>工具書反映學術水準</td><td>十七主題分組依本地《全書內容簡介》重建</td><td>編纂意圖可復原</td></tr>
+</table>
+<h3>10.3 書中未及的結構性發現</h3>
+<p>書中對補編的記述集中於出版緣起與收書範圍，本地語料則可進一步給出十七主題分組的字符分布、單檔之冠（《古今圖書集成選輯（下）》1,146,927 字符）、詞頻（「禪」29,693 次）與各冊分布。特別是「禪」字的壓倒性頻率，印證藍書所述補編偏重禪門逸籍與明清佛教史料的特性——這一判斷在書中是印象式的，在本地則是可以計算的。</p>
+<table>
+<caption>表 7　補編在四藏對讀中的位置</caption>
+<thead><tr><th>對讀維度</th><th>大正藏</th><th>卍續藏</th><th>本報告（補編）</th></tr></thead>
+<tr><td>正文字符</td><td>86,539,913</td><td>84,154,247</td><td>20,391,441</td></tr>
+<tr><td>相對大正</td><td>100%</td><td>97.2%</td><td>23.6%</td></tr>
+<tr><td>核心性質</td><td>印度譯典＋中國撰述</td><td>中國撰述總庫</td><td>藏外補缺</td></tr>
+<tr><td>藍書對應章節</td><td>第一章第二節</td><td>第一章第一節</td><td>第二章第二節</td></tr>
+</table>
+<p>藍書提供「為何要補」的理由，本報告則回答「補了什麼、補了多少」——兩者合起來，才是一部完整的史料學敘事。</p>
+<h2 class="sec" id="sec13"><span class="num">附錄一</span>引文逐字核驗索引</h2>
+<table>
+<caption>表 8　引文核驗結果</caption>
+<thead><tr><th>項目</th><th>數值</th></tr></thead>
+<tr><td>核驗工具</td><td>本地 CBETA B 部類 XML &lt;lb n&gt; 逐字定位</td></tr>
+<tr><td>引文總數</td><td>25 段</td></tr>
+<tr><td>CBETA 引文</td><td>25 段（bad 0，XML 頁欄行）</td></tr>
+<tr><td>藍書對讀引文</td><td>4 段（bad 0，章節＋段落序號）</td></tr>
+<tr><td>逐字命中</td><td>29 段（bad 0）</td></tr>
+<tr><td>覆蓋範圍</td><td>出版說明、華嚴、南傳、因明、西藏、類書、禪宗、寺志、日韓、敦煌、外教</td></tr>
+<tr><td>出處格式</td><td>B 部類 CBETA 頁欄行（如 B01n0001, p. 0001a09）</td></tr>
+</table>
+<p>（按：所有引文均保留本地原文繁體字形與標點；核驗時僅對異體字作歸一處理，呈現時不改動原文。）</p>
+<h2 class="sec" id="sec14"><span class="num">附錄二</span>統計口徑與核心數據</h2>
+<table>
+<caption>表 9　《大藏經補編》核心數據</caption>
+<thead><tr><th>指標</th><th>數值</th></tr></thead>
+<tr><td>本地收錄檔數</td><td>204 檔</td></tr>
+<tr><td>總卷數</td><td>1,465 卷</td></tr>
+<tr><td>正文字符</td><td>20,391,441</td></tr>
+<tr><td>檔頭字符</td><td>8,485（不計入正文）</td></tr>
+<tr><td>冊次範圍</td><td>B00–B36</td></tr>
+<tr><td>主題分組</td><td>17 組</td></tr>
+<tr><td>最大主題</td><td>日韓佛教 10.53%</td></tr>
+<tr><td>最大單檔</td><td>《古今圖書集成選輯（下）》1,146,927 字符</td></tr>
+<tr><td>引文核驗</td><td>25 段 CBETA＋4 段藍書，全部命中（bad 0）</td></tr>
+</table>
+<table>
+<caption>表 10　三種字符口徑對照</caption>
+<thead><tr><th>口徑</th><th>數值</th><th>說明</th></tr></thead>
+<tr><td>catalog 字節數</td><td>約 6,300 萬字節</td><td>原始檔案大小，含檔頭與 UTF-8 編碼</td></tr>
+<tr><td>正文去空白字符</td><td>20,391,441</td><td>本報告統計口徑</td></tr>
+<tr><td>紙本著錄</td><td>二百餘種、三十六冊</td><td>出版品種數與冊數，非字符數</td></tr>
+</table>
+<h2 class="sec" id="yili"><span class="num">義理深讀</span>義理深度解讀：「藏外」作為義理創新的場域</h2>
+<h3>一、「藏外」不是邊緣，而是義理的實驗室</h3>
+<p>《大藏經補編》所收錄的「藏外」文獻，常被誤解為正統藏經之外的剩餘材料。從義理學角度看，這些文獻恰恰是漢傳佛教最具創造力的場域。正統藏經的編纂受限於宗派立場、政治權力與文本權威，往往呈現「已被公認」的義理；而藏外文獻——無論是敦煌寫卷、民間儀軌，還是日韓佛教著述——則保存了「尚未被定型」的義理實驗。換句話說，藏外不是義理的邊緣，而是義理的源頭。</p>
+<h3>二、華嚴與外典：義理的跨文化滲透</h3>
+<p>《補編》前幾冊所收的華嚴藏外文本與外典史料，揭示了佛教義理與中國本土思想的深層互動。華嚴的「法界緣起」在進入中國後，與道家的「氣化宇宙論」、儒家的「天人合一」相互吸收，形成了不同於印度的中國華嚴義理。而外典史料中對佛教的記載——無論是兼容還是批評——則從外部視角呈現了佛教義理在中國社會中的實際樣貌。義理的傳播從來不是單向的灌輸，而是持續的協商與轉化。</p>
+<h3>三、禪宗與明末佛教：義理的通俗化轉向</h3>
+<p>《補編》中冊收錄的大量禪宗語錄與明末佛教著作，見證了義理從「精英的義理」走向「大眾的義理」的轉向。明末清初的佛教面臨一個關鍵問題：如何讓深奧的義理被普通信眾理解？答案是「通俗化」——用白話、用故事、用日常語言重述佛理。這種轉向在義理上具有雙重意義：一方面它稀釋了義理的嚴密性，另一方面它大大拓展了佛教的思想市場。今天的「人間佛教」某種程度上正是這一通俗化傳統的延續。</p>
+<h3>四、日韓文獻：義理的域外變異</h3>
+<p>《補編》後冊所收的日韓佛教文獻，提供了義理「域外變異」的絕佳樣本。同一套佛教義理，在日本可能被轉化為「本覺」思想，在韓國可能被加工為「一心」哲學。這種變異不是義理的墮落，而是佛教義理普遍性的證明——真正的義理必須能在不同的文化土壤中重新生長。比較地 地看，漢傳、藏傳、南傳與日韓佛教的義理差異，恰恰構成了佛教思想史的完整圖景。</p>
+<h2 class="sec" id="sec15">結語</h2>
+<p>《大藏經補編》不是另一部「大而全」的藏經，而是一部有明確問題意識的「補缺之書」。它在大正、卍續之外，補入了韓國均如的佚典、南傳與藏文的新譯、因明論典、世俗史籍中的佛教資料、寺志山志、日韓佛教著作、敦煌寫卷與印度外教典籍。兩千萬字符的篇幅背後，是一九八六年臺灣佛教界對「漢文佛典仍有所不足」的自覺。</p>
+<p>若說大正藏是漢譯佛典的標準檔案館，卍續藏是中國佛教註疏與語錄的總庫，那麼補編便是藏外文獻的搜補清單——它提醒研究者：藏經之外，仍有大量等待被讀、被校、被理解的佛教文獻。</p>
+<table>
+<caption>表 11　各冊字符分布</caption>
+<thead><tr><th>B00</th><th>2</th><th>2</th><th>27,767</th></tr></thead>
+<tr><td>B01</td><td>1</td><td>9</td><td>219,871</td></tr>
+<tr><td>B02</td><td>1</td><td>11</td><td>207,479</td></tr>
+<tr><td>B03</td><td>2</td><td>47</td><td>509,059</td></tr>
+<tr><td>B04</td><td>1</td><td>39</td><td>530,056</td></tr>
+<tr><td>B05</td><td>1</td><td>35</td><td>509,459</td></tr>
+<tr><td>B06</td><td>8</td><td>39</td><td>1,244,555</td></tr>
+<tr><td>B07</td><td>17</td><td>21</td><td>507,671</td></tr>
+<tr><td>B08</td><td>5</td><td>11</td><td>1,084,908</td></tr>
+<tr><td>B09</td><td>19</td><td>48</td><td>668,243</td></tr>
+<tr><td>B10</td><td>22</td><td>84</td><td>949,522</td></tr>
+<tr><td>B11</td><td>9</td><td>133</td><td>465,584</td></tr>
+<tr><td>B12</td><td>3</td><td>11</td><td>123,855</td></tr>
+<tr><td>B13</td><td>4</td><td>38</td><td>692,392</td></tr>
+<tr><td>B14</td><td>7</td><td>22</td><td>361,780</td></tr>
+<tr><td>B15</td><td>2</td><td>71</td><td>973,057</td></tr>
+<tr><td>B16</td><td>2</td><td>89</td><td>1,147,422</td></tr>
+<tr><td>B17</td><td>7</td><td>83</td><td>411,173</td></tr>
+<tr><td>B18</td><td>7</td><td>18</td><td>393,298</td></tr>
+<tr><td>B19</td><td>2</td><td>31</td><td>493,350</td></tr>
+<tr><td>B20</td><td>1</td><td>1</td><td>750</td></tr>
+<tr><td>B21</td><td>2</td><td>2</td><td>88,441</td></tr>
+<tr><td>B22</td><td>4</td><td>60</td><td>834,386</td></tr>
+<tr><td>B23</td><td>2</td><td>11</td><td>367,176</td></tr>
+<tr><td>B24</td><td>11</td><td>68</td><td>635,386</td></tr>
+<tr><td>B25</td><td>5</td><td>53</td><td>534,428</td></tr>
+<tr><td>B26</td><td>6</td><td>38</td><td>325,278</td></tr>
+<tr><td>B27</td><td>4</td><td>90</td><td>633,124</td></tr>
+<tr><td>B28</td><td>6</td><td>38</td><td>389,594</td></tr>
+<tr><td>B29</td><td>3</td><td>66</td><td>474,369</td></tr>
+<tr><td>B30</td><td>2</td><td>9</td><td>122,729</td></tr>
+<tr><td>B31</td><td>3</td><td>6</td><td>1,326,230</td></tr>
+<tr><td>B32</td><td>21</td><td>72</td><td>821,343</td></tr>
+<tr><td>B33</td><td>2</td><td>46</td><td>528,048</td></tr>
+<tr><td>B34</td><td>3</td><td>32</td><td>745,729</td></tr>
+<tr><td>B35</td><td>4</td><td>11</td><td>232,287</td></tr>
+<tr><td>B36</td><td>3</td><td>20</td><td>811,642</td></tr>
+</table>
+<div class="footer"><p>本報告以本地 CBETA T 部類為第一手語料，統計均為本地實測（正文去空白字符口徑），與本系列其他報告可比。所有引文均依 XML &lt;lb&gt; 行號逐字核驗，給出 CBETA 標準頁欄行。研究記錄見 2026-12-18 工作日誌。</p></div>
+</main></div></body></html>

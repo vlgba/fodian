@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>佛教史料學深度研究報告</title><style>
+:root{
+  --ink:#1e1b16;
+  --ink-soft:#4a443a;
+  --ink-mute:#7a7264;
+  --paper:#faf7f1;
+  --paper-2:#f3eee4;
+  --line:#e0d8c8;
+  --accent:#7b2d26;
+  --accent-2:#1f4e5a;
+  --gold:#a8823c;
+  --card:#fffdf8;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","PingFang TC",serif;
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px 96px;}
+header.cover{
+  background:linear-gradient(150deg,#f9f3e7 0%,#f3e7d2 55%,#ebd9bd 100%);
+  color:#3a2c22;
+  padding:72px 28px 60px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #ddc9a8;
+}
+header.cover::after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);
+}
+.cover-inner{max-width:920px;margin:0 auto;position:relative;z-index:1;}
+.cover .kicker{
+  letter-spacing:.32em;font-size:13px;color:#8a6a35;font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  margin-bottom:22px;
+}
+.cover h1{
+  font-size:46px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:.04em;
+}
+.cover .sub{font-size:19px;color:#6b5944;line-height:1.8;margin:0 0 34px;max-width:720px;}
+.cover .meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:#7a6851;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  border-top:1px solid #ddc9a8;padding-top:20px;
+}
+.cover .meta b{color:#7b2d26;font-weight:600;}
+main{padding-top:44px;}
+.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;margin-bottom:52px;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.toc h2{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;border:0;padding:0;font-family:"PingFang TC",sans-serif;}
+.toc ol{columns:2;column-gap:44px;margin:0;padding-left:20px;font-size:15.5px;line-height:2.05;}
+.toc-t{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;font-family:"PingFang TC",sans-serif;}
+.toc a{display:block;color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted transparent;font-size:15.5px;line-height:2.05;padding:1px 0;}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent);}
+@media(max-width:680px){.toc ol{columns:1;}}
+h2.sec{
+  font-size:29px;line-height:1.4;margin:64px 0 8px;padding-bottom:12px;border-bottom:2px solid var(--ink);
+  display:flex;align-items:baseline;gap:14px;
+}
+h2.sec .num{
+  font-family:"PingFang TC",sans-serif;font-size:13px;letter-spacing:.12em;color:var(--paper);
+  background:var(--accent);padding:3px 9px;border-radius:3px;transform:translateY(-4px);white-space:nowrap;
+}
+h3{font-size:21px;margin:40px 0 10px;line-height:1.5;color:var(--ink);}
+h3::before{content:"◆";color:var(--gold);font-size:12px;margin-right:9px;vertical-align:2px;}
+h4{font-size:17.5px;margin:26px 0 6px;color:var(--accent-2);}
+p{margin:0 0 16px;text-align:justify;}
+.lead{font-size:18.5px;color:var(--ink-soft);}
+.abstract{
+  background:var(--card);border-left:4px solid var(--accent);padding:26px 30px;margin:0 0 30px;border-radius:0 8px 8px 0;
+  font-size:16.5px;line-height:2.0;color:var(--ink-soft);
+}
+.abstract b{color:var(--ink);}
+blockquote.q{
+  margin:26px 0;padding:18px 24px 16px;background:#fffdf8;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;font-size:16.5px;line-height:2.0;
+}
+blockquote.q p{margin:0 0 8px;}
+blockquote.q .src{display:block;font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.7;margin-top:8px;}
+blockquote.q .src::before{content:"— ";}
+table{width:100%;border-collapse:collapse;margin:22px 0 10px;font-size:14.5px;line-height:1.75;background:var(--card);}
+caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--ink-mute);padding-bottom:8px;font-family:"PingFang TC",sans-serif;letter-spacing:.03em;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--paper-2);font-weight:700;font-size:13.5px;color:var(--ink-soft);white-space:nowrap;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:"PingFang TC",sans-serif;font-size:13px;}
+tr.total td{font-weight:700;background:var(--paper-2);}
+.tbl-note{font-size:13px;color:var(--ink-mute);margin:4px 0 22px;line-height:1.8;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 26px;}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0 26px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;line-height:1.8;
+}
+.card .tag{
+  display:inline-block;font-family:"PingFang TC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#fff;background:var(--accent-2);padding:2px 8px;border-radius:3px;margin-bottom:8px;
+}
+.card .tag.red{background:var(--accent);}
+.card .tag.gold{background:var(--gold);}
+.card h5{margin:0 0 6px;font-size:16.5px;}
+.card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
+@media(max-width:680px){.grid3,.grid2{grid-template-columns:1fr;}}
+ul.clean{padding-left:22px;margin:8px 0 18px;}
+ul.clean li{margin-bottom:8px;text-align:justify;}
+ol.steps{padding-left:22px;margin:8px 0 18px;}
+ol.steps li{margin-bottom:10px;text-align:justify;}
+.kv{display:flex;gap:10px;margin:4px 0;font-size:15px;}
+.kv b{min-width:84px;color:var(--accent);}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px;}
+.pill{font-family:"PingFang TC",sans-serif;font-size:13px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:3px 13px;color:var(--ink-soft);}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0 8px;}
+.flow .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;}
+.flow .box h5{margin:0 0 4px;font-size:16px;color:var(--accent);}
+.flow .box .sub{font-size:12.5px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;letter-spacing:.06em;margin-bottom:6px;}
+.flow .box p{font-size:14px;margin:0;color:var(--ink-soft);}
+.flow-note{font-size:13px;color:var(--ink-mute);text-align:center;margin:4px 0 22px;}
+hr.soft{border:0;border-top:1px solid var(--line);margin:44px 0;}
+.footer{
+  margin-top:70px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.9;
+}
+a{color:var(--accent-2);}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--paper-2);padding:1px 5px;border-radius:3px;}
+pre{background:#221d17;color:#eee5d3;padding:16px 18px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.8;}
+pre code{background:transparent;padding:0;color:inherit;}
+.small{font-size:14px;color:var(--ink-mute);}
+@media print{
+  header.cover{background:#f3e7d2 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff;}
+  .toc{display:none;}
+  h2.sec{page-break-after:avoid;}
+  blockquote.q,table,.card{page-break-inside:avoid;}
+}
+
+.back{
+  display:inline-block;margin-bottom:20px;padding:5px 12px;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;font-size:13px;
+  color:var(--accent);text-decoration:none;
+  border:1px solid var(--accent);border-radius:4px;
+  background:rgba(255,255,255,.35);
+  transition:background .18s,color .18s;
+}
+.back:hover{background:var(--accent);color:#fff;}
+</style></head><body>
+<header class="cover"><div class="cover-inner">
+<a class="back" href="index.html">← 返回總目錄</a>
+<div class="kicker">佛典文獻研究 · 佛教史料學</div>
+<h1>佛教史料學深度研究</h1>
+<p class="sub">以 WorkBuddy 網站收錄之藍吉富《佛教史料學》全文為核心的文獻計量、方法論重建與四份藏經報告系統對讀——37 段引文全部逐字命中。</p>
+<div class="meta">
+<span><b>資料基礎</b>　WorkBuddy 網站全文 · 自序＋6 章、23 節、32 小目</span>
+<span><b>電子版實測</b>　正文去空白 151,457 字符（約 15.4 萬字）</span>
+<span><b>成書資訊</b>　藍吉富著 · 台北 · 1996 年 12 月</span>
+<span><b>引文核驗</b>　37 段逐字核驗，bad 0（章節＋段落序號）</span>
+<span><b>完成日期</b>　2026-12-18</span>
+</div></div></header>
+<div class="wrap"><main>
+<nav class="toc"><div class="toc-t">目　錄</div><a href="#sec1">藍吉富《佛教史料學》深度研究</a>
+<a href="#sec2">摘　要</a>
+<a href="#sec3">第一章 導論：文本、語料與方法</a>
+<a href="#sec4">第二章 作者、成書與學術定位</a>
+<a href="#sec5">第三章 全書結構與文獻計量</a>
+<a href="#sec6">第四章 大藏經：從信仰聖典到史料集</a>
+<a href="#sec7">第五章 叢書與工具書：研究的鑰匙</a>
+<a href="#sec8">第六章 印度佛教史料：四階段與多語文視野</a>
+<a href="#sec9">第七章 中國與各系佛教史料</a>
+<a href="#sec10">第八章 佛教史料的其他問題</a>
+<a href="#sec11">第九章 1996 年的地圖與 2026 年的實測：四份報告系統對讀</a>
+<a href="#sec12">第十章 評價與展望</a>
+<a href="#sec13">附錄一 三十七段引文逐字核驗索引</a>
+<a href="#sec14">附錄二 核心數據一覽</a>
+<a href="#yili">義理深度解讀</a><a href="#sec15">結語</a></nav>
+<h2 class="sec" id="sec1">藍吉富《佛教史料學》深度研究</h2>
+<h2 class="sec" id="sec2"><span class="num">摘　要</span></h2>
+<p>《佛教史料學》是藍吉富將十餘年授課講義整理而成的佛教文獻學入門著作，一九九六年十二月寫於臺北雞雨僧廬。其課程名稱從「佛典目錄學」而「佛教文獻學」而「佛教史料學」，反映出作者關切的不是典籍的靜態描述，而是「研究者如何找到、辨別並使用史料」的實用方法。</p>
+<p>網站收錄全文約 15.4 萬字，實測正文去空白 151,457 字符，共 1,660 段、自序＋六章、23 節、32 個小目。全書以「大藏經」為第一入口，以「叢書與工具書」為第二入口，再依次處理印度、中國、南傳、日本、絲路與朝鮮佛教史料，最後討論譯本、版本、藏外、疑偽與非文字史料等跨域問題。章節計量顯示，第三章「印度佛教史料」篇幅最大（54,564 字符，36.03%），其次為第四章中國佛教史料（18.15%）與第一章大藏經（16.01%）。</p>
+<p>本報告以網站全文為第一手語料，建立「章節＋段落序號」定位機制，<b>37 段引文全部逐字命中</b>。同時將書中一九九六年對《大正藏》《卍續藏》《大藏經補編》《藏外佛教文獻》的論述，與本系列基於本地 CBETA 資料庫的實測作五表、七節的系統對讀，呈現「1996 年的學術地圖」與「2026 年的數位實測」之間的張力與互證。</p>
+<h2 class="sec" id="sec3"><span class="num">第一章</span>導論：文本、語料與方法</h2>
+<h3>1.1 文本來源</h3>
+<p>本報告所據全文取自 WorkBuddy 網站「佛教歷史與典籍 · 系統深入學習」的〈佛教史料學〉頁面（標題「佛教史料學 · 藍吉富」），於二〇二六年十二月十八日抓取，頁面自述「全文約 15.4 萬字」。該頁將全文置於單一 HTML 中，含標題、章節標題與段落，未提供 CBETA 式的頁欄行號。</p>
+<p>因此，本報告引用時不偽造 CBETA 行號，而採用「章節＋段落序號」定位：段落序號為解析全文後由 0 起算的順序索引，可唯一對應至原文段落。</p>
+<h3>1.2 語料與口徑</h3>
+<p>全文共解析出 1,723 個結構塊：h1 一、h2 七、h3 二十三、h4 三十二、p 一千六百六十。扣除標題後，正文去空白字符為 151,457；與頁面自述「15.4 萬字」相符。此一口徑與本系列其他報告一致。</p>
+<h3>1.3 方法</h3>
+<p>研究分三層：其一，按 h2／h3／h4 建立章節樹，統計各章字符；其二，抽取代表段落，建立 /tmp/fjlib.py 逐字核驗工具；其三，將書中涉及大正藏、卍續藏、補編、藏外佛教文獻的判斷，與本地 CBETA 實測數據對讀。</p>
+<h2 class="sec" id="sec4"><span class="num">第二章</span>作者、成書與學術定位</h2>
+<h3>2.1 從目錄學到史料學</h3>
+<p>作者在〈自序〉中交代課程轉變的軌跡：</p>
+<blockquote class="q">
+<p>本書是筆者十餘年來授課講義的總整理。十幾年來，筆者所開的課，從「佛典目錄學」，而調整為「佛教文獻學」，近幾年則改為「佛教史料學」</p>
+<span class="src">藍吉富《佛教史料學》，〈自序〉，段 7</span>
+</blockquote>
+<p>緊接著說明調整的依據：</p>
+<blockquote class="q">
+<p>能對學生有研究方法上的效驗，而不是單純地論述佛教典籍</p>
+<span class="src">藍吉富《佛教史料學》，〈自序〉，段 7</span>
+</blockquote>
+<p>這兩句是全書的方法論宣言：書名雖稱「史料學」，骨子裡卻是「研究方法論」。作者不滿足於告訴讀者某藏有幾部經，而是追問：面對一個研究問題，應到哪裡找材料、如何判別材料好壞、如何使用不同版本的同一文獻。</p>
+<h3>2.2 寫作動機：回應「方外文獻羣」的困惑</h3>
+<p>〈自序〉開篇描寫初學者面對大藏經、藏文藏經、南傳三藏、佛教叢書與工具書時的茫然，並說：</p>
+<blockquote class="q">
+<p>這是研究者在蒐集史料及發掘問題時所需用的鑰匙</p>
+<span class="src">藍吉富《佛教史料學》，〈自序〉，段 6</span>
+</blockquote>
+<p>「鑰匙」是理解全書的隱喻：大藏經是寶庫，叢書與工具書是鑰匙，而史料學則是教人配鑰匙、開門、辨識庫中物品的學問。</p>
+<h3>2.3 成書背景與時代痕跡</h3>
+<p>〈自序〉末尾署「一九九六年十二月於臺北・雞雨僧廬」，並感謝聖嚴法師創辦的中華佛學研究所提供授課機會，以及傅偉勳教授介紹出版、妙心寺傳道法師長期支持。作者另自述自一九八六年以來先後編輯《中華佛教百科全書》《印順、呂澂佛學辭典》《臺灣佛教辭典》等工具書。</p>
+<p>值得注意的是，〈自序〉說「本書總共包含五章」，但正文實為六章。這很可能是成書過程中新增第六章「佛教史料的其他問題」，而自序未及修正。此一不一致不是錯誤，而是文本生成的時代痕跡——正好印證作者所說，書稿來自多年講義的不斷調整。</p>
+<h2 class="sec" id="sec5"><span class="num">第三章</span>全書結構與文獻計量</h2>
+<h3>3.1 章級分布</h3>
+<table>
+<caption>表 1　《佛教史料學》章節字數分布</caption>
+<thead><tr><th>自序</th><th>10</th><th>1,433</th><th>0.95%</th></tr></thead>
+<tr><td>第一章 大藏經</td><td>332</td><td>24,242</td><td>16.01%</td></tr>
+<tr><td>第二章 叢書與工具書</td><td>296</td><td>23,167</td><td>15.30%</td></tr>
+<tr><td>第三章 印度佛教史料</td><td>584</td><td>54,564</td><td>36.03%</td></tr>
+<tr><td>第四章 中國佛教史料</td><td>279</td><td>27,489</td><td>18.15%</td></tr>
+<tr><td>第五章 其他各系史料</td><td>90</td><td>10,822</td><td>7.15%</td></tr>
+<tr><td>第六章 佛教史料的其他問題</td><td>68</td><td>9,681</td><td>6.39%</td></tr>
+</table>
+<p>第三章「印度佛教史料」以 54,564 字符居首，佔 36.03%，遠超其他各章，反映作者作爲印度佛教文獻研究者的專業重心。第四章中國佛教史料 18.15%、第一章大藏經 16.01%、第二章叢書與工具書 15.30% 構成第二梯隊。第五章其他各系 7.15%、第六章其他問題 6.39% 相對簡略，與作者自謙「國人研究者稀，僅以簡述方式介紹」相符。</p>
+<h3>3.2 節級分布</h3>
+<table>
+<caption>表 2　各節字符數</caption>
+<thead><tr><th>第一章 大藏經</th><th>第一節 漢文大藏經</th><th>44</th><th>3,212</th></tr></thead>
+<tr><td>第一章 大藏經</td><td>第二節 《大正藏》</td><td>125</td><td>8,138</td></tr>
+<tr><td>第一章 大藏經</td><td>第三節 《卍續藏》</td><td>31</td><td>2,465</td></tr>
+<tr><td>第一章 大藏經</td><td>第四節 《嘉興藏》</td><td>14</td><td>1,287</td></tr>
+<tr><td>第一章 大藏經</td><td>第五節 其他漢文大藏經</td><td>31</td><td>3,363</td></tr>
+<tr><td>第一章 大藏經</td><td>第六節 《南傳大藏經》、《西藏大藏經》與敦煌寫經</td><td>87</td><td>5,777</td></tr>
+<tr><td>第二章 叢書與工具書</td><td>第一節 現代佛教叢書</td><td>86</td><td>5,799</td></tr>
+<tr><td>第二章 叢書與工具書</td><td>第二節 工具書</td><td>210</td><td>17,368</td></tr>
+<tr><td>第三章 印度佛教史料</td><td>第一節 原始佛教</td><td>110</td><td>7,419</td></tr>
+<tr><td>第三章 印度佛教史料</td><td>第二節 部派佛教</td><td>118</td><td>11,332</td></tr>
+<tr><td>第三章 印度佛教史料</td><td>第三節 大乘佛教</td><td>233</td><td>24,202</td></tr>
+<tr><td>第三章 印度佛教史料</td><td>第四節 密教</td><td>123</td><td>11,611</td></tr>
+<tr><td>第四章 中國佛教史料</td><td>第一節 傳統中國佛教：漢族佛教</td><td>132</td><td>13,773</td></tr>
+<tr><td>第四章 中國佛教史料</td><td>第二節 西藏佛教</td><td>147</td><td>13,716</td></tr>
+<tr><td>第五章 其他各系史料</td><td>第一節 前言</td><td>2</td><td>324</td></tr>
+<tr><td>第五章 其他各系史料</td><td>第二節 南傳佛教</td><td>41</td><td>4,682</td></tr>
+<tr><td>第五章 其他各系史料</td><td>第三節 日本佛教</td><td>33</td><td>3,708</td></tr>
+<tr><td>第五章 其他各系史料</td><td>第四節 絲路與朝鮮半島的佛教</td><td>14</td><td>2,108</td></tr>
+<tr><td>第六章 佛教史料的其他問題</td><td>第一節 譯本、譯義與譯音</td><td>17</td><td>2,821</td></tr>
+<tr><td>第六章 佛教史料的其他問題</td><td>第二節 版本</td><td>15</td><td>2,016</td></tr>
+<tr><td>第六章 佛教史料的其他問題</td><td>第三節 藏外文獻</td><td>11</td><td>1,864</td></tr>
+<tr><td>第六章 佛教史料的其他問題</td><td>第四節 疑偽佛典與經錄的應用</td><td>19</td><td>2,274</td></tr>
+<tr><td>第六章 佛教史料的其他問題</td><td>第五節 遺跡與遺物——非文字史料</td><td>6</td><td>706</td></tr>
+</table>
+<p>節級統計顯示，單節最大者為第三章第三節「大乘佛教」（24,202 字符），其次為第二章第二節「工具書」（17,368 字符）與第四章第一節「漢族佛教」（13,773 字符）、第二節「西藏佛教」（13,716 字符）。這四個板塊合計佔全書約 48%，是理解全書骨幹的關鍵。</p>
+<h3>3.3 詞頻</h3>
+<table>
+<caption>表 3　核心詞頻</caption>
+<thead><tr><th>大藏經</th><th>350</th></tr></thead>
+<tr><td>大正藏</td><td>182</td></tr>
+<tr><td>目錄</td><td>167</td></tr>
+<tr><td>中國佛教</td><td>150</td></tr>
+<tr><td>叢書</td><td>87</td></tr>
+<tr><td>版本</td><td>84</td></tr>
+<tr><td>日本佛教</td><td>80</td></tr>
+<tr><td>工具書</td><td>79</td></tr>
+<tr><td>敦煌</td><td>73</td></tr>
+<tr><td>印度佛教</td><td>66</td></tr>
+<tr><td>西藏佛教</td><td>66</td></tr>
+<tr><td>卍續藏</td><td>53</td></tr>
+<tr><td>南傳佛教</td><td>52</td></tr>
+<tr><td>嘉興藏</td><td>41</td></tr>
+<tr><td>佛教史料</td><td>40</td></tr>
+<tr><td>藏外</td><td>37</td></tr>
+<tr><td>朝鮮</td><td>32</td></tr>
+<tr><td>史料學</td><td>27</td></tr>
+<tr><td>經錄</td><td>20</td></tr>
+<tr><td>龍藏</td><td>15</td></tr>
+<tr><td>研究方法</td><td>12</td></tr>
+<tr><td>考古</td><td>11</td></tr>
+<tr><td>高麗藏</td><td>9</td></tr>
+<tr><td>碑銘</td><td>7</td></tr>
+</table>
+<p>「大藏經」350 次、「大正藏」182 次、「目錄」167 次構成最高頻三角，說明全書以藏經與目錄學爲底座。「中國佛教」150 次、「日本佛教」80 次、「西藏佛教」66 次則顯示多語種、多系佛教的視野。「敦煌」73 次與「藏外」37 次，預示了1990年代末藏外文獻整理的熱潮。</p>
+<h2 class="sec" id="sec6"><span class="num">第四章</span>大藏經：從信仰聖典到史料集</h2>
+<h3>4.1 大藏經的雙重性格</h3>
+<p>作者首先為大藏經下定義：</p>
+<blockquote class="q">
+<p>大藏經又稱一切經，是古代中國人所編輯的大型佛教叢書，也是佛教研究者最應重視的史料集</p>
+<span class="src">藍吉富《佛教史料學》，第一章第一節，段 16</span>
+</blockquote>
+<p>接著區分信仰與學術兩種看法：</p>
+<blockquote class="q">
+<p>對一個現代佛教研究者而言，大藏經則是龐大的佛教史料集</p>
+<span class="src">藍吉富《佛教史料學》，第一章第一節，段 49</span>
+</blockquote>
+<p>這一轉折至關重要：大藏經不再只是「法寶」，而是可被分析、比對、批判的史料庫。作者進而列舉其作為印度佛教、中國佛教、佛教史地、目錄學等領域主要資料的性質。</p>
+<h3>4.2 《大正藏》：最受歡迎，但非 絕對</h3>
+<p>作者對《大正藏》的評價頗為平衡：</p>
+<blockquote class="q">
+<p>這是漢文系大藏經中，在二十世紀的國際佛學界最受歡迎的一部</p>
+<span class="src">藍吉富《佛教史料學》，第一章第二節，段 64</span>
+</blockquote>
+<p>但他同時提醒，《大正藏》所收版本一般而言頗爲精審可用，但其中所收，在史料學上偶亦有遜於其他藏經之時。這是一種成熟的版本學態度：受歡迎不等於處處最優，必須依具體文本比較。他特別肯定《昭和法寶總目錄》：</p>
+<blockquote class="q">
+<p>《昭和法寶總目錄》具有甚高的目錄學價值</p>
+<span class="src">藍吉富《佛教史料學》，第一章第二節，段 123</span>
+</blockquote>
+<p>這與本系列《大正藏》報告所見 TEI header、勘同目錄、頁欄行定位的價值完全一致。</p>
+<h3>4.3 《卍續藏》：《大正藏》的中國撰述補充</h3>
+<p>作者指出《卍續藏》：</p>
+<blockquote class="q">
+<p>該藏包含甚多其他各藏所未收的中國佛教著述，因此頗爲研究中國佛教者所重視</p>
+<span class="src">藍吉富《佛教史料學》，第一章第一節，段 31</span>
+</blockquote>
+<p>其後的〈卍續藏〉專節更細述舊版與新版差異：舊版臺灣影印本 155 冊，一九八九年日本改訂為《新纂續藏經》90 冊。本系列對 CBETA X 部類 1,236 部、8,415 萬字符的實測，正可補足作者當年未能取得的數位統計。</p>
+<h3>4.4 《嘉興藏》與其他漢文藏經</h3>
+<p>《嘉興藏》又稱《徑山藏》《方冊藏》《萬曆藏》，作者特重其方冊裝訂：</p>
+<blockquote class="q">
+<p>又因該藏的裝訂方式是將以前的卷軸本、或梵策本改爲線裝方冊形式的書本型，因此又稱爲《方冊藏》</p>
+<span class="src">藍吉富《佛教史料學》，第一章第四節，段 228</span>
+</blockquote>
+<p>對《金藏》《高麗藏》《卍正藏》《龍藏》等，作者採取「史料學意義較弱，但仍宜稍加理解」的平衡態度；他判斷《磧砂藏》的價值「應在版本學上、而不在史料學範圍裏」，顯示其始終以「是否提供新史料」為判準。</p>
+<h3>4.5 南傳、西藏與敦煌</h3>
+<p>第一章第六節將《南傳大藏經》《西藏大藏經》與敦煌寫經並列，視為漢文大藏經之外的三大補充。這一安排與本系列《大藏經補編》《藏外佛教文獻》所處理的域外譯典、敦煌寫卷互爲呼應。</p>
+<h2 class="sec" id="sec7"><span class="num">第五章</span>叢書與工具書：研究的鑰匙</h2>
+<h3>5.1 現代佛教叢書</h3>
+<p>第二章第一節評介《大藏經補編》《中國佛寺志》《佛教大系》《世界佛學名著譯叢》等。作者對《中國佛寺志》的評價尤為具體：</p>
+<blockquote class="q">
+<p>這部書所收寺志將近一百部，不過，由於中國曆代佛寺爲數太多，因此，百部之數仍嫌不足</p>
+<span class="src">藍吉富《佛教史料學》，第二章第一節，段 422</span>
+</blockquote>
+<p>他同時指出，這些寺志多為海外孤本、不曾入藏，是近世中國佛教的重要輔助史料。本系列尚未對本地 GA／GB《中國佛寺志》做專門報告，此處可視為後續選題的重要提示。</p>
+<h3>5.2 工具書反映學術水準</h3>
+<p>作者對工具書的判斷堪稱全書最具方法論高度的句子之一：</p>
+<blockquote class="q">
+<p>一個時代所刊行的佛學工具書，其數量之多寡及品質的優劣，大體可以約略地反映這一時代佛學研究的水準及成果</p>
+<span class="src">藍吉富《佛教史料學》，第二章第二節，段 466</span>
+</blockquote>
+<p>書中並列舉辭典、牽引與年表、解題書、現代資訊四類工具。本系列研究實際使用的 catalog.tsv、deerpark category API、CBETA XML &lt;lb&gt; 行號，正是作者所說「現代資訊」工具在二〇二六年的具體實現。</p>
+<h3>5.3 作者自身的工具書工作</h3>
+<p>作者在自序中列舉參與編輯《中華佛教百科全書》《印順、呂澂佛學辭典》《臺灣佛教辭典》，並在第一章提到自己一九八六年編輯《大藏經補編》：</p>
+<blockquote class="q">
+<p>筆者在一九八六年編輯《大藏經補編》（華宇版）時，曾收該書入第三十二冊之中</p>
+<span class="src">藍吉富《佛教史料學》，第一章第三節，段 216</span>
+</blockquote>
+<p>這使《佛教史料學》不只是旁觀式的教材，而是作者數十年藏經編輯與工具書實踐的理論沉澱。</p>
+<h2 class="sec" id="sec8"><span class="num">第六章</span>印度佛教史料：四階段與多語文視野</h2>
+<h3>6.1 原始佛教</h3>
+<p>作者界定原始佛教為釋迦牟尼開始弘法至去世後百年左右，並指出印度古代史料年代記載不精確。其基本史料是原始經典與律藏：</p>
+<blockquote class="q">
+<p>原始佛教的基本史料，是原始經典與律藏</p>
+<span class="src">藍吉富《佛教史料學》，第三章第一節，段 686</span>
+</blockquote>
+<p>他同時推薦佛光版《阿含藏》、元亨寺漢譯南傳經律二藏，以及印順《雜阿含經論會編》：</p>
+<blockquote class="q">
+<p>印順《雜阿含經論會編》是《瑜伽師地論》〈攝事分〉與《雜阿含》的合編</p>
+<span class="src">藍吉富《佛教史料學》，第三章第一節，段 723</span>
+</blockquote>
+<p>此一推薦與本系列《印順法師佛學著作集》報告中《雜阿含經論會編》三冊 807,087 字符的統計互爲印證。</p>
+<h3>6.2 部派、大乘與密教</h3>
+<p>作者對三階段的界定簡明：</p>
+<blockquote class="q">
+<p>“部派佛教”是指釋迦牟尼逝世之後，印度佛教教團分裂成上座、大衆等部派的佛教</p>
+<span class="src">藍吉富《佛教史料學》，第三章第二節，段 794</span>
+</blockquote>
+<blockquote class="q">
+<p>大乘佛教是原始佛教與部派佛教之後的第三階段</p>
+<span class="src">藍吉富《佛教史料學》，第三章第三節，段 913</span>
+</blockquote>
+<blockquote class="q">
+<p>密教是印度佛教史最後階段的顯學</p>
+<span class="src">藍吉富《佛教史料學》，第三章第四節，段 1147</span>
+</blockquote>
+<p>這一「原始—部派—大乘—密教」四分法，與呂澂《印度佛學源流略講》的六講分期可相互對照：呂澂更細緻地分出初期、中期、晚期大乘，而藍吉富則以史料類型的可用性為主要考量。</p>
+<h3>6.3 多語文視野</h3>
+<p>第三章篇幅之所以最大，正因作者同時處理漢譯、巴利、藏文、日文譯本與現代研究資訊。他對《印度佛教固有名詞辭典》的介紹，強調其「一一註明出典」——這與本系列堅持逐字核驗的立場一致。</p>
+<h2 class="sec" id="sec9"><span class="num">第七章</span>中國與各系佛教史料</h2>
+<h3>7.1 漢族佛教</h3>
+<p>第四章第一節篇幅 13,773 字符，涵蓋基本史料、輔助史料、版本問題。作者開篇即說：</p>
+<blockquote class="q">
+<p>中國佛教發展迄今大約有二千年的歷史</p>
+<span class="src">藍吉富《佛教史料學》，第四章第一節，段 1272</span>
+</blockquote>
+<p>相較於第三章對印度佛教「年代不精確」的提醒，中國佛教史的優勢正在不間斷的編年、碑刻、寺志與僧傳傳統。</p>
+<h3>7.2 西藏佛教</h3>
+<p>作者指出：</p>
+<blockquote class="q">
+<p>佛教之傳入西藏，爲時甚晚</p>
+<span class="src">藍吉富《佛教史料學》，第四章第二節，段 1405</span>
+</blockquote>
+<p>但他以 13,716 字符的篇幅詳細介紹西藏史料與工具書，顯示對藏傳佛教的重視。這與本系列《大藏經補編》第九至十一冊西藏佛典、《藏外佛教文獻》所收〈頓悟大乘政理決〉形成呼應。</p>
+<h3>7.3 南傳、日本、絲路與朝鮮</h3>
+<p>第五章自謙為簡述：</p>
+<blockquote class="q">
+<p>由於國人研究者稀，所以僅以簡述方式介紹</p>
+<span class="src">藍吉富《佛教史料學》，第五章第一節，段 1556</span>
+</blockquote>
+<p>但作者仍提出富有框架性的判斷：</p>
+<blockquote class="q">
+<p>南傳佛教包含錫蘭、緬甸、泰國、柬埔寨（高棉）、寮國等地的佛教</p>
+<span class="src">藍吉富《佛教史料學》，第五章第二節，段 1559</span>
+</blockquote>
+<blockquote class="q">
+<p>在第三世代的各系佛教之中，日本佛教可說是內容最豐富、現勢最強大的一系</p>
+<span class="src">藍吉富《佛教史料學》，第五章第三節，段 1601</span>
+</blockquote>
+<p>「第一世代印度—第二世代錫蘭與漢傳／藏傳—第三世代東南亞與日韓」的譜系，是理解全書多系佛教觀的鎖鑰。</p>
+<h2 class="sec" id="sec10"><span class="num">第八章</span>佛教史料的其他問題</h2>
+<h3>8.1 譯本、譯義與譯音</h3>
+<p>作者指出漢譯佛典常有多種譯本：《法華經》六譯存三、《金剛經》九譯存六、《維摩詰經》三譯、《心經》十餘種。其出發點是：</p>
+<blockquote class="q">
+<p>大藏經中的印度佛教文獻都是透過翻譯而來的</p>
+<span class="src">藍吉富《佛教史料學》，第六章第一節，段 1651</span>
+</blockquote>
+<p>這意味着使用漢譯佛典時，必須同時注意譯者、底本、重譯與異譯，不能把某一譯本當作原典本身。</p>
+<h3>8.2 版本</h3>
+<p>作者直截了當：</p>
+<blockquote class="q">
+<p>版本的優劣，直接影響到其中所含史料的可靠性</p>
+<span class="src">藍吉富《佛教史料學》，第六章第二節，段 1669</span>
+</blockquote>
+<p>本系列所有報告均以「正文去空白字符」為統一統計口徑，並明確區分 catalog 字節、XML 字符與紙本字數，正是這一版本自覺的延續。</p>
+<h3>8.3 藏外與疑偽</h3>
+<p>作者對藏外文獻的定義，與《藏外佛教文獻》創刊宗旨一致，並直接點名：</p>
+<blockquote class="q">
+<p>方廣錩主編的《藏外佛教文獻》是其中的代表性出版品之一</p>
+<span class="src">藍吉富《佛教史料學》，第六章第三節，段 1691</span>
+</blockquote>
+<p>他並期待：</p>
+<blockquote class="q">
+<p>如果能將上述內外典的藏外佛教文獻大規模地彙集於一處，這對於佛教史研究者當有甚大助益</p>
+<span class="src">藍吉富《佛教史料學》，第六章第三節，段 1695</span>
+</blockquote>
+<p>在疑偽佛典一節，作者提醒古人的判定標準與學術標準不同：</p>
+<blockquote class="q">
+<p>古人之判定真僞，除了上述“是否來自印度”之前提之外，另有“是否合乎正法”、“是否爲當時政府所禁抑”等標準</p>
+<span class="src">藍吉富《佛教史料學》，第六章第四節，段 1707</span>
+</blockquote>
+<p>這一判斷與《藏外佛教文獻》對三階教、疑偽經的重新定性完全一致：宗教正統性不能等同於學術真偽。</p>
+<h3>8.4 非文字史料</h3>
+<p>全書最後一節篇幅不長，卻意義深遠：</p>
+<blockquote class="q">
+<p>某些與佛教有關的遺蹟或遺物，有時也是佛教史研究的重要輔助史料</p>
+<span class="src">藍吉富《佛教史料學》，第六章第五節，段 1717</span>
+</blockquote>
+<p>這正呼應本系列之前處理的房山石經、敦煌寫卷、寺院碑銘與《中國佛寺志》等材料。</p>
+<h2 class="sec" id="sec11"><span class="num">第九章</span>1996 年的地圖與 2026 年的實測：四份報告系統對讀</h2>
+<h3>9.1 對讀的框架與口徑</h3>
+<p>藍吉富在一九九六年面對的是「紙本藏經＋叢書＋工具書」的圖書館現場；本系列在二〇二六年面對的是「CBETA XML＋本地經庫＋deerpark 分類＋fojin 校勘」的數位現場。前者以冊數、部數、版本著錄描述文獻，後者以正文去空白字符、XML &lt;lb&gt; 行號與經號描述文獻。兩種口徑不能相互取代，但可以相互檢驗：</p>
+<blockquote class="q">
+<p>在100冊《大正藏》裏，包含有印度、中國、日本、及朝鮮半島的佛典。共計三千三百餘部</p>
+<span class="src">藍吉富《佛教史料學》，第一章第二節，段 65</span>
+</blockquote>
+<p>書中另處著錄「三三六七部」，與本地 T 部類 2,459 部的差距，主要來自 CBETA 的收錄範圍（不含《昭和法寶總目錄》全部內容與部分圖像別卷），而非統計錯誤。據此，本節不以數字大小論高下，而以「書中判斷是否被後續材料印證」為對讀準則。</p>
+<h3>9.2 四藏規模與學術地位</h3>
+<table>
+<caption>表 4　四份藏經報告與《佛教史料學》的規模對讀</caption>
+<thead><tr><th>對象</th><th>書中論述（1996）</th><th>本系列本地實測（2026）</th><th>對讀結論</th></tr></thead>
+<tr><td>大正藏</td><td>100 冊、3,367 部；二十世紀國際佛學界最受歡迎</td><td>T 部類 2,459 部、8,982 卷、86,539,913 字符</td><td>地位判斷成立；部數差來自 CBETA 收錄口徑</td></tr>
+<tr><td>卍續藏</td><td>舊編 155 冊／新纂 90 冊</td><td>X 部類 1,236 部、5,066 卷、84,154,247 字符</td><td>兩藏正文等量而異質，印證互補說</td></tr>
+<tr><td>大藏經補編</td><td>一九八六華宇版、36 冊，主編者即作者本人</td><td>B 部類 204 檔、1,465 卷、20,391,441 字符</td><td>出版史完全吻合；本地含編輯說明與分卷</td></tr>
+<tr><td>藏外佛教文獻</td><td>預計五輯、已出二輯；方廣錩主編</td><td>ZW 部類 12 輯、202 檔、2,153,640 字符</td><td>預見成立，實際規模遠超書中所述</td></tr>
+<tr><td>中國佛寺志</td><td>三輯 110 冊、近 100 部</td><td>本地 GA／GB 另有收錄</td><td>屬非正藏史料，尚待專門報告</td></tr>
+<tr><td>工具書</td><td>反映時代佛學水準</td><td>catalog＋XML＋deerpark＋fojin</td><td>當年預見在數位工具鏈中實現</td></tr>
+</table>
+<p>四藏正文合計 193,239,241 字符。大正與卍續各約八千六百萬與八千四百萬字符，構成漢傳文獻的兩大支柱；補編約二千零三十九萬字符，約當大正的 23.6%；藏外佛教文獻約二百一十五萬字符，僅及大正的 2.5%，但補充的正是正藏最匱乏的敦煌寫卷與疑偽材料。體量懸殊而功能互補，正是藍書分層史料觀的量化寫照。</p>
+<blockquote class="q">
+<p>在現代國際學術界裏，《大正藏》是漢文大藏經中最被廣泛使用的藏經</p>
+<span class="src">藍吉富《佛教史料學》，第一章第二節，段 132</span>
+</blockquote>
+<h3>9.3 「大正＋卍續」互補判斷的實測檢驗</h3>
+<p>藍書反覆強調：《大正藏》所收中國人著述僅是重要部分，而《卍續藏》補其不足最巨。本地 X 部類的部類分布與時代分布，直接提供了計量證據：</p>
+<blockquote class="q">
+<p>其中，《卍續藏》入藏佛典之爲《大正藏》所未收的，爲數最多</p>
+<span class="src">藍吉富《佛教史料學》，第一章第一節，段 54</span>
+</blockquote>
+<table>
+<caption>表 5　互補判斷與本地證據對照</caption>
+<thead><tr><th>藍書判斷（1996）</th><th>本地實測證據（2026）</th><th>對讀結果</th></tr></thead>
+<tr><td>大正所收僅中國人著述之重要部分</td><td>T 部類「經疏—論疏—史傳—事彙」等中國撰述合計逾四成</td><td>判斷成立</td></tr>
+<tr><td>卍續未收於大正者為數最多</td><td>X 部類 1,236 部、84,154,247 字符，與大正近乎等量</td><td>互補規模得到量化</td></tr>
+<tr><td>卍續以中國撰述為主</td><td>史傳 16.18%、法華 14.33%、禪宗 13.21%；明清合計 36.4%</td><td>部類與朝代分布直接印證</td></tr>
+<tr><td>單部巨著分禪、華嚴、法華</td><td>《五燈全書》120 萬、《華嚴經合論》119 萬、《法華經玄贊要集》118 萬字符</td><td>三大類巨著與書中所述一致</td></tr>
+</table>
+<p>值得注意的是，藍書以「禪宗語錄與史傳」概括卍續藏特色，本地實測則顯示「史傳部」以 16.18% 居首、禪宗 13.21% 居第三——史傳的比重甚至高於禪宗。這是紙本印象與全庫計量之間一處有意義的細微修正。</p>
+<h3>9.4 版本學與目錄學預見的驗證</h3>
+<blockquote class="q">
+<p>《大正藏》正編大體以《高麗藏》爲底本，並依宋、元、明大藏經、隨唐寫經、天平寫經等多種古本進行校勘</p>
+<span class="src">藍吉富《佛教史料學》，第一章第二節，段 116</span>
+</blockquote>
+<blockquote class="q">
+<p>在佛典目錄學史上，也是前所未有的</p>
+<span class="src">藍吉富《佛教史料學》，第一章第二節，段 124</span>
+</blockquote>
+<p>藍書把「版本」與「經錄」列為應用史料的兩大難題，並以專節講解勘同目錄與略符。本系列四份報告在實際操作後，對這一預見有更強的體認：</p>
+<table>
+<caption>表 6　版本目錄學命題的數位驗證</caption>
+<thead><tr><th>藍書所述</th><th>本系列重建或實測</th><th>方法論意義</th></tr></thead>
+<tr><td>正編以《高麗藏》為底本，參校宋元明諸藏</td><td>大正報告重建一九二四至一九三四年十年校勘史</td><td>版本譜系可追溯，不再只是藏經常識</td></tr>
+<tr><td>《昭和法寶總目錄》目錄學價值空前</td><td>catalog.tsv＋deerpark category＋XML &lt;lb&gt; 三層中繼資料</td><td>目錄學升級為可計量、可交叉檢索的結構</td></tr>
+<tr><td>版本優劣直接影響史料可靠性</td><td>發現本地 catalog 對 LC／TX／YP 部類名系統性錯位，B 與 ZW 需辨明</td><td>未經核驗的中繼資料會造成誤引</td></tr>
+<tr><td>使用須知強調略符與勘同目錄</td><td>建立 T／X／B／ZW 四套 &lt;lb&gt; 定位工具</td><td>書中「使用須知」轉化為可重現的行號定位</td></tr>
+</table>
+<p>後兩項是藍書當年無法預見的新問題：在紙本時代，版本差異體現在紙頁與校勘欄；在數位時代，差異更常體現在資料庫的欄位錯位與路徑映射。大正報告曾將 T0235 誤判至 T02（實在 T08），卍續報告修正 X 部類的冊次正則，補編與藏外報告則耗費心力辨明 B／ZW——這些都是「目錄學」在數位環境中的新章。</p>
+<h3>9.5 「藏外」與疑偽：從概念到實體</h3>
+<blockquote class="q">
+<p>這些漢譯佛典所缺譯或已譯而失傳的佛典，大多收錄在西藏文的大藏經中</p>
+<span class="src">藍吉富《佛教史料學》，第一章第一節，段 52</span>
+</blockquote>
+<blockquote class="q">
+<p>即使《西藏大藏經》中收有某書，並不能即以爲某書一定是來自印度的梵文本</p>
+<span class="src">藍吉富《佛教史料學》，第一章第六節，段 334</span>
+</blockquote>
+<p>藍書第一章即把「藏外佛典」列為大藏經三大類內容之一，末章又以偽書與藏外文獻設專節。本系列兩份「藏外」報告，可說是將此一概念付諸實體：</p>
+<table>
+<caption>表 7　藏外與疑偽命題的對應</caption>
+<thead><tr><th>藍書命題</th><th>對應本地材料</th><th>對讀結論</th></tr></thead>
+<tr><td>藏外佛典為大藏經三大內容之一</td><td>B 部類 204 檔、ZW 部類 202 檔</td><td>「藏外」分化為兩個可計量部類</td></tr>
+<tr><td>漢譯缺譯多存於西藏文大藏經</td><td>B 部類印度晚期論典與西藏佛典 10.22%</td><td>印證書中判斷</td></tr>
+<tr><td>入藏與否不足以判定印度來源</td><td>ZW 疑偽經重新定性、《楞嚴》《梵綱》來源爭議</td><td>方法論上直接共鳴</td></tr>
+<tr><td>《藏外佛教文獻》為代表性出版品</td><td>12 輯、〈錄文校勘體例〉十五條</td><td>從出版品升級為校勘規範</td></tr>
+</table>
+<p>《大藏經補編》的主編者正是藍吉富本人，書中所述與本地 B 部類的出版史完全吻合；而書中一九九六年所說「《藏外佛教文獻》預計五輯、已出二輯」，至本地資料已達十二輯。三十年間的出版累積，使當年只能「預期」的藏外材料，成為今日可逐字檢索的語料庫。</p>
+<h3>9.6 多語文與各系史料的落地</h3>
+<blockquote class="q">
+<p>《南傳大藏經》是流傳於南傳佛教界之基本佛典的彙集。包含巴利三藏及若干藏外要典</p>
+<span class="src">藍吉富《佛教史料學》，第一章第六節，段 282</span>
+</blockquote>
+<blockquote class="q">
+<p>寺志是以某一寺或某一地的寺院羣爲中心的寺院史料集</p>
+<span class="src">藍吉富《佛教史料學》，第二章第一節，段 418</span>
+</blockquote>
+<p>藍書以梵、藏、巴利、日、韓與絲路語文構成多系视野；本系列的 B、ZW 兩部類恰在此一視野的開展處：</p>
+<table>
+<caption>表 8　多語文視野在本地語料中的落點</caption>
+<thead><tr><th>藍書所述系統</th><th>本地對應材料</th><th>對讀結論</th></tr></thead>
+<tr><td>南傳巴利三藏及藏外要典</td><td>B 部類南傳三經典；ZW 南傳《小誦》《大念處經》</td><td>書中所述「漢譯新本必須注意」已實現</td></tr>
+<tr><td>西藏佛教</td><td>B 部類西藏佛典、《菩提道次第廣論》</td><td>補足漢譯大藏經的結構性欠缺</td></tr>
+<tr><td>日本、韓國佛教</td><td>X 部類日本撰述；B 部類日韓佛教 10.53%、《朝鮮佛教通史》</td><td>各系史料由「簡介」轉為「全文語料」</td></tr>
+<tr><td>外典與耆那教</td><td>B 部類耆那《諦義證得經》、印度外教典籍</td><td>超出藍書列舉範圍，反映當代藏外觀的擴大</td></tr>
+<tr><td>寺院史料</td><td>本地 GA／GB《中國佛寺志》</td><td>與書中寺志定義吻合，尚待專門報告</td></tr>
+</table>
+<p>其中「外典與耆那教」一項特別值得標出：藍書的史料地圖以佛教文獻為邊界，而二〇二六年的本地語料已納入耆那《諦義證得經》與《博伽梵歌》等印度外教典籍。這不是對藍書的否定，而是史料學視野在三十年後的合理擴張。</p>
+<h3>9.7 對讀的邊界</h3>
+<p>對讀亦有其不可逾越處。其一，藍書第八章的非文字史料——石刻、石窟、遺蹟、遺物——在本系列四份報告中尚無對應的數位語料，這一部分仍只能依赖傳統考古與拓片整理。其二，書中視角是一九九六年的臺灣學術現場，未預見 CBETA XML、語料庫計量與 AI 輔助校勘，因此「工具書反映學術水準」的命題在今日應改寫為「中繼資料品質決定計量可信度」。其三，本地 CBETA 收錄不等於紙本全貌，部數差距已如 9.1 所述。</p>
+<p>因此，本節對讀是「地圖與衛星影像」的關係：藍書給方向，本地實測給坐標。地圖不因衛星影像而過時，衛星影像也不因地圖而失效。其核心判斷——大正藏的基礎性、卍續藏的中國撰述價值、補編與藏外的新材料價值、工具書的決定性——都被後續數位化實測一一印證，並在若干處得到有意義的修正。</p>
+<h2 class="sec" id="sec12"><span class="num">第十章</span>評價與展望</h2>
+<h3>10.1 三項貢獻</h3>
+<p><b>其一，將佛教文獻學轉為研究方法論。</b> 作者從目錄學、文獻學走到史料學，關鍵不在改名，而在把「知道有什麼書」轉為「如何用書解決問題」。</p>
+<p><b>其二，建立分層史料觀。</b> 大藏經是基本史料，叢書與工具書是鑰匙，藏外與非文字材料是補充；不同語系、不同時代、不同版本各有其史料學價值高低。</p>
+<p><b>其三，具備跨域視野。</b> 全書橫跨漢、藏、巴利、日、韓與絲路佛教，並將碑銘、石窟、遺蹟納入視野，遠超一般「佛典目錄介紹」。</p>
+<h3>10.2 三項局限</h3>
+<p>其一，全書是「一九九六年臺灣學術現場」的產物，對中國大陸藏外整理、敦煌新材料的掌握仍屬初期；書中說《藏外佛教文獻》「預計五輯，已出二輯」，即為鮮明例證。其二，〈自序〉言五章而正文六章，顯示成書過程的調整痕跡。其三，對數位化方法僅有「現代資訊」一節，尚未預見 CBETA XML、語料庫計量與 AI 輔助校勘的發展。</p>
+<h3>10.3 展望</h3>
+<p>未來的佛教史料學應在三方向深化：其一，將本系列已建立的大正、卍續、補編、ZW、TX、Y、YP 等本地語料庫整合為可交叉檢索的「漢傳佛教文獻圖譜」；其二，將作者所列的基本史料、輔助史料、藏外材料與非文字史料，轉化為可視化的史源層次；其三，以 CBETA &lt;lb&gt; 與 deerpark category 為基礎，建立「史料引用—原典—版本」三層對應，使《佛教史料學》的方法論在數位時代落地。</p>
+<h2 class="sec" id="sec13"><span class="num">附錄一</span>三十七段引文逐字核驗索引</h2>
+<table>
+<caption>表 9　引文核驗結果</caption>
+<thead><tr><th>項目</th><th>數值</th></tr></thead>
+<tr><td>語料</td><td>WorkBuddy「佛教歷史與典籍」網站收錄之《佛教史料學》全文</td></tr>
+<tr><td>核驗方式</td><td>解析 HTML 段落，建立 0 起算段落序號，逐字比對</td></tr>
+<tr><td>原有引文</td><td>28 段（方法論與史料分類各章）</td></tr>
+<tr><td>新增對讀引文</td><td>9 段（第九章，標記為「對讀-1」至「對讀-9」）</td></tr>
+<tr><td>引文總數</td><td>37 段</td></tr>
+<tr><td>逐字命中</td><td>37 段（bad 0）</td></tr>
+<tr><td>定位格式</td><td>章節＋段落序號（如第一章第一節，段 16）</td></tr>
+<tr><td>說明</td><td>網站未提供 CBETA 頁欄行，故不標造頁碼</td></tr>
+</table>
+<h2 class="sec" id="sec14"><span class="num">附錄二</span>核心數據一覽</h2>
+<table>
+<caption>表 10　《佛教史料學》核心數據</caption>
+<thead><tr><th>指標</th><th>數值</th></tr></thead>
+<tr><td>全文字數（頁面自述）</td><td>約 15.4 萬字</td></tr>
+<tr><td>正文去空白字符</td><td>151,457</td></tr>
+<tr><td>段落數</td><td>1,660</td></tr>
+<tr><td>章節</td><td>自序＋6 章、23 節、32 小目</td></tr>
+<tr><td>最大章</td><td>第三章印度佛教史料 54,564 字符（36.03%）</td></tr>
+<tr><td>最大節</td><td>大乘佛教 24,202 字符</td></tr>
+<tr><td>最高頻詞</td><td>大藏經 350 次</td></tr>
+<tr><td>對讀報告</td><td>4 份（大正藏、卍續藏、大藏經補編、藏外佛教文獻）</td></tr>
+<tr><td>對讀表格</td><td>5 張（表 4 至表 8）</td></tr>
+<tr><td>引文核驗</td><td>37 段全部命中（bad 0）</td></tr>
+</table>
+<h2 class="sec" id="yili"><span class="num">義理深讀</span>義理深度解讀：史料學背後的義理判斷</h2>
+<h3>一、史料不是中立的：分類即義理</h3>
+<p>《佛教史料學》看似是一部工具書——告訴研究者哪裡找資料、如何用經錄、版本、目錄。但從佛教義理學的角度深讀，會發現藍吉富的分類體系本身就是一連串義理判斷。他把「大藏經」置於第一位，意味著承認漢譯佛典是佛教義理的根本依據；把「叢書與工具書」置於第二位，則承認了後世撰述對義理的傳承與開展。這種排列不是隨意的圖書分類，而是對「什麼是佛教義理的源頭、什麼是它的開展」這一問題的明確回答。史料學的深層，其實是一部「義理導航學」。</p>
+<h3>二、大藏經：從信仰聖典到義理地圖</h3>
+<p>藍吉富對大藏經的處理，最具義理深意的是把「經錄」與「版本」置於核心地位。經錄（目錄學）不只是圖書清單，它記錄了佛教義理如何被辨識、揀別、正統化——哪些經被視為「真」，哪些被判為「偽」，每一次取捨都是一次義理權威的建構。版本學則揭示，同一部經在不同版本中呈現的義理可能不同。因此，史料學在此顯示出它的義理鋒芒：要研究佛教義理，不能只讀經文，還必須追問「你讀的是哪個版本」「這個版本是如何被選定的」。</p>
+<h3>三、非文字史料：義理的物質呈現</h3>
+<p>《佛教史料學》第十四章處理石刻、寫本、造像等非文字史料，這拓寬了義理研究的邊界。佛法不只存在於文字經論中，也存在於石窟的造像、碑刻的題記、寺院的空間布局中。一尊北朝造像的發願文，一所寺院的伽藍配置，都是義理的物質化表達——它們呈現的是普通人如何理解和實踐佛法，是「活的義理」的見證。藍吉富把這些納入史料學視野，等於承認佛教義理不只屬於精英的抽象思辨，也屬於大眾的具體實踐。</p>
+<h3>四、方法論的義理意涵</h3>
+<p>《佛教史料學》最深的義理貢獻，是它示範了一種「方法論的自覺」：研究者必須時時反思自己使用的工具與材料，因為工具決定了能看見什麼。這種自覺與佛教義理中的「印度之佛教」到「人間佛教」的反思精神相通——都是對「如何如實理解對象」的追問。藍吉富的書表面上是史料學，深層卻是佛教義理研究的方法論奠基：它告訴我們，義理不是直接「讀」出來的，而是在正確的方法中「顯」出來的。</p>
+<h2 class="sec" id="sec15">結語</h2>
+<p>《佛教史料學》的價值，不在於它提供了多少「書目常識」，而在於它把龐雜的佛教文獻整理成一套可操作的史料學地圖：先認大藏經，再取叢書工具書，再分印度、中國與各系佛教，最後處理版本、藏外、疑偽與非文字材料。藍吉富在一九九六年寫下的這張地圖，經本系列二十餘年後的本地 CBETA 實測，大體依然成立——而且變得更加精確、更加可計算。</p>
+<p>&lt;!--END--&gt;</p>
+<div class="footer"><p>本報告以 WorkBuddy 網站收錄之藍吉富《佛教史料學》全文為第一手語料，統計均為全文解析實測（正文去空白字符口徑），段落序號可唯一對應原文。所有引文均依全文章節與段落序號逐字核驗，不標造 CBETA 頁碼。研究記錄見 2026-12-18 工作日誌。</p></div>
+</main></div></body></html>

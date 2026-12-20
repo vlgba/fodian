@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>佛典文獻深度研究 · 總目錄</title>
+<style>
+:root{
+  --ink:#1e1b16;
+  --ink-soft:#4a443a;
+  --ink-mute:#7a7264;
+  --paper:#faf7f1;
+  --paper-2:#f3eee4;
+  --line:#e0d8c8;
+  --accent:#7b2d26;
+  --accent-2:#1f4e5a;
+  --gold:#a8823c;
+  --card:#fffdf8;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","PingFang TC",serif;
+  font-size:17px;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+}
+header.cover{
+  background:linear-gradient(150deg,#f9f3e7 0%,#f3e7d2 55%,#ebd9bd 100%);
+  color:#3a2c22;
+  padding:64px 28px 56px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #ddc9a8;
+}
+header.cover::after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);
+}
+.cover-inner{max-width:980px;margin:0 auto;position:relative;z-index:1;}
+.cover .kicker{
+  letter-spacing:.32em;font-size:13px;color:#8a6a35;font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  margin-bottom:18px;
+}
+.cover h1{
+  font-size:clamp(30px,5vw,46px);
+  font-weight:600;
+  letter-spacing:.1em;
+  margin:0 0 14px;
+  line-height:1.35;
+}
+.cover .sub{
+  color:#6b5944;font-size:16px;max-width:760px;margin:0 0 28px;line-height:1.85;
+}
+.cover .meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;
+  font-size:14px;color:#7a6851;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+}
+.cover .meta b{color:#7b2d26;font-weight:600;}
+.stats{
+  max-width:980px;margin:0 auto;padding:26px 28px 0;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;
+}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:16px 18px;text-align:center;
+}
+.stat .n{
+  display:block;font-size:26px;color:var(--accent);line-height:1.3;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;font-weight:700;
+}
+.stat .l{display:block;font-size:13px;color:var(--ink-mute);margin-top:4px;letter-spacing:.08em;}
+.wrap{max-width:980px;margin:0 auto;padding:30px 28px 90px;}
+.toc-nav{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:8px;
+  padding:18px 22px;margin-bottom:38px;
+}
+.toc-nav .t{font-size:14px;letter-spacing:.2em;color:var(--ink-soft);margin-bottom:10px;}
+.toc-nav a{
+  display:inline-block;margin:4px 18px 4px 0;color:var(--accent-2);
+  text-decoration:none;font-size:15px;border-bottom:1px dotted var(--accent-2);
+}
+.toc-nav a:hover{color:var(--accent);border-color:var(--accent);}
+.group{margin:0 0 46px;}
+.group-head{
+  display:flex;align-items:baseline;gap:14px;
+  border-bottom:2px solid var(--accent);padding-bottom:10px;margin-bottom:18px;
+}
+.group-head .gn{
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  font-size:13px;letter-spacing:.18em;color:var(--gold);white-space:nowrap;
+}
+.group-head h2{font-size:23px;margin:0;font-weight:600;letter-spacing:.06em;}
+.group-head .gd{font-size:13px;color:var(--ink-mute);margin-left:auto;text-align:right;}
+.item{
+  display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:start;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:16px 20px;margin-bottom:12px;
+  text-decoration:none;color:inherit;
+  transition:border-color .18s,transform .18s,box-shadow .18s;
+}
+.item:hover{
+  border-color:var(--accent);transform:translateY(-2px);
+  box-shadow:0 6px 18px rgba(90,43,37,.10);
+}
+.item .idx{
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  font-size:15px;color:var(--gold);padding-top:4px;font-weight:700;
+}
+.item .tt{font-size:18px;font-weight:600;line-height:1.5;margin-bottom:4px;color:var(--ink);}
+.item .tt .code{
+  display:inline-block;font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  font-size:12px;font-weight:600;letter-spacing:.08em;
+  background:var(--paper-2);color:var(--accent-2);
+  border:1px solid var(--line);border-radius:4px;
+  padding:1px 7px;margin-left:10px;vertical-align:2px;
+}
+.item .ds{font-size:14px;color:var(--ink-soft);line-height:1.7;}
+.item .dt{
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  font-size:13px;color:var(--ink-mute);margin-top:6px;
+}
+.item .dt em{font-style:normal;color:var(--accent);font-weight:600;}
+.item .arrow{
+  font-size:22px;color:var(--gold);align-self:center;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+}
+.item.sub-item{margin-left:34px;border-left:3px solid var(--gold);}
+.item.sub-item .tt{font-size:16px;}
+.author-note{
+  background:#f6efe2;border:1px dashed var(--gold);border-radius:8px;
+  padding:12px 20px;margin:0 0 12px 34px;
+  font-size:14px;color:var(--ink-soft);
+}
+.author-note b{color:var(--accent);}
+.final-group .group-head{border-bottom-color:var(--gold);}
+.final-group .item{
+  border:2px solid var(--gold);
+  background:linear-gradient(135deg,#fffdf8,#fbf4e6);
+}
+.final-group .item .idx{font-size:18px;}
+.badge{
+  display:inline-block;font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  font-size:12px;letter-spacing:.14em;color:var(--gold);
+  border:1px solid var(--gold);border-radius:4px;padding:1px 8px;margin-left:10px;
+  vertical-align:2px;
+}
+.note-box{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:8px;
+  padding:18px 22px;margin-top:36px;font-size:14px;color:var(--ink-soft);line-height:1.85;
+}
+.note-box b{color:var(--accent);}
+.footer{
+  max-width:980px;margin:0 auto;padding:0 28px 60px;
+  font-size:13px;color:var(--ink-mute);line-height:1.85;
+  border-top:1px solid var(--line);padding-top:20px;
+}
+@media(max-width:640px){
+  .item{grid-template-columns:30px 1fr;gap:10px;}
+  .item .arrow{display:none;}
+  .group-head .gd{display:none;}
+  .item.sub-item,.author-note{margin-left:0;}
+}
+
+@media print{
+  header.cover{background:#f3e7d2 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff;}
+  .toc-nav{display:none;}
+  .group{page-break-inside:avoid;}
+}
+
+.back-top{
+  display:inline-block;margin-bottom:16px;padding:6px 14px;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;font-size:13px;
+  color:var(--accent);text-decoration:none;border:1px solid var(--gold);
+  border-radius:4px;background:#fffdf8;
+}
+.back-top:hover{background:var(--gold);color:#fff;}
+</style>
+</head>
+<body>
+
+<header class="cover"><div class="cover-inner">
+<a class="back-top" href="index.html">← 返回首頁</a>
+<div class="kicker">佛典檢索與文獻研究 · 系列成果</div>
+<h1>佛典文獻深度研究 · 總目錄</h1>
+<p class="sub">十八份自包含 HTML 報告，涵蓋漢文大藏經、藏經補輯、新編文獻、史料學方法、近代佛學著作集，以及壓軸的 CBETA 選集；每份皆設「義理深度解讀」專章，以佛教學者視角發掘核心教義與思想史定位。全部以本地 CBETA 經庫與官方資料為第一手語料，逐字核驗引文。</p>
+<div class="meta">
+<span><b>語料範圍</b>　CBETA T／X／B／ZW／N／D／CC／GA／GB／I／ZS／TX／Y／YP／LC 等部類</span>
+<span><b>統計口徑</b>　正文去空白字符</span>
+<span><b>完成日期</b>　2026-12-20</span>
+</div></div></header>
+
+<div class="stats">
+<div class="stat"><span class="n">18</span><span class="l">份 HTML 報告</span></div>
+<div class="stat"><span class="n">17</span><span class="l">個研究專題</span></div>
+<div class="stat"><span class="n">6,000+</span><span class="l">卷次覆蓋</span></div>
+<div class="stat"><span class="n">約 2.4 億</span><span class="l">正文字符</span></div>
+<div class="stat"><span class="n">600+</span><span class="l">段逐字引文</span></div>
+<div class="stat"><span class="n">18</span><span class="l">義理深度解讀專章</span></div>
+</div>
+
+<div class="wrap">
+
+<nav class="toc-nav">
+<div class="t">快速導覽</div>
+<a href="#g1">一、佛典藏經</a>
+<a href="#g2">二、新編文獻與史料專題</a>
+<a href="#g3">三、近代佛學著作集</a>
+<a href="#g4">四、壓軸 · CBETA 選集</a>
+</nav>
+
+<section class="group" id="g1">
+<div class="group-head">
+<span class="gn">GROUP 01</span>
+<h2>佛典藏經</h2>
+<span class="gd">七部報告 · 涵蓋漢文、南傳、善本與補輯</span>
+</div>
+
+<a class="item" href="大正新脩大藏經深度研究報告.html">
+<span class="idx">01</span>
+<span><div class="tt">大正新脩大藏經深度研究<span class="code">T</span></div>
+<div class="ds">以 2,459 部、8,982 卷為核心的文獻計量、編纂史重建與核心經典精讀。</div>
+<div class="dt">正文 <em>86,539,913</em> 字符　·　25 段 CBETA＋4 段藍書引文</div></span>
+<span class="arrow">→</span>
+</a>
+
+<a class="item" href="卍新纂續藏經深度研究報告.html">
+<span class="idx">02</span>
+<span><div class="tt">卍新纂續藏經深度研究<span class="code">X</span></div>
+<div class="ds">1,236 部、5,066 卷，重建舊版、新版與新文豐影印的版本譜系。</div>
+<div class="dt">正文 <em>84,154,247</em> 字符　·　22 段 CBETA＋4 段藍書引文</div></span>
+<span class="arrow">→</span>
+</a>
+
+<a class="item" href="大藏經補編深度研究報告.html">
+<span class="idx">03</span>
+<span><div class="tt">大藏經補編深度研究<span class="code">B</span></div>
+<div class="ds">藍吉富主編 36 冊，204 檔、1,465 卷，析論「補藏」的編集邏輯。</div>
+<div class="dt">正文 <em>20,391,441</em> 字符　·　25 段 CBETA＋4 段藍書引文</div></span>
+<span class="arrow">→</span>
+</a>
+
+<a class="item" href="藏外佛教文獻深度研究報告.html">
+<span class="idx">04</span>
+<span><div class="tt">藏外佛教文獻深度研究<span class="code">ZW</span></div>
+<div class="ds">方廣錩主編十二輯、202 檔，重建寫本整理與校勘體例。</div>
+<div class="dt">正文 <em>2,153,640</em> 字符　·　27 段 CBETA＋4 段藍書引文</div></span>
+<span class="arrow">→</span>
+</a>
+
+<a class="item" href="漢譯南傳大藏經深度研究報告.html">
+<span class="idx">05</span>
+<span><div class="tt">漢譯南傳大藏經深度研究<span class="code">N</span></div>
+<div class="ds">元亨寺版 70 冊、83 檔、555 卷，演培法師監修的譯經工程。</div>
+<div class="dt">正文 <em>8,714,297</em> 字符　·　31 段 CBETA＋4 段藍書引文</div></span>
+<span class="arrow">→</span>
+</a>
+
+<a class="item" href="國家圖書館善本佛典深度研究報告.html">
+<span class="idx">06</span>
+<span><div class="tt">國家圖書館善本佛典深度研究<span class="code">D</span></div>
+<div class="ds">64 種善本、248 卷，從唐寫本到朝鮮刊本的版本譜系重建。</div>
+<div class="dt">正文 <em>4,119,575</em> 字符　·　31 段 CBETA＋4 段藍書引文</div></span>
+<span class="arrow">→</span>
+</a>
+
+<a class="item" href="歷代藏經補輯深度研究報告.html">
+<span class="idx">07</span>
+<span><div class="tt">歷代藏經補輯深度研究<span class="code">F/A/K…</span></div>
+<div class="ds">十一部類、478 檔、2,859 卷，涵蓋石經、金藏、高麗藏與明清南北藏。</div>
+<div class="dt">正文 <em>28,817,148</em> 字符　·　28 段 CBETA＋4 段藍書引文</div></span>
+<span class="arrow">→</span>
+</a>
+</section>
+
+<section class="group" id="g2">
+<div class="group-head">
+<span class="gn">GROUP 02</span>
+<h2>新編文獻與史料專題</h2>
+<span class="gd">四部報告 · 方法論與非文字史料</span>
+</div>
+
+<a class="item" href="佛教史料學深度研究報告.html">
+<span class="idx">08</span>
+<span><div class="tt">佛教史料學深度研究<span class="code">藍吉富</span></div>
+<div class="ds">自序＋六章、23 節、32 小目，建立大藏經—叢書—各系史料的對讀地圖。</div>
+<div class="dt">正文 <em>151,457</em> 字符　·　37 段引文全部逐字命中</div></span>
+<span class="arrow">→</span>
+</a>
+
+<a class="item" href="正史佛教資料類編深度研究報告.html">
+<span class="idx">09</span>
+<span><div class="tt">正史佛教資料類編深度研究<span class="code">ZS</span></div>
+<div class="ds">杜斗城輯編，1 檔 10 卷、十類史料，剖析正史中的佛教記載。</div>
+<div class="dt">正文 <em>411,354</em> 字符　·　28 段正史＋4 段藍書引文</div></span>
+<span class="arrow">→</span>
+</a>
+
+<a class="item" href="北朝佛教石刻拓片百品深度研究報告.html">
+<span class="idx">10</span>
+<span><div class="tt">北朝佛教石刻拓片百品深度研究<span class="code">I</span></div>
+<div class="ds">史語所出版 101 品，造像記、寺碑、造像碑與刻經的非文字史料學。</div>
+<div class="dt">正文 <em>101,748</em> 字符　·　29 段拓片＋4 段藍書引文</div></span>
+<span class="arrow">→</span>
+</a>
+
+<a class="item" href="中國佛寺志深度研究報告.html">
+<span class="idx">11</span>
+<span><div class="tt">中國佛寺志深度研究<span class="code">GA/GB</span></div>
+<div class="ds">60 檔、373 卷，追溯 1980—1985 彙刊與 2005 叢刊的編集差異。</div>
+<div class="dt">正文 <em>3,971,557</em> 字符　·　24 段 CBETA＋4 段藍書引文</div></span>
+<span class="arrow">→</span>
+</a>
+</section>
+
+<section class="group" id="g3">
+<div class="group-head">
+<span class="gn">GROUP 03</span>
+<h2>近代佛學著作集</h2>
+<span class="gd">六份報告 · 五個專題 · 演培與諦觀為同一作者</span>
+</div>
+
+<a class="item" href="太虛大師全集深度研究報告（校訂定稿）.html">
+<span class="idx">12</span>
+<span><div class="tt">太虛大師全集深度研究<span class="code">TX</span><span class="badge">校訂定稿</span></div>
+<div class="ds">四藏二十編、40 個文本文件，補齊全部行號並訂正計數的定稿。</div>
+<div class="dt">正文 <em>5,886,529</em> 字符　·　45 段引文逐字核驗</div></span>
+<span class="arrow">→</span>
+</a>
+
+<a class="item sub-item" href="太虛大師全書深度研究報告.html">
+<span class="idx">12a</span>
+<span><div class="tt">太虛大師全書深度研究（初稿留存）</div>
+<div class="ds">同一專題的早期版本，保留以為校訂歷程之對照。</div>
+<div class="dt">建議以校訂定稿為引用依據</div></span>
+<span class="arrow">→</span>
+</a>
+
+<a class="item" href="印順法師佛學著作集深度研究報告.html">
+<span class="idx">13</span>
+<span><div class="tt">印順法師佛學著作集深度研究<span class="code">Y</span></div>
+<div class="ds">44 種文本、42 經號，從《妙雲集》到《華雨集》的方法自覺。</div>
+<div class="dt">正文 <em>7,260,460</em> 字符　·　81 段引文全部逐字命中</div></span>
+<span class="arrow">→</span>
+</a>
+
+<a class="item" href="呂澂佛學著作集深度研究報告.html">
+<span class="idx">14</span>
+<span><div class="tt">呂澂佛學著作集深度研究<span class="code">LC</span></div>
+<div class="ds">8 個文本、127 卷，梵藏校勘、因明與印度佛學源流的思想體系。</div>
+<div class="dt">正文 <em>1,213,956</em> 字符　·　30 段引文全部逐字命中</div></span>
+<span class="arrow">→</span>
+</a>
+
+<div class="author-note">
+<b>同一作者 · 演培法師（1917–1996）</b>　下列兩份報告所論為同一人的不同編本：《諦觀全集》為其首部結集（1976 年六秩壽集 28 冊，後有天華 34 冊本），《演培法師全集》為正聞版 34 冊本；CBETA YP 部類 53 檔為其數位化呈現。兩者非兩位作者。
+</div>
+
+<a class="item" href="演培法師全集深度研究報告.html">
+<span class="idx">15</span>
+<span><div class="tt">演培法師全集深度研究<span class="code">YP</span><span class="badge">同一作者</span></div>
+<div class="ds">53 檔、7,612,023 字符，語體化講記與弘法實踐的整體考察。</div>
+<div class="dt">正文 <em>7,612,023</em> 字符　·　44 處引文核驗</div></span>
+<span class="arrow">→</span>
+</a>
+
+<a class="item sub-item" href="諦觀全集深度研究報告.html">
+<span class="idx">15a</span>
+<span><div class="tt">諦觀全集深度研究<span class="badge">同一作者</span></div>
+<div class="ds">演培法師首部結集：28 冊壽集、天華 34 冊、諦觀續集與正聞版全集的版本考察。</div>
+<div class="dt">九章、三附錄、11 表　·　36 段引文 bad 0</div></span>
+<span class="arrow">→</span>
+</a>
+</section>
+
+<section class="group final-group" id="g4">
+<div class="group-head">
+<span class="gn">GROUP 04</span>
+<h2>壓軸 · CBETA 選集</h2>
+<span class="gd">最後一份 · 數位時代的機動選輯</span>
+</div>
+
+<a class="item" href="CBETA選集深度研究報告.html">
+<span class="idx">17</span>
+<span><div class="tt">CBETA 選集深度研究<span class="code">CC</span><span class="badge">最後完成</span></div>
+<div class="ds">6 部、25 卷，橫跨尼傳、壇經、法相佚疏、唯識疏、般若融心論與淨土會集——補遺、校訂、還譯、會集四種類型的實驗性選集。</div>
+<div class="dt">正文 <em>246,703</em> 字符　·　24 段 CC＋6 段藍書＋1 段官方公告，31 段 bad 0</div></span>
+<span class="arrow">→</span>
+</a>
+</section>
+
+<div class="note-box">
+<b>編例說明</b>　本目錄收錄十八份 HTML 檔案，歸為十七個研究專題；太虛專題含早期初稿與校訂定稿兩份，演培專題含《演培法師全集》與《諦觀全集》兩份，皆標明為同一作者之不同編本。各報告皆為自包含 HTML，可離線開啟；統計一律採正文去空白字符口徑，引文依 XML 頁欄行或章節段落號逐字核驗；各報告新增「義理深度解讀」專章，從佛教學者角度系統發掘核心教義、義理體系與思想史定位。報告順序依研究進程編排，《CBETA 選集》為最後完成者，故置於末位。
+</div>
+
+</div>
+
+<div class="footer">
+<p>佛典檢索與文獻研究系列 · 總目錄 · 2026-12-20 建立。所有連結採相對路徑，與報告置於同一資料夾即可正常點擊。</p>
+</div>
+
+</body>
+</html>

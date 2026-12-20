@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>CBETA 選集深度研究報告</title><style>
+:root{
+  --ink:#1e1b16;
+  --ink-soft:#4a443a;
+  --ink-mute:#7a7264;
+  --paper:#faf7f1;
+  --paper-2:#f3eee4;
+  --line:#e0d8c8;
+  --accent:#7b2d26;
+  --accent-2:#1f4e5a;
+  --gold:#a8823c;
+  --card:#fffdf8;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","PingFang TC",serif;
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px 96px;}
+header.cover{
+  background:linear-gradient(150deg,#f9f3e7 0%,#f3e7d2 55%,#ebd9bd 100%);
+  color:#3a2c22;
+  padding:72px 28px 60px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #ddc9a8;
+}
+header.cover::after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);
+}
+.cover-inner{max-width:920px;margin:0 auto;position:relative;z-index:1;}
+.cover .kicker{
+  letter-spacing:.32em;font-size:13px;color:#8a6a35;font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  margin-bottom:22px;
+}
+.cover h1{
+  font-size:46px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:.04em;
+}
+.cover .sub{font-size:19px;color:#6b5944;line-height:1.8;margin:0 0 34px;max-width:720px;}
+.cover .meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:#7a6851;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  border-top:1px solid #ddc9a8;padding-top:20px;
+}
+.cover .meta b{color:#7b2d26;font-weight:600;}
+main{padding-top:44px;}
+.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;margin-bottom:52px;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.toc h2{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;border:0;padding:0;font-family:"PingFang TC",sans-serif;}
+.toc ol{columns:2;column-gap:44px;margin:0;padding-left:20px;font-size:15.5px;line-height:2.05;}
+.toc-t{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;font-family:"PingFang TC",sans-serif;}
+.toc a{display:block;color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted transparent;font-size:15.5px;line-height:2.05;padding:1px 0;}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent);}
+@media(max-width:680px){.toc ol{columns:1;}}
+h2.sec{
+  font-size:29px;line-height:1.4;margin:64px 0 8px;padding-bottom:12px;border-bottom:2px solid var(--ink);
+  display:flex;align-items:baseline;gap:14px;
+}
+h2.sec .num{
+  font-family:"PingFang TC",sans-serif;font-size:13px;letter-spacing:.12em;color:var(--paper);
+  background:var(--accent);padding:3px 9px;border-radius:3px;transform:translateY(-4px);white-space:nowrap;
+}
+h3{font-size:21px;margin:40px 0 10px;line-height:1.5;color:var(--ink);}
+h3::before{content:"◆";color:var(--gold);font-size:12px;margin-right:9px;vertical-align:2px;}
+h4{font-size:17.5px;margin:26px 0 6px;color:var(--accent-2);}
+p{margin:0 0 16px;text-align:justify;}
+.lead{font-size:18.5px;color:var(--ink-soft);}
+.abstract{
+  background:var(--card);border-left:4px solid var(--accent);padding:26px 30px;margin:0 0 30px;border-radius:0 8px 8px 0;
+  font-size:16.5px;line-height:2.0;color:var(--ink-soft);
+}
+.abstract b{color:var(--ink);}
+blockquote.q{
+  margin:26px 0;padding:18px 24px 16px;background:#fffdf8;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;font-size:16.5px;line-height:2.0;
+}
+blockquote.q p{margin:0 0 8px;}
+blockquote.q .src{display:block;font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.7;margin-top:8px;}
+blockquote.q .src::before{content:"— ";}
+table{width:100%;border-collapse:collapse;margin:22px 0 10px;font-size:14.5px;line-height:1.75;background:var(--card);}
+caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--ink-mute);padding-bottom:8px;font-family:"PingFang TC",sans-serif;letter-spacing:.03em;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--paper-2);font-weight:700;font-size:13.5px;color:var(--ink-soft);white-space:nowrap;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:"PingFang TC",sans-serif;font-size:13px;}
+tr.total td{font-weight:700;background:var(--paper-2);}
+.tbl-note{font-size:13px;color:var(--ink-mute);margin:4px 0 22px;line-height:1.8;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 26px;}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0 26px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;line-height:1.8;
+}
+.card .tag{
+  display:inline-block;font-family:"PingFang TC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#fff;background:var(--accent-2);padding:2px 8px;border-radius:3px;margin-bottom:8px;
+}
+.card .tag.red{background:var(--accent);}
+.card .tag.gold{background:var(--gold);}
+.card h5{margin:0 0 6px;font-size:16.5px;}
+.card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
+@media(max-width:680px){.grid3,.grid2{grid-template-columns:1fr;}}
+ul.clean{padding-left:22px;margin:8px 0 18px;}
+ul.clean li{margin-bottom:8px;text-align:justify;}
+ol.steps{padding-left:22px;margin:8px 0 18px;}
+ol.steps li{margin-bottom:10px;text-align:justify;}
+.kv{display:flex;gap:10px;margin:4px 0;font-size:15px;}
+.kv b{min-width:84px;color:var(--accent);}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px;}
+.pill{font-family:"PingFang TC",sans-serif;font-size:13px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:3px 13px;color:var(--ink-soft);}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0 8px;}
+.flow .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;}
+.flow .box h5{margin:0 0 4px;font-size:16px;color:var(--accent);}
+.flow .box .sub{font-size:12.5px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;letter-spacing:.06em;margin-bottom:6px;}
+.flow .box p{font-size:14px;margin:0;color:var(--ink-soft);}
+.flow-note{font-size:13px;color:var(--ink-mute);text-align:center;margin:4px 0 22px;}
+hr.soft{border:0;border-top:1px solid var(--line);margin:44px 0;}
+.footer{
+  margin-top:70px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.9;
+}
+a{color:var(--accent-2);}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--paper-2);padding:1px 5px;border-radius:3px;}
+pre{background:#221d17;color:#eee5d3;padding:16px 18px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.8;}
+pre code{background:transparent;padding:0;color:inherit;}
+.small{font-size:14px;color:var(--ink-mute);}
+@media print{
+  header.cover{background:#f3e7d2 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff;}
+  .toc{display:none;}
+  h2.sec{page-break-after:avoid;}
+  blockquote.q,table,.card{page-break-inside:avoid;}
+}
+
+.back{
+  display:inline-block;margin-bottom:20px;padding:5px 12px;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;font-size:13px;
+  color:var(--accent);text-decoration:none;
+  border:1px solid var(--accent);border-radius:4px;
+  background:rgba(255,255,255,.35);
+  transition:background .18s,color .18s;
+}
+.back:hover{background:var(--accent);color:#fff;}
+</style></head><body>
+<header class="cover"><div class="cover-inner">
+<a class="back" href="index.html">← 返回總目錄</a>
+<div class="kicker">佛典文獻研究 · CBETA 選集</div>
+<h1>CBETA 選集深度研究</h1>
+<p class="sub">以 CBETA CC 部類 6 部 25 卷為核心的文獻計量、編集史重建、選材類型學分析與核心文本精讀——24 段 CC 引文＋6 段藍書引文＋1 段官方公告全部逐字命中。</p>
+<div class="meta">
+<span><b>資料基礎</b>　CBETA CC 部類 · 6 檔 · 25 卷</span>
+<span><b>正文實測</b>　去空白 246,703 字符（純漢字 200,208）</span>
+<span><b>官方著錄</b>　6 部 · 25 卷 · 247,000 字（2025 年成果表）</span>
+<span><b>引文核驗</b>　31 段逐字核驗，bad 0（24 段 XML 頁欄行＋6 段章節段落號＋1 段官方公告）</span>
+<span><b>完成日期</b>　2026-12-20</span>
+</div></div></header>
+<div class="wrap"><main>
+<nav class="toc"><div class="toc-t">目　錄</div><a href="#sec1">摘　要</a><a href="#sec2">第一章　導論：對象、語料與方法</a><a href="#sec3">第二章　編集史：從機動收錄到第六部</a><a href="#sec4">第三章　文獻計量：六部二十五卷的結構</a><a href="#sec5">第四章　選材的類型學：補遺、校訂、還譯、會集</a><a href="#sec6">第五章　續比丘尼傳：尼眾史與男女平權的佛教論述</a><a href="#sec7">第六章　敦博本六祖壇經：敦煌本的重校與禪宗文本</a><a href="#sec8">第七章　法相二疏：解深密經疏補篇與成唯識論測疏</a><a href="#sec9">第八章　般若融心論與無量壽經會集：融心與會集</a><a href="#sec10">第九章　與《佛教史料學》及本系列的對讀</a><a href="#sec11">第十章　方法論意義與局限</a><a href="#sec12">附錄一　二十九段引文逐字核驗索引</a><a href="#sec13">附錄二　統計口徑與核心數據</a><a href="#yili">義理深度解讀</a><a href="#sec14">結語</a></nav>
+<p># CBETA 選集深度研究</p>
+<h2 class="sec" id="sec1"><span class="num">摘　要</span></h2>
+<p>本報告以本地佛典庫 CC 部類《CBETA 選集》為語料，對 CBETA 於 2023 年新設、並在 2025.R1 完成第六部收錄的機動性選輯單元，作一次文獻計量、編集史重建、選材類型學分析與核心文本精讀。不同於本系列已處理的《大正藏》《卍續藏》《大藏經補編》等既定藏經，也不同於《印順法師佛學著作集》《演培法師全集》等個人全集，CC 是一部<b>跨越時代、跨越語文、跨越宗派的小型實驗性選集</b>：六部之中，有民國尼傳、敦煌寫本《壇經》重校、藏文還譯的法相佚疏、唐人唯識註疏、明人般若融心論，以及民國夏蓮居的《無量壽經》會集本。</p>
+<p>本地語料計 <b>6 檔、25 卷</b>，正文去空白 <b>246,703 字符</b>，純漢字 <b>200,208</b>，catalog 位元組 746,734，比值約 1:3.03。CBETA 官方統計表著錄 6 部、25 卷、247,000 字；本地去空白字符數約當官方的 99.9%，顯示官方字數與本地去空白口徑高度吻合，這是本系列各部類中對得最準的一次。</p>
+<p>編集史方面，官方統計顯示 2023 年 2 部 7 卷 88,000 字、2024 年 3 部 17 卷 134,000 字、2025 年 1 部 1 卷 25,000 字，逐年遞增；用字修訂數則為 47、216、227，反映數位文本持續校訂。2025.R1 公告明載新收《佛說大乘無量壽莊嚴清淨平等覺經會集》一部一卷，並說明其底本為 1947 年北平萬國道德總會印本。</p>
+<p>方法上，本報告以 catalog 中繼資料與 XML <code>&lt;lb n&gt;</code> 統計，以 CBETA 官方成果表與 2025.R1 公告重建編集史，再以 XML 標記逐字定位引文。24 段 CC 引文、6 段《佛教史料學》對讀引文與 1 段 CBETA 2025.R1 公告引文合計 31 段，全部逐字命中（bad 0）。報告凡十章、二附錄、十五表。</p>
+<h2 class="sec" id="sec2"><span class="num">第一章</span>導論：對象、語料與方法</h2>
+<h3>1.1 研究對象：一個不似藏經的部類</h3>
+<p>在 CBETA 的部類系統中，CC 是最年輕的一員。它不是歷史上曾經刊刻過的《開寶藏》《麗藏》《卍續藏》，也不是近代學者整合散見文獻而成的《大藏經補編》《藏外佛教文獻》《正史佛教資料類編》。它是 CBETA 自行設立的<b>機動收錄單元</b>：凡一時不宜納入既有部類、又值得數位化的文本，便暫置於此。</p>
+<p>這種性質可以從六部書的內容看出端倪。它們彼此之間沒有一致的時代、語文或宗派：《續比丘尼傳》是民國釋震華的尼眾史；《敦博本六祖壇經校訂全文》是黃連忠對敦煌本的重新校訂；《解深密經疏（補篇）》是觀空法師從藏文還譯的唐人佚疏；《成唯識論測疏》是圓測的唯識注；《般若融心論》是明傳燈的《金剛經》義；《佛說大乘無量壽莊嚴清淨平等覺經會集》是夏蓮居會集五譯的淨土文本。</p>
+<table>
+<caption>表 1　CC 部類六部基本數據</caption>
+<thead><tr><th>部號</th><th>題名</th><th>責任者</th><th>卷數</th><th>正文字符</th><th>純漢字</th><th>catalog 位元組</th></tr></thead>
+<tr><td>CC001n0001</td><td>續比丘尼傳</td><td>民國 釋震華編述</td><td>6</td><td>75,799</td><td>62,754</td><td>228,381</td></tr>
+<tr><td>CC002n0002</td><td>敦博本六祖壇經校訂全文</td><td>民國 黃連忠校訂</td><td>1</td><td>15,179</td><td>12,332</td><td>46,138</td></tr>
+<tr><td>CC003n0003</td><td>解深密經疏（補篇）</td><td>唐 圓測撰　法成譯藏　民國 觀空還譯</td><td>6</td><td>62,274</td><td>47,617</td><td>188,419</td></tr>
+<tr><td>CC004n0004</td><td>成唯識論測疏</td><td>唐 圓測撰</td><td>10</td><td>53,134</td><td>43,478</td><td>161,828</td></tr>
+<tr><td>CC005n0005</td><td>般若融心論</td><td>明 傳燈撰</td><td>1</td><td>10,697</td><td>8,960</td><td>32,363</td></tr>
+<tr><td>CC006n0006</td><td>佛說大乘無量壽莊嚴清淨平等覺經會集</td><td>民國 夏蓮居集</td><td>1</td><td>29,620</td><td>25,067</td><td>89,605</td></tr>
+<tr><td>合計</td><td>6 部</td><td>—</td><td>25</td><td>246,703</td><td>200,208</td><td>746,734</td></tr>
+</table>
+<p>六部之中，《續比丘尼傳》以 75,799 字符居首，佔 30.73%；《解深密經疏（補篇）》62,274 佔 25.24%；兩部合計過半。最小部為《般若融心論》，僅 10,697 字符，佔 4.34%。卷數最多者為《成唯識論測疏》10 卷，其次為《續比丘尼傳》與《解深密經疏（補篇）》各 6 卷。</p>
+<h3>1.2 語料與統計口徑</h3>
+<p>本報告以本地 <code>~/佛经库/catalog.tsv</code> 中部類代碼 CC 的全部紀錄為語料，逐一讀取 <code>~/佛经库/cbeta-xml/CC/&lt;冊次&gt;/&lt;部號&gt;.xml</code>。統計口徑沿用本系列標準：<b>扣除 txt 檔頭分隔線之前的題名、譯者、卷數等書目資訊，僅計正文，並去除所有空白字符</b>。</p>
+<p>三種口徑並列如下。官方 247,000 字與本地去空白 246,703 相差 297 字符，比值 0.999；純漢字 200,208 則約當官方的 81.1%，差額來自標點、括號補字、人名地名標記與 XML 轉出的附錄文字。本報告以去空白字符為主口徑，不以純漢字取代。</p>
+<table>
+<caption>表 2　三種字數口徑對照</caption>
+<thead><tr><th>口徑</th><th>數值</th><th>對官方比值</th><th>說明</th></tr></thead>
+<tr><td>CBETA 官方著錄</td><td>247,000 字</td><td>1.000</td><td>2025 年成果統計表取整數</td></tr>
+<tr><td>本地正文去空白字符</td><td>246,703</td><td>0.999</td><td>本報告主口徑，扣除檔頭與所有空白</td></tr>
+<tr><td>本地純漢字</td><td>200,208</td><td>0.811</td><td>僅計 <code>\u4e00</code>–<code>\u9fff</code> 區間</td></tr>
+<tr><td>catalog 位元組</td><td>746,734</td><td>3.025</td><td>XML 原文位元組，含標記與中繼資料</td></tr>
+</table>
+<h3>1.3 方法與引文定位</h3>
+<p>研究方法有三層。其一，以 catalog 與 XML 中繼資料統計部數、卷次、字符、詞頻與文本構成；其二，以 CBETA 官方成果統計表、2025.R1 新增公告與各部序跋重建編集史；其三，以 XML <code>&lt;lb n&gt;</code> 標記逐字定位引文。</p>
+<p>CC 的 <code>&lt;lb&gt;</code> 編號有兩型。前三部採四位數字起首，如 <code>0086a03</code>、<code>0318a05</code>、<code>0019a06</code>，分別對應《續比丘尼傳》《敦博本壇經》《解深密經疏（補篇）》的卷頁欄行；後三部採字母起首，如 <code>a001a04</code>、<code>a002a02</code>、<code>a003a13</code>，因這三部篇幅短小，卷首序文與正文同置於 a 卷。引文出處因此寫作「CC01, no. 1, p. 0086a03」或「CC05, no. 5, p. a001a04」，隨各文本既有編號，不強改為統一格式。</p>
+<p>引文定位工具為 <code>/tmp/cclib.py</code>：讀取 XML，剔除 <code>&lt;note&gt;</code> 與 <code>&lt;app&gt;</code> 校勘區後建立字元與 <code>&lt;lb&gt;</code> 對照，再將引文正規化為純漢字與英數比對，並對 <code>爲/為</code>、<code>衆/眾</code>、<code>羣/群</code>、<code>无/無</code> 等異體字做等價處理。24 段 CC 引文全部給出標準冊／部／頁欄行。第九章所引《佛教史料學》原文則依「章節＋段落序號」定位，工具為 <code>/tmp/fjlib.py</code>，兩套體系各自核驗，不相混用。</p>
+<h2 class="sec" id="sec3"><span class="num">第二章</span>編集史：從機動收錄到第六部</h2>
+<h3>2.1 官方統計所見的三年進程</h3>
+<p>CBETA 官方成果統計表在「選集」一欄分年著錄如下：2023 年 2 部、7 卷、88,000 字；2024 年 3 部、17 卷、134,000 字；2025 年 1 部、1 卷、25,000 字。三年合計 6 部、25 卷、247,000 字，與本地語料的 6 檔 25 卷完全吻合。</p>
+<table>
+<caption>表 3　官方歷年新增與用字修訂</caption>
+<thead><tr><th>年度</th><th>新增部數</th><th>新增卷數</th><th>新增字數</th><th>用字修訂</th><th>對應本地文本（推測）</th></tr></thead>
+<tr><td>2023</td><td>2</td><td>7</td><td>88,000</td><td>47</td><td>CC001 續比丘尼傳（6 卷）、CC003 解深密經疏補篇（6 卷）之部分</td></tr>
+<tr><td>2024</td><td>3</td><td>17</td><td>134,000</td><td>216</td><td>CC003、CC004 成唯識論測疏（10 卷）、CC005 般若融心論（1 卷）</td></tr>
+<tr><td>2025</td><td>1</td><td>1</td><td>25,000</td><td>227</td><td>CC006 無量壽經會集（1 卷）</td></tr>
+</table>
+<p>年度與部號的對應，除 CC006 由公告明載外，其餘為依卷數與字數的合理推定，本報告標明為推測，不視為定論。可確定的是：用字修訂數從 47 增至 216、227，三年間近乎五倍，說明 CC 的文本仍在不斷校訂之中；這與《大正藏》《卍續藏》那類底本穩定的大型藏經有本質差異。</p>
+<h3>2.2 2025.R1 與第六部的加入</h3>
+<p>CBETA 2025.R1 公告「一、新收錄典籍 1 部（1 卷）」明載：</p>
+<blockquote class="q">
+<p>CC006n0006 佛說大乘無量壽莊嚴清淨平等覺經會集(1卷)【民國 夏蓮居集】</p>
+<span class="src">—CBETA 2025.R1 公告，新收錄典籍</span>
+</blockquote>
+<p>公告並說明，夏蓮居居士（1884–1965）會集五部《無量壽經》漢譯古本，數位化底本為 1947 年「北平萬國道德總會」印本，收錄於 CBETA 選集第 6 冊（CC0006）。本地文本開卷即說：</p>
+<blockquote class="q">
+<p>《無量壽經》，為淨土羣經綱要，東來最早，譯本最多。自漢迄宋，凡十二譯。宋元而後，僅存五本。</p>
+<span class="src">—《佛說大乘無量壽莊嚴清淨平等覺經會集》（CBETA, CC06, no. 6, p. a003a02–a03）</span>
+</blockquote>
+<p>這段話既是夏蓮居會集工作的自述，也點出一部會集本為何被放在「選集」而非「大藏經」：它所依據的是五種古譯的比對與重編，而非某一部既有藏經的複製。</p>
+<h3>2.3 選集作為一種數位出版形態</h3>
+<p>若把 CC 放在本系列的座標中，它的位置十分特殊。《大正藏》與《卍續藏》是二十世紀初的印刷藏經數位化；《大藏經補編》《藏外佛教文獻》《正史佛教資料類編》《北朝佛教石刻拓片百品》《中國佛寺志》是紙本新編叢書或資料集的數位化；《印順法師佛學著作集》《太虛大師全書》《演培法師全集》《呂澂佛學著作集》是個人著作的結集。CC 則是<b>原生於數位環境的編集單元</b>：它先在 CBETA 的資料庫中成立，再有實體冊次。</p>
+<p>這種形態的好處是機動，代價是缺乏既有的目錄學身份。研究者在引用 CC 時，不能像引用 T、X 那樣立即指向一部公認藏經，必須同時寫明部號與冊次。這也是本報告在每條引文出處都保留「CC0x, no. x」的原因。</p>
+<h2 class="sec" id="sec4"><span class="num">第三章</span>文獻計量：六部二十五卷的結構</h2>
+<h3>3.1 體量分布</h3>
+<p>六部合計 246,703 字符，平均每部 41,117 字符、每卷 9,868 字符。但分布極不平均：最長的《續比丘尼傳》是最短的《般若融心論》的 7.09 倍。</p>
+<table>
+<caption>表 4　六部體量佔比</caption>
+<thead><tr><th>部號</th><th>題名簡稱</th><th>字符數</th><th>佔比</th><th>卷數</th><th>每卷平均字符</th></tr></thead>
+<tr><td>CC001</td><td>續比丘尼傳</td><td>75,799</td><td>30.73%</td><td>6</td><td>12,633</td></tr>
+<tr><td>CC003</td><td>解深密經疏補篇</td><td>62,274</td><td>25.24%</td><td>6</td><td>10,379</td></tr>
+<tr><td>CC004</td><td>成唯識論測疏</td><td>53,134</td><td>21.54%</td><td>10</td><td>5,313</td></tr>
+<tr><td>CC006</td><td>無量壽經會集</td><td>29,620</td><td>12.01%</td><td>1</td><td>29,620</td></tr>
+<tr><td>CC002</td><td>敦博本壇經</td><td>15,179</td><td>6.15%</td><td>1</td><td>15,179</td></tr>
+<tr><td>CC005</td><td>般若融心論</td><td>10,697</td><td>4.34%</td><td>1</td><td>10,697</td></tr>
+</table>
+<p>《成唯識論測疏》10 卷而每卷僅 5,313 字符，是六部中分卷最細者；《無量壽經會集》1 卷而近三萬字符，是最緊密者。這種差異反映各書原有的卷次習慣被保留，CBETA 並未重新切分。</p>
+<h3>3.2 主題詞頻</h3>
+<p>以六部正文逐一計數高頻主題詞，可以看出各自的義理重心。</p>
+<table>
+<caption>表 5　六部主題詞頻（僅列單部出現八次以上者）</caption>
+<thead><tr><th>部號</th><th>主題詞與次數</th></tr></thead>
+<tr><td>CC001 續比丘尼傳</td><td>佛 347、禪 104、比丘尼 50、淨土 33、菩薩 29、梵 23、女人 18、般若 18、尼眾 13、平權 10</td></tr>
+<tr><td>CC002 敦博本壇經</td><td>佛 125、般若 35、眾生 33、壇經 12、禪 12</td></tr>
+<tr><td>CC003 解深密經疏補篇</td><td>佛 151、菩薩 102、瑜伽 81、眾生 39、淨土 23、法相 21、梵 16、般若 13、唯識 8</td></tr>
+<tr><td>CC004 成唯識論測疏</td><td>佛 85、唯識 68、菩薩 64、瑜伽 44、八識 28、三性 19、金剛 13</td></tr>
+<tr><td>CC005 般若融心論</td><td>菩薩 57、般若 43、佛 36、眾生 20</td></tr>
+<tr><td>CC006 無量壽經會集</td><td>佛 433、菩薩 105、眾生 82、無量壽 42、會集 21、禪 17、淨土 13</td></tr>
+</table>
+<p>《續比丘尼傳》「禪」104 次高於「般若」18 次，顯示其論述並不限於尼戒，而觸及禪門與淨土；《解深密經疏補篇》「瑜伽」81 次幾近與「菩薩」102 次相埒，反映該疏以《瑜伽師地論》為義理背景；《成唯識論測疏》「八識」28、「三性」19，是典型的法相詞彙；《無量壽經會集》「會集」21 次，是六部中唯一以此概念自覺命名的文本。</p>
+<h3>3.3 卷次與 <code>&lt;lb&gt;</code> 型態</h3>
+<p>六部的 <code>&lt;lb&gt;</code> 編號可分三組：CC001、CC002、CC003 用四位數字起首（如 <code>0086a03</code>），與其多卷結構相配；CC004 用 <code>0001a13</code>、<code>0002a10</code>，雖有 10 卷而引文所見僅前兩卷；CC005、CC006 用 <code>a001a04</code>、<code>a003a13</code>，以 a 為卷首前綴。這三型並存，正是「選集」保留了各書原生數位格式的證明——CBETA 沒有為了統一而重排行號。</p>
+<h2 class="sec" id="sec5"><span class="num">第四章</span>選材的類型學：補遺、校訂、還譯、會集</h2>
+<p>若把六部依其文本生成方式分類，可以得到四種類型。</p>
+<table>
+<caption>表 6　選材類型學</caption>
+<thead><tr><th>類型</th><th>代表文本</th><th>生成方式</th><th>史料學意義</th></tr></thead>
+<tr><td>補遺</td><td>CC003 解深密經疏補篇</td><td>從藏文還譯漢土佚疏</td><td>恢復中土已佚之法相文獻</td></tr>
+<tr><td>校訂</td><td>CC002 敦博本壇經</td><td>以敦煌寫本重新校訂</td><td>提供同源異抄本的新版本</td></tr>
+<tr><td>還譯</td><td>CC003（兼具）</td><td>法成藏譯→觀空漢譯</td><td>漢藏文獻雙向流動的實例</td></tr>
+<tr><td>註解</td><td>CC004 成唯識論測疏、CC005 般若融心論</td><td>唐人、明人義理註疏</td><td>呈現唯識與般若兩種詮釋傳統</td></tr>
+<tr><td>史傳</td><td>CC001 續比丘尼傳</td><td>民國尼眾史編述</td><td>近代僧團史與性別議題</td></tr>
+<tr><td>會集</td><td>CC006 無量壽經會集</td><td>五譯比對重編</td><td>經典形成的第二序問題</td></tr>
+</table>
+<p>「補遺」一項可與《佛教史料學》所論《宋藏遺珍》相比。藍吉富說：</p>
+<blockquote class="q">
+<p>該書即《金藏》所收珍本佛典的選輯。</p>
+<span class="src">—藍吉富《佛教史料學》，第一章　大藏經 / 第五節　其他漢文大藏經 / 一、《金藏》與《宋藏遺珍》，段落 228</span>
+</blockquote>
+<p>《宋藏遺珍》是從《金藏》選出各藏未收的珍本；《CBETA 選集》則是從漢藏文獻與近人著作中選出不宜置於既有部類的文本。兩者時代不同、規模懸殊，但「以選輯補大藏之不足」的邏輯一致。</p>
+<p>《解深密經疏（補篇）》的編者序自述：</p>
+<blockquote class="q">
+<p>本書是佛教法相宗根本經典（解深密經．圓測疏）的最後六卷。原文早已佚失，現由觀空法師依據晚唐吐蕃著名譯師法成所譯的藏文本還譯為漢文。</p>
+<span class="src">—《解深密經疏（補篇）》（CBETA, CC03, no. 3, p. 0019a06–a08）</span>
+</blockquote>
+<p>這是一條極具方法論意義的材料：漢文本的佚失，可由藏譯本回補；而回補之後的文本，既非純粹的唐代原貌，也非純粹的藏文著作，而是二十世紀漢藏交流的產物。它進入「選集」而非《大正藏》，正因其身份無法被傳統部類容納。</p>
+<h2 class="sec" id="sec6"><span class="num">第五章</span>續比丘尼傳：尼眾史與男女平權的佛教論述</h2>
+<h3>5.1 守培序的性別命題</h3>
+<p>《續比丘尼傳》卷首守培序，從「世間聖人」與「出世聖人」的對比展開：</p>
+<blockquote class="q">
+<p>世間聖人，立於像形上觀察一切，故曰：「乾道成男，坤道成女。」男尊而女卑，夫唱而婦隨，是以中國女子終生無主權。</p>
+<span class="src">—《續比丘尼傳》（CBETA, CC01, no. 1, p. 0086a03）</span>
+</blockquote>
+<blockquote class="q">
+<p>出世聖人，立於體性上觀察一切，故曰：大地眾生皆具如來智慧德相，唯因妄想執著而不能證得。</p>
+<span class="src">—《續比丘尼傳》（CBETA, CC01, no. 1, p. 0086a03）</span>
+</blockquote>
+<p>這兩段構成全序的論證骨架：世俗『像形』層面的差別，在佛教『體性』層面被取消。由此推出：</p>
+<blockquote class="q">
+<p>世人始唱男女平權，原來吾佛唱之早矣。非特男女平權，而一切眾生迷皆平權，又不但眾生偕眾生平權，而眾生與諸佛亦平權。</p>
+<span class="src">—《續比丘尼傳》（CBETA, CC01, no. 1, p. 0086a03）</span>
+</blockquote>
+<p>「平權」在文中出現 10 次，是六部中唯一以此為核心概念的術語。震華的論證方式是<b>以佛性平等證成社會平等</b>：不是從近代政治理論出發，而是從「一切眾生皆具如來智慧德相」出發。這使它成爲研究近代佛教性別論述的重要材料。</p>
+<table>
+<caption>表 7　《續比丘尼傳》核心命題</caption>
+<thead><tr><th>命題</th><th>原文關鍵句</th><th>論證層次</th></tr></thead>
+<tr><td>世間視角</td><td>乾道成男，坤道成女；男尊而女卑</td><td>像形（差別）</td></tr>
+<tr><td>出世間視角</td><td>大地眾生皆具如來智慧德相</td><td>體性（平等）</td></tr>
+<tr><td>平權論</td><td>吾佛唱之早矣；眾生與諸佛亦平權</td><td>由體性推及社會</td></tr>
+<tr><td>尼眾現況</td><td>末法尼眾，身雖出家，心不知道</td><td>現實批判</td></tr>
+</table>
+<h3>5.2 對末法尼眾的自剖</h3>
+<p>震華並不諱言尼眾的現況：</p>
+<blockquote class="q">
+<p>末法尼眾，身雖出家，心不知道，而亦不求其知，以為出家止於薙發染衣而已。</p>
+<span class="src">—《續比丘尼傳》（CBETA, CC01, no. 1, p. 0086a03）</span>
+</blockquote>
+<p>這句批評把「編傳」的動機說得很清楚：不是爲尼眾歌功頌德，而是借歷史樹立標準，以校對現實。「薙髮染衣」四字，正與序中「體性」形成對照——若只止於外在形相，則仍落在「像形」一層。</p>
+<h3>5.3 與本系列尼眾史料的對讀</h3>
+<p>本系列中，《正史佛教資料類編》有「出尼」一類，《大藏經補編》收有尼眾著述，《漢譯南傳大藏經》則有《比丘尼羣經》。《續比丘尼傳》的特殊性在於：它是<b>近代人寫給近代尼眾看的尼傳</b>，而非古代僧傳的延續，也非南傳經典的翻譯。它把「平權」這一近代語彙直接嵌入佛教論證，是研究近代佛教思想史不可繞過的文本。</p>
+<h2 class="sec" id="sec7"><span class="num">第六章</span>敦博本六祖壇經：敦煌本的重校與禪宗文本</h2>
+<h3>6.1 寫本處境的重建</h3>
+<p>《敦博本六祖壇經校訂全文》篇幅雖僅 15,179 字符，卻是六部中版本學意義最高者。其開篇敘惠能身世：</p>
+<blockquote class="q">
+<p>惠能幼小，父亦早亡。老母孤遺，移來南海。艱辛貧乏，於市賣柴。</p>
+<span class="src">—《敦博本六祖壇經校訂全文》（CBETA, CC02, no. 2, p. 0318a04–a05）</span>
+</blockquote>
+<p>緊接着是聞《金剛經》開悟的著名場景：</p>
+<blockquote class="q">
+<p>忽有一客買柴，遂領惠能至於官店，客將柴去。惠能得錢，卻向門前，忽見一客讀《金剛經》。惠能一聞，心明便悟。</p>
+<span class="src">—《敦博本六祖壇經校訂全文》（CBETA, CC02, no. 2, p. 0318a05–a06）</span>
+</blockquote>
+<blockquote class="q">
+<p>我於彼聽見大師勸道俗，但持《金剛經》一卷，即得見性，直了成佛。</p>
+<span class="src">—《敦博本六祖壇經校訂全文》（CBETA, CC02, no. 2, p. 0318a07–a08）</span>
+</blockquote>
+<p>一段文字把《金剛經》與「見性成佛」直接相連，這正是敦煌本《壇經》區別於後世流通本的重要特徵之一。黃連忠的校訂工作，即在保存這一原始脈絡。</p>
+<h3>6.2 佛性無南北</h3>
+<blockquote class="q">
+<p>人即有南北，佛性即無南北；獵獠身與和尚不同，佛性有何差別？</p>
+<span class="src">—《敦博本六祖壇經校訂全文》（CBETA, CC02, no. 2, p. 0319a02）</span>
+</blockquote>
+<p>此句與《續比丘尼傳》的「眾生與諸佛亦平權」形成有趣呼應：前者以佛性消解地域與身分差別，後者以佛性消解性別與階位差別。二者都以「體性平等」爲論證基礎，可見這一思維模式在近代佛教文本中的延續。</p>
+<p>藍吉富在討論敦煌《壇經》新版本時說：</p>
+<blockquote class="q">
+<p>這是敦煌《六祖壇經》之同源異抄本的整理。此書之出，對《壇經》研究者又提供了一種新的版本資料。</p>
+<span class="src">—藍吉富《佛教史料學》，第一章　大藏經 / 第六節　《南傳大藏經》、《西藏大藏經》與敦煌寫經 / 三、敦煌佛典，段落 323</span>
+</blockquote>
+<p>這句話可直接移評《敦博本六祖壇經校訂全文》：它也是同源異抄本的整理，也爲研究者提供了新的版本資料。所不同者，楊曾文整理的是《敦煌新本六祖壇經》，黃連忠整理的是敦博本；兩者前後相續，構成敦煌《壇經》版本學的連續鏈條。</p>
+<table>
+<caption>表 8　敦博本壇經引文命題</caption>
+<thead><tr><th>段落</th><th>內容</th><th>版本學意義</th></tr></thead>
+<tr><td>0318a04–a05</td><td>惠能幼小、賣柴</td><td>寫本敘事起筆，保存早期傳記細節</td></tr>
+<tr><td>0318a05–a06</td><td>客讀《金剛經》，一聞便悟</td><td>確立《金剛經》與見性的直接關聯</td></tr>
+<tr><td>0318a07–a08</td><td>但持《金剛經》一卷，即得見性</td><td>頓教依據</td></tr>
+<tr><td>0319a02</td><td>佛性無南北</td><td>嶺南身分與佛性平等的辨證</td></tr>
+</table>
+<h2 class="sec" id="sec8"><span class="num">第七章</span>法相二疏：解深密經疏補篇與成唯識論測疏</h2>
+<h3>7.1 圓測的兩條線索</h3>
+<p>CC003 與 CC004 都與唐代新羅僧圓測（613–696）有關，但生成方式完全不同：前者是佚疏的藏文還譯，後者是現存註疏的數字化。二者合觀，恰可呈現圓測唯識學的全貌。</p>
+<p>《解深密經疏（補篇）》自述其經脈：</p>
+<blockquote class="q">
+<p>此經境、行、果三，賅攝無餘。陀那深細，明身心之一如；如來成事，顯佛地之業用；判三時之淺深，暢一乘之宗極。</p>
+<span class="src">—《解深密經疏（補篇）》（CBETA, CC03, no. 3, p. 0021a05–a06）</span>
+</blockquote>
+<p>「境、行、果」三分，是法相宗判釋經典的典型架構。又記玄奘聽講《瑜伽論》的史事：</p>
+<blockquote class="q">
+<p>昔玄奘法師于中印度那爛陀寺聽戒賢法師為講「瑜伽論」三遍，而此經除序品外，全文收入「瑜伽論（卷七十五～七十八）」中。</p>
+<span class="src">—《解深密經疏（補篇）》（CBETA, CC03, no. 3, p. 0021a08–a09）</span>
+</blockquote>
+<p>這說明了《解深密經》與《瑜伽師地論》的文本關係，也解釋了爲何詞頻統計中「瑜伽」81 次如此突出。</p>
+<p>關於圓測本人：</p>
+<blockquote class="q">
+<p>圓測法師（六一三～六九六）者，以新羅之王孫，為釋迦之法嗣；三齡入道，餐勝義于孩提；十五受業，揚德輝于邦域。</p>
+<span class="src">—《解深密經疏（補篇）》（CBETA, CC03, no. 3, p. 0021a11–a12）</span>
+</blockquote>
+<h3>7.2 成唯識論測疏的空有之諍</h3>
+<p>CC004 開篇即舖陳印度大乘的歷史：</p>
+<blockquote class="q">
+<p>佛滅度後，至三百年，有大菩薩，名曰龍猛，於南印度出現於世，廣造諸論，破小乘、顯大乘宗無相之理，如《中論》等。</p>
+<span class="src">—《成唯識論測疏》（CBETA, CC04, no. 4, p. 0001a13–a15）</span>
+</blockquote>
+<blockquote class="q">
+<p>至九百年，復有無著菩薩與世親同時出現，依深密教及《瑜伽》等廣造諸論，具明八識、三性諸法，明一切法非唯無性，當於爾時，大乘有宗方得流布。</p>
+<span class="src">—《成唯識論測疏》（CBETA, CC04, no. 4, p. 0001a17–a20）</span>
+</blockquote>
+<p>這段以「龍猛—無著—世親」為軸，把大乘分為空、有二宗，是圓測疏的判教前提。接著明言：</p>
+<blockquote class="q">
+<p>故云此時大乘方諍空有。總相分別，唯識為宗。</p>
+<span class="src">—《成唯識論測疏》（CBETA, CC04, no. 4, p. 0002a10–a12）</span>
+</blockquote>
+<blockquote class="q">
+<p>若別說者，唯識境行及果為宗。境即八識、二諦、三性等；行謂唯識觀智及五度等；果即智斷菩提涅槃。</p>
+<span class="src">—《成唯識論測疏》（CBETA, CC04, no. 4, p. 0002a13–a15）</span>
+</blockquote>
+<p>「總相／別說」的二層架構，與 CC003 的「境、行、果」三分成為互文：二書雖一爲佚疏還譯、一爲現存註疏，卻共享同一套法相語法。</p>
+<table>
+<caption>表 9　法相二疏對照</caption>
+<thead><tr><th>面向</th><th>CC003 解深密經疏補篇</th><th>CC004 成唯識論測疏</th></tr></thead>
+<tr><td>文本來源</td><td>藏文還譯漢土佚疏</td><td>唐人註疏數位化</td></tr>
+<tr><td>核心架構</td><td>境、行、果三分</td><td>總相唯識／別說境行果</td></tr>
+<tr><td>關鍵概念</td><td>陀那深細、三時淺深、一乘宗極</td><td>八識、三性、二諦、空有之諍</td></tr>
+<tr><td>印度脈絡</td><td>玄奘、戒賢、《瑜伽論》七十五～七十八</td><td>龍猛、無著、世親</td></tr>
+<tr><td>圓測角色</td><td>疏作者（佚）</td><td>疏作者（存）</td></tr>
+</table>
+<h3>7.3 與呂澂、印順著作集的對讀</h3>
+<p>本系列《呂澂佛學著作集》報告指出，呂澂以梵藏巴利文校勘佛典、長於因明與法相；《印順法師佛學著作集》則以《成唯識論講記》等重新詮釋唯識。CC003、CC004 提供的是<b>原料層</b>：圓測本人的原文，以及從藏文回補的佚文。若說呂澂、印順是二十世紀的法相詮釋者，圓測與觀空則提供了詮釋所依據的文本。四者合觀，可見漢傳唯識從唐人到近代的接受鏈。</p>
+<h2 class="sec" id="sec9"><span class="num">第八章</span>般若融心論與無量壽經會集：融心與會集</h2>
+<h3>8.1 般若融心論的四相關離</h3>
+<p>《般若融心論》為明傳燈撰，卷首有印光序。其核心命題圍繞《金剛經》「應無所住而生其心」：</p>
+<blockquote class="q">
+<p>良由內不見能度之我相，外不見所度之人，及眾生相，中不見所得無餘涅槃之壽者相。四相圓離，六塵不著。</p>
+<span class="src">—《般若融心論》（CBETA, CC05, no. 5, p. a001a04–a06）</span>
+</blockquote>
+<blockquote class="q">
+<p>是故應無所住而生其心一句，實為此經綱要，亦為一切行菩薩道者之指南。</p>
+<span class="src">—《般若融心論》（CBETA, CC05, no. 5, p. a001a08–a10）</span>
+</blockquote>
+<p>傳燈以天台四教判釋此經：</p>
+<blockquote class="q">
+<p>幽溪大師融心論，約四教以釋之，而會歸於圓教。俾修持者，得究竟實益。</p>
+<span class="src">—《般若融心論》（CBETA, CC05, no. 5, p. a001a10–a002a01）</span>
+</blockquote>
+<p>「幽溪大師」即傳燈本人之號。以四教釋《金剛經》而會歸圓教，是明末天台宗的典型詮釋路徑。印光序記其刊刻緣起：</p>
+<blockquote class="q">
+<p>善法大師得一鈔本，王謀鳳居士見之，願為刻板，令光校正其鈔寫之訛。</p>
+<span class="src">—《般若融心論》（CBETA, CC05, no. 5, p. a002a02–a03）</span>
+</blockquote>
+<p>一句「校正其鈔寫之訛」，正可與《佛教史料學》論校勘的話對讀：</p>
+<blockquote class="q">
+<p>此種校勘，耗時費日，往往爲一般編輯者視爲畏途，然而校勘成果則對研究者有相當程度的助益。</p>
+<span class="src">—藍吉富《佛教史料學》，第一章　大藏經 / 第二節　《大正藏》 / 三、特色及優缺點，段落 105</span>
+</blockquote>
+<p>印光校正鈔寫之訛，是紙本時代的校勘；CBETA 用字修訂從 47 增至 227，是數字時代的校勘。二者工作量與工具不同，目標一致。</p>
+<h3>8.2 無量壽經會集的會集方法論</h3>
+<p>CC006 的核心問題不是義理，而是<b>經典如何被重新編成</b>。其自述歷代譯本：</p>
+<blockquote class="q">
+<p>王龍舒居士取漢、吳、魏、宋四譯，匯為一本，意在便於初學，往往取繁遺要，改深為淺。</p>
+<span class="src">—《佛說大乘無量壽莊嚴清淨平等覺經會集》（CBETA, CC06, no. 6, p. a003a03–a04）</span>
+</blockquote>
+<p>對龍舒本的評價並不完全正面，「取繁遺要，改深爲淺」八字，點出會集的代價。夏蓮居則提出會集與翻譯的分別：</p>
+<blockquote class="q">
+<p>夫會集與譯義不同，譯經須見梵本，會集須照原文。無徵不信，儒籍尚然；原譯所無，徵與何有？</p>
+<span class="src">—《佛說大乘無量壽莊嚴清淨平等覺經會集》（CBETA, CC06, no. 6, p. a003a11–a12）</span>
+</blockquote>
+<p>「會集須照原文」是會集本的自我約束：不得增補原譯所無。這一原則使會集本不同於創作，也不同於單純的整理。編者的經歷：</p>
+<blockquote class="q">
+<p>吾師夏蓮居先生，未冠學儒，甫壯習禪，由宗而教，由密而淨。於壬申之歲，發願重校此經，閱時三載，稿經屢易，悲智并運，卒成斯篇。</p>
+<span class="src">—《佛說大乘無量壽莊嚴清淨平等覺經會集》（CBETA, CC06, no. 6, p. a003a13–a15）</span>
+</blockquote>
+<p>「由宗而教，由密而淨」概括了夏蓮居的學術路徑，也解釋了會集本何以能兼具禪、教、密、淨四種視野。「壬申之歲」爲 1932 年，歷時三載成稿，與 CBETA 公告所稱 1947 年印本相隔十五年。</p>
+<table>
+<caption>表 10　般若與淨土二書對照</caption>
+<thead><tr><th>面向</th><th>CC005 般若融心論</th><th>CC006 無量壽經會集</th></tr></thead>
+<tr><td>時代</td><td>明</td><td>民國</td></tr>
+<tr><td>核心方法</td><td>約四教以釋，會歸圓教</td><td>照原文會集五譯</td></tr>
+<tr><td>關鍵句</td><td>應無所住而生其心</td><td>會集須照原文</td></tr>
+<tr><td>自我定位</td><td>詮釋</td><td>重編</td></tr>
+<tr><td>校勘痕跡</td><td>印光校正鈔寫之訛</td><td>用字修訂 227（2025）</td></tr>
+</table>
+<h2 class="sec" id="sec10"><span class="num">第九章</span>與《佛教史料學》及本系列的對讀</h2>
+<h3>9.1 選輯作為史料學命題</h3>
+<p>藍吉富《佛教史料學》全書以「大藏經—叢書工具書—印度與中國佛教史料—其他各系史料—版本經錄疑偽藏外非文字史料」為地圖。CC 這部選集，恰好落在這張地圖的幾處交界：</p>
+<p>藍書在自序中說明全書結構：</p>
+<blockquote class="q">
+<p>本書總共包含五章。第一章是大藏經的綜合討論，而重點則在漢文大藏經的內容及使用方法。第二章討論的是現代人所編的佛教叢書與工具書，這是研究者在蒐集史料及發掘問題時所需用的鑰匙，是初學者應該多加註意的。</p>
+<span class="src">—藍吉富《佛教史料學》，自序，段落 4</span>
+</blockquote>
+<p>CC 既非大藏經，也非現代叢書，而是數字平臺上的機動選輯。它提示我們：在藍書寫作的 1997 年之後，佛教史料又多了一種「平臺型」形態。</p>
+<table>
+<caption>表 11　與《佛教史料學》的命題對照</caption>
+<thead><tr><th>藍書命題</th><th>段落</th><th>CC 的對應事實</th></tr></thead>
+<tr><td>選輯補各藏之未收</td><td>228</td><td>CC003 還譯佚疏，補漢土所佚</td></tr>
+<tr><td>同源異抄本的整理提供新版本</td><td>323</td><td>CC002 敦博本《壇經》校訂</td></tr>
+<tr><td>校勘成果對研究者有助益</td><td>105</td><td>三年用字修訂 47→216→227</td></tr>
+<tr><td>舊史料的重新整理提升研究效率</td><td>423</td><td>六部皆為既有文本的重編或數位化</td></tr>
+<tr><td>各藏未收著述為研究者所重視</td><td>25</td><td>CC001 尼傳、CC006 會集本皆非傳統藏經所收</td></tr>
+</table>
+<p>其中第四項，藍書原文爲：</p>
+<blockquote class="q">
+<p>上列這些佛典，雖然不是史料的新發現，但都是舊史料的重新整理。對於閱讀或研究效率的提升，自有一定的作用。</p>
+<span class="src">—藍吉富《佛教史料學》，第二章　叢書與工具書 / 第一節　現代佛教叢書 / 七、新式分段標點的佛教要典，段落 423</span>
+</blockquote>
+<p>這句話幾乎可以作爲 CC 的評語。CC 六部沒有一部是「新發現的史料」——《續比丘尼傳》原書仍在，《壇經》敦煌本早已知世，圓測佚疏有藏文可據，夏蓮居會集本有 1947 年印本——但把它們放進統一的數字平臺、加上 <code>&lt;lb&gt;</code> 行號與校勘欄，確實提升了閱讀與研究效率。</p>
+<p>第五項藍書原文：</p>
+<blockquote class="q">
+<p>以《卍續藏》流通較廣，該藏包含甚多其他各藏所未收的中國佛教著述，因此頗爲研究中國佛教者所重視。</p>
+<span class="src">—藍吉富《佛教史料學》，第一章　大藏經 / 第一節　漢文大藏經 / 二、種類，段落 25</span>
+</blockquote>
+<p>《卍續藏》以「收各藏未收」見重，CC 亦以同一邏輯成立。差別在於：《卍續藏》是印刷時代的大型叢書，CC 是數字時代的小型選輯；前者的「未收」指藏經之間，後者的「未收」指整個 CBETA 部類體系之間。</p>
+<h3>9.2 與本系列各報告的對讀矩陣</h3>
+<table>
+<caption>表 12　與本系列報告的對讀</caption>
+<thead><tr><th>報告</th><th>與 CC 的連接點</th><th>互補關係</th></tr></thead>
+<tr><td>佛教史料學</td><td>選輯、校勘、版本的方法論</td><td>提供判準</td></tr>
+<tr><td>大正新脩大藏經</td><td>CC003 改編入《瑜伽論》義脈</td><td>CC 補 T 部所佚</td></tr>
+<tr><td>卍新纂續藏經</td><td>尼傳、唯識疏的傳統</td><td>CC 補 X 部時代下限</td></tr>
+<tr><td>大藏經補編</td><td>同為「補」字邏輯</td><td>B 補紙本藏經，CC 補數位部類</td></tr>
+<tr><td>藏外佛教文獻</td><td>同為新編文獻</td><td>ZW 收寫本，CC 收近人編述</td></tr>
+<tr><td>漢譯南傳大藏經</td><td>比丘尼羣經 vs 續比丘尼傳</td><td>印度 vs 中國近代</td></tr>
+<tr><td>國家圖書館善本佛典</td><td>善本影印 vs 數位選輯</td><td>D 重版本，CC 重選材</td></tr>
+<tr><td>歷代藏經補輯</td><td>F/A/K/S/U/P/J/L/M/G/C 十一部類</td><td>補輯龐大，CC 輕量</td></tr>
+<tr><td>中國佛寺志</td><td>近代出版實體 vs 數位原生</td><td>GA/GB 有紙本，CC 無</td></tr>
+<tr><td>北朝佛教石刻拓片百品</td><td>非文字史料 vs 文字選輯</td><td>I 補實物，CC 補文本</td></tr>
+<tr><td>正史佛教資料類編</td><td>出尼類 vs 尼傳</td><td>ZS 片段，CC 專書</td></tr>
+<tr><td>印順法師佛學著作集</td><td>唯識詮釋 vs 圓測原文</td><td>詮釋與原材料</td></tr>
+<tr><td>呂澂佛學著作集</td><td>梵藏校勘 vs 藏文還譯</td><td>同源方法</td></tr>
+<tr><td>太虛大師全書</td><td>近代僧團改革 vs 尼眾平權</td><td>同一時代關懷</td></tr>
+<tr><td>演培法師全集、諦觀全集</td><td>同一作者兩個編本</td><td>近代佛教著述的流通形態</td></tr>
+</table>
+<h3>9.3 「選集」與「全集」之別</h3>
+<p>本系列有兩部與「集」相關的個人著作：《演培法師全集》與《諦觀全集》。兩者實為同一作者演培法師的相關編本，只是冊數與出版系統不同。CC 與之對照，差異十分清楚：</p>
+<p>- 全集以<b>作者</b>為邊界，收錄力求完備；</p>
+<p>- 選集以<b>課題</b>為邊界，收錄力求精要；</p>
+<p>- 全集的價值在「全」，選集的價值在「準」。</p>
+<p>CC 六部之中沒有一部是某人的全集，但每一部都代表一個明確的問題意識：尼眾史、壇經版本、佚疏還譯、唯識疏義、般若詮釋、淨土會集。這種「以問題選文」的方式，更接近現代學術編輯，而非傳統藏經的「以時代／宗派編次」。</p>
+<h2 class="sec" id="sec11"><span class="num">第十章</span>方法論意義與局限</h2>
+<h3>10.1 三點方法論意義</h3>
+<p>其一，<b>數位部類的目錄學身份問題</b>。CC 讓我們看到，數位平臺可以創造紙本時代不存在的文獻單元。這種單元沒有漫長的目錄學傳統可依，必須靠部號、冊次與 <code>&lt;lb&gt;</code> 行號建立新的引用規範。本系列的引用體例為此提供了示範。</p>
+<p>其二，<b>佚文回補的雙語路徑</b>。CC003 從法成藏譯還譯爲漢文，說明漢傳佛教文獻的補全不必限於漢文系統之內。這與《呂澂佛學著作集》所呈現的梵藏校勘方法相通，也與本系列《漢譯南傳大藏經》所顯示的語種轉換互爲鏡像。</p>
+<p>其三，<b>會集作為經典形成的第二序問題</b>。CC006 提出「會集須照原文」的原則，把「經典如何被編成」本身變成研究對象。傳統目錄學處理的是譯本與註疏，會集本則介於兩者之間，需要新的分類概念。</p>
+<h3>10.2 四點局限</h3>
+<p>其一，<b>規模過小</b>。六部 25 卷，無法與 T 部 2,459 部、X 部 1,236 部相比，統計意義有限；詞頻分析只能視爲個案，不能推廣爲全體趨勢。</p>
+<p>其二，<b>年度與部號的對應未獲官方逐部確認</b>。表 3 中 2023、2024 年的對應爲依據卷數字數的推定，若 CBETA 日後公布逐部入藏年份，應據此修訂。</p>
+<p>其三，<b>引文行號型態不一</b>。前三部與後三部採用不同的 <code>&lt;lb&gt;</code> 編號格式，本報告保留原貌而不強改，但這也意味着跨部檢索時需要額外的正規化步驟。</p>
+<p>其四，<b>會集本的爭議性</b>。《無量壽經》會集本在佛教界仍有不同評價，CC 收錄它屬於文獻保存行爲，不代表對會集方式的全面認可。本報告引述其自述原則，亦僅作方法論分析。</p>
+<h3>10.3 小結</h3>
+<p>《CBETA 選集》是本系列十八份報告中體量最小、卻最具實驗性的一份。它示範了數位平臺如何在大型藏經與個人全集之外，開闢第三種文獻單元：以問題為導向、以機動為原則、以選輯為方法。它的六部書各自獨立，卻共同指向一個命題——佛教文獻的邊界，從來不是固定的。</p>
+<h2 class="sec" id="sec12"><span class="num">附錄一</span>二十九段引文逐字核驗索引</h2>
+<h3>附錄一之一　CBETA 引文（24 段）</h3>
+<table>
+<caption>表 13　CBETA 引文索引</caption>
+<thead><tr><th>編號</th><th>部號</th><th>頁欄行</th><th>引文起首</th></tr></thead>
+<tr><td>尼-1</td><td>CC001n0001</td><td>0086a03</td><td>世間聖人，立於像形上觀察一切</td></tr>
+<tr><td>尼-2</td><td>CC001n0001</td><td>0086a03</td><td>出世聖人，立於體性上觀察一切</td></tr>
+<tr><td>尼-3</td><td>CC001n0001</td><td>0086a03</td><td>世人始唱男女平權</td></tr>
+<tr><td>尼-4</td><td>CC001n0001</td><td>0086a03</td><td>末法尼眾，身雖出家</td></tr>
+<tr><td>壇-1</td><td>CC002n0002</td><td>0318a04–a05</td><td>惠能幼小，父亦早亡</td></tr>
+<tr><td>壇-2</td><td>CC002n0002</td><td>0318a05–a06</td><td>忽有一客買柴</td></tr>
+<tr><td>壇-3</td><td>CC002n0002</td><td>0318a07–a08</td><td>我於彼聽見大師勸道俗</td></tr>
+<tr><td>壇-4</td><td>CC002n0002</td><td>0319a02</td><td>人即有南北，佛性即無南北</td></tr>
+<tr><td>疏-1</td><td>CC003n0003</td><td>0019a06–a08</td><td>本書是佛教法相宗根本經典</td></tr>
+<tr><td>疏-2</td><td>CC003n0003</td><td>0021a05–a06</td><td>此經境、行、果三</td></tr>
+<tr><td>疏-3</td><td>CC003n0003</td><td>0021a08–a09</td><td>昔玄奘法師于中印度那爛陀寺</td></tr>
+<tr><td>疏-4</td><td>CC003n0003</td><td>0021a11–a12</td><td>圓測法師（六一三～六九六）者</td></tr>
+<tr><td>唯-1</td><td>CC004n0004</td><td>0001a13–a15</td><td>佛滅度後，至三百年</td></tr>
+<tr><td>唯-2</td><td>CC004n0004</td><td>0001a17–a20</td><td>至九百年，復有無著菩薩</td></tr>
+<tr><td>唯-3</td><td>CC004n0004</td><td>0002a10–a12</td><td>故云此時大乘方諍空有</td></tr>
+<tr><td>唯-4</td><td>CC004n0004</td><td>0002a13–a15</td><td>若別說者，唯識境行及果為宗</td></tr>
+<tr><td>般-1</td><td>CC005n0005</td><td>a001a04–a06</td><td>良由內不見能度之我相</td></tr>
+<tr><td>般-2</td><td>CC005n0005</td><td>a001a08–a10</td><td>是故應無所住而生其心一句</td></tr>
+<tr><td>般-3</td><td>CC005n0005</td><td>a001a10–a002a01</td><td>幽溪大師融心論</td></tr>
+<tr><td>般-4</td><td>CC005n0005</td><td>a002a02–a03</td><td>善法大師得一鈔本</td></tr>
+<tr><td>淨-1</td><td>CC006n0006</td><td>a003a02–a03</td><td>《無量壽經》，為淨土羣經綱要</td></tr>
+<tr><td>淨-2</td><td>CC006n0006</td><td>a003a03–a04</td><td>王龍舒居士取漢、吳、魏、宋四譯</td></tr>
+<tr><td>淨-3</td><td>CC006n0006</td><td>a003a11–a12</td><td>夫會集與譯義不同</td></tr>
+<tr><td>淨-4</td><td>CC006n0006</td><td>a003a13–a15</td><td>吾師夏蓮居先生</td></tr>
+</table>
+<h3>附錄一之二　《佛教史料學》引文（6 段）</h3>
+<table>
+<caption>表 14　《佛教史料學》對讀引文索引</caption>
+<thead><tr><th>編號</th><th>章節</th><th>段落</th><th>引文起首</th></tr></thead>
+<tr><td>藍-1</td><td>第一章第五節一、《金藏》與《宋藏遺珍》</td><td>228</td><td>該書即《金藏》所收珍本佛典的選輯</td></tr>
+<tr><td>藍-2</td><td>第一章第六節三、敦煌佛典</td><td>323</td><td>這是敦煌《六祖壇經》之同源異抄本的整理</td></tr>
+<tr><td>藍-3</td><td>第一章第二節三、特色及優缺點</td><td>105</td><td>此種校勘，耗時費日</td></tr>
+<tr><td>藍-4</td><td>第二章第一節七、新式分段標點的佛教要典</td><td>423</td><td>上列這些佛典，雖然不是史料的新發現</td></tr>
+<tr><td>藍-5</td><td>第一章第一節二、種類</td><td>25</td><td>以《卍續藏》流通較廣</td></tr>
+<tr><td>藍-6</td><td>自序</td><td>4</td><td>本書總共包含五章</td></tr>
+<tr><td>公告-1</td><td>CBETA 2025.R1 公告</td><td>新收錄典籍</td><td>CC006n0006 佛說大乘無量壽莊嚴清淨平等覺經會集</td></tr>
+</table>
+<p>24 段 CBETA 引文以 <code>/tmp/cclib.py</code> 核驗，6 段藍書引文以 <code>/tmp/fjlib.py</code> 核驗，1 段公告引文以 CBETA 2025.R1 公告原文核驗，三套來源各自建立索引；31 段全部逐字命中，bad 0。</p>
+<h2 class="sec" id="sec13"><span class="num">附錄二</span>統計口徑與核心數據</h2>
+<table>
+<caption>表 15　核心數據一覽</caption>
+<thead><tr><th>項目</th><th>數值</th><th>口徑說明</th></tr></thead>
+<tr><td>部類代碼</td><td>CC</td><td>CBETA 選集</td></tr>
+<tr><td>檔數</td><td>6</td><td>catalog 中 CC 全部紀錄</td></tr>
+<tr><td>卷數</td><td>25</td><td>catalog 卷數合計</td></tr>
+<tr><td>正文去空白字符</td><td>246,703</td><td>本報告主口徑</td></tr>
+<tr><td>純漢字</td><td>200,208</td><td>僅計 CJK 統一表意文字</td></tr>
+<tr><td>catalog 位元組</td><td>746,734</td><td>XML 原文位元組</td></tr>
+<tr><td>官方字數</td><td>247,000</td><td>2025 年成果統計表</td></tr>
+<tr><td>去空白／官方</td><td>0.999</td><td>高度吻合</td></tr>
+<tr><td>純漢字／官方</td><td>0.811</td><td>差額為標點與標記</td></tr>
+<tr><td>位元組／官方</td><td>3.025</td><td>含 XML 標記</td></tr>
+<tr><td>CBETA 引文</td><td>24 段</td><td>bad 0</td></tr>
+<tr><td>藍書引文</td><td>6 段</td><td>bad 0</td></tr>
+<tr><td>官方公告引文</td><td>1 段</td><td>bad 0</td></tr>
+<tr><td>引文總數</td><td>31 段</td><td>bad 0</td></tr>
+<tr><td>表格數</td><td>15</td><td>含附錄</td></tr>
+<tr><td>章節數</td><td>十章＋二附錄＋摘錄＋結語</td><td>—</td></tr>
+</table>
+<p>統計腳本為 <code>/tmp/ccstats.py</code>，引文定位腳本為 <code>/tmp/cclib.py</code> 與 <code>/tmp/fjlib.py</code>，渲染腳本為 <code>/tmp/render_c.py</code>。所有統計均為 2026-12-20 當日本地經庫快照。</p>
+<h2 class="sec" id="yili"><span class="num">義理深讀</span>義理深度解讀：六部選集背後的義理光譜</h2>
+<h3>一、選集即義理的抽樣</h3>
+<p>《CBETA 選集》的六部著作看似龐雜——尼傳、壇經、唯識佚疏、唯識注、般若論、淨土會集——但它們共同呈現了一幅漢傳佛教義理的微觀光譜。不同於完整藏經的「全面性」，選集的價值在於「代表性」：每一部都被選中，正因為它代表了某一種義理型態的精華。續比丘尼傳代表「史傳的義理」，敦博本壇經代表「禪宗的義理」，解深密經疏補篇與成唯識論測疏代表「法相的義理」，般若融心論代表「般若的義理」，無量壽經會集代表「淨土的義理」——六部合起來，恰是漢傳佛教義理六大類型的一個縮影。</p>
+<h3>二、平權與佛性：尼傳的義理激進性</h3>
+<p>《續比丘尼傳》的義理核心，是從「佛性平等」推出「男女平權」。守培序以「世間聖人立於像形」與「出世聖人立於體性」的對比，論證一切眾生皆具如來智慧德相，因此性別差異在體性層面被徹底取消。這種論證的義理激進性在於，它直接把佛教的「心性論」轉化為「社會論」——佛性平等不只是宗教命題，更具有社會改革的意涵。震華進一步提出「眾生與諸佛亦平權」，把平等從性別擴展到整個存在界，這是近代佛教義理中最具批判性的一條思路。</p>
+<h3>三、佛性無南北：壇經的義理平民化</h3>
+<p>敦博本《六祖壇經》的義理焦點，是「人即有南北，佛性即無南北」。這一命題把佛性從特定的地域、身分、種族中解放出來，確立了「人人皆可成佛」的普世義理。從敦煌本的文本脈絡看，惠能的身份是「獵獠」——一個社會邊緣人，而正因如此，「佛性無南北」不只是抽象教義，而是對邊緣者尊嚴的肯定。壇經的義理力量正在於它把深奧的佛性論，濃縮為一句每個人都能理解、都能相信的話語。</p>
+<h3>四、會集方法的義理反思</h3>
+<p>《無量壽經會集》提出「會集須照原文」的原則，這是一個極具義理深度的方法論命題。它區分了「翻譯」與「會集」：翻譯須見梵本，會集須照原文，二者的權威來源不同。會集本的義理正當性，不在於它「創造」了新的經文，而在於它「如實」地重組了既有五譯的精華。這種對「原文」的尊重，反映了漢傳佛教義理的一條底線——創新不能脫離文本的根據。CBETA 選集把這樣一部會集本納入，使「經典如何被編成」本身成為義理研究的對象。</p>
+<h2 class="sec" id="sec14"><span class="num">結語</span></h2>
+<p>《CBETA 選集》以六部、二十五卷、二十四萬餘字符，在本系列十八份報告中體量最小。但它的問題意識並不小：當一部選集既不隸屬於歷史藏經，也不隸屬於個人全集時，它靠什麼獲得文獻學身份？本報告的答案是：靠明確的選材邏輯、可追溯的編集紀錄、逐字可核的引文定位，以及與既有部類的對讀關係。</p>
+<p>六部書的內容跨越尼眾史、禪宗寫本、法相佚疏、唯識註疏、般若詮釋與淨土會集。它們的共同點不是時代或宗派，而是<b>都需要一個新的位置</b>——傳統藏經容不下藏文還譯的佚疏，個人全集容不下跨作者的會集本，史料叢書容不下近代尼傳。CC 提供了這個位置。</p>
+<p>藍吉富在《佛教史料學》中說，現代人所編的佛教叢書與工具書是「研究者在蒐集史料及發掘問題時所需用的鑰匙」。CC 正是這樣一把鑰匙，只是它的齒紋刻在數字時代。</p>
+<div class="footer"><p>本報告以本地 CBETA CC 部類為第一手語料，統計均為正文去空白字符口徑。CBETA 引文依 XML &lt;lb n&gt; 頁欄行逐字核驗，藍書引文依章節與段落序號核驗，兩套定位各自獨立。年度與部號的對應除 CC006 外為推定，已於正文標明。研究記錄見 2026-12-20 工作日誌。</p></div>
+</main></div></body></html>

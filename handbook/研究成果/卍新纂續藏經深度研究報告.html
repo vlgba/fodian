@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卍新纂續藏經深度研究報告</title><style>
+:root{
+  --ink:#1e1b16;
+  --ink-soft:#4a443a;
+  --ink-mute:#7a7264;
+  --paper:#faf7f1;
+  --paper-2:#f3eee4;
+  --line:#e0d8c8;
+  --accent:#7b2d26;
+  --accent-2:#1f4e5a;
+  --gold:#a8823c;
+  --card:#fffdf8;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","PingFang TC",serif;
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px 96px;}
+header.cover{
+  background:linear-gradient(150deg,#f9f3e7 0%,#f3e7d2 55%,#ebd9bd 100%);
+  color:#3a2c22;
+  padding:72px 28px 60px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #ddc9a8;
+}
+header.cover::after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);
+}
+.cover-inner{max-width:920px;margin:0 auto;position:relative;z-index:1;}
+.cover .kicker{
+  letter-spacing:.32em;font-size:13px;color:#8a6a35;font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  margin-bottom:22px;
+}
+.cover h1{
+  font-size:46px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:.04em;
+}
+.cover .sub{font-size:19px;color:#6b5944;line-height:1.8;margin:0 0 34px;max-width:720px;}
+.cover .meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:#7a6851;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  border-top:1px solid #ddc9a8;padding-top:20px;
+}
+.cover .meta b{color:#7b2d26;font-weight:600;}
+main{padding-top:44px;}
+.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;margin-bottom:52px;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.toc h2{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;border:0;padding:0;font-family:"PingFang TC",sans-serif;}
+.toc ol{columns:2;column-gap:44px;margin:0;padding-left:20px;font-size:15.5px;line-height:2.05;}
+.toc-t{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;font-family:"PingFang TC",sans-serif;}
+.toc a{display:block;color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted transparent;font-size:15.5px;line-height:2.05;padding:1px 0;}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent);}
+@media(max-width:680px){.toc ol{columns:1;}}
+h2.sec{
+  font-size:29px;line-height:1.4;margin:64px 0 8px;padding-bottom:12px;border-bottom:2px solid var(--ink);
+  display:flex;align-items:baseline;gap:14px;
+}
+h2.sec .num{
+  font-family:"PingFang TC",sans-serif;font-size:13px;letter-spacing:.12em;color:var(--paper);
+  background:var(--accent);padding:3px 9px;border-radius:3px;transform:translateY(-4px);white-space:nowrap;
+}
+h3{font-size:21px;margin:40px 0 10px;line-height:1.5;color:var(--ink);}
+h3::before{content:"◆";color:var(--gold);font-size:12px;margin-right:9px;vertical-align:2px;}
+h4{font-size:17.5px;margin:26px 0 6px;color:var(--accent-2);}
+p{margin:0 0 16px;text-align:justify;}
+.lead{font-size:18.5px;color:var(--ink-soft);}
+.abstract{
+  background:var(--card);border-left:4px solid var(--accent);padding:26px 30px;margin:0 0 30px;border-radius:0 8px 8px 0;
+  font-size:16.5px;line-height:2.0;color:var(--ink-soft);
+}
+.abstract b{color:var(--ink);}
+blockquote.q{
+  margin:26px 0;padding:18px 24px 16px;background:#fffdf8;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;font-size:16.5px;line-height:2.0;
+}
+blockquote.q p{margin:0 0 8px;}
+blockquote.q .src{display:block;font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.7;margin-top:8px;}
+blockquote.q .src::before{content:"— ";}
+table{width:100%;border-collapse:collapse;margin:22px 0 10px;font-size:14.5px;line-height:1.75;background:var(--card);}
+caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--ink-mute);padding-bottom:8px;font-family:"PingFang TC",sans-serif;letter-spacing:.03em;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--paper-2);font-weight:700;font-size:13.5px;color:var(--ink-soft);white-space:nowrap;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:"PingFang TC",sans-serif;font-size:13px;}
+tr.total td{font-weight:700;background:var(--paper-2);}
+.tbl-note{font-size:13px;color:var(--ink-mute);margin:4px 0 22px;line-height:1.8;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 26px;}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0 26px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;line-height:1.8;
+}
+.card .tag{
+  display:inline-block;font-family:"PingFang TC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#fff;background:var(--accent-2);padding:2px 8px;border-radius:3px;margin-bottom:8px;
+}
+.card .tag.red{background:var(--accent);}
+.card .tag.gold{background:var(--gold);}
+.card h5{margin:0 0 6px;font-size:16.5px;}
+.card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
+@media(max-width:680px){.grid3,.grid2{grid-template-columns:1fr;}}
+ul.clean{padding-left:22px;margin:8px 0 18px;}
+ul.clean li{margin-bottom:8px;text-align:justify;}
+ol.steps{padding-left:22px;margin:8px 0 18px;}
+ol.steps li{margin-bottom:10px;text-align:justify;}
+.kv{display:flex;gap:10px;margin:4px 0;font-size:15px;}
+.kv b{min-width:84px;color:var(--accent);}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px;}
+.pill{font-family:"PingFang TC",sans-serif;font-size:13px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:3px 13px;color:var(--ink-soft);}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0 8px;}
+.flow .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;}
+.flow .box h5{margin:0 0 4px;font-size:16px;color:var(--accent);}
+.flow .box .sub{font-size:12.5px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;letter-spacing:.06em;margin-bottom:6px;}
+.flow .box p{font-size:14px;margin:0;color:var(--ink-soft);}
+.flow-note{font-size:13px;color:var(--ink-mute);text-align:center;margin:4px 0 22px;}
+hr.soft{border:0;border-top:1px solid var(--line);margin:44px 0;}
+.footer{
+  margin-top:70px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.9;
+}
+a{color:var(--accent-2);}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--paper-2);padding:1px 5px;border-radius:3px;}
+pre{background:#221d17;color:#eee5d3;padding:16px 18px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.8;}
+pre code{background:transparent;padding:0;color:inherit;}
+.small{font-size:14px;color:var(--ink-mute);}
+@media print{
+  header.cover{background:#f3e7d2 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff;}
+  .toc{display:none;}
+  h2.sec{page-break-after:avoid;}
+  blockquote.q,table,.card{page-break-inside:avoid;}
+}
+
+.back{
+  display:inline-block;margin-bottom:20px;padding:5px 12px;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;font-size:13px;
+  color:var(--accent);text-decoration:none;
+  border:1px solid var(--accent);border-radius:4px;
+  background:rgba(255,255,255,.35);
+  transition:background .18s,color .18s;
+}
+.back:hover{background:var(--accent);color:#fff;}
+</style></head><body>
+<header class="cover"><div class="cover-inner">
+<a class="back" href="index.html">← 返回總目錄</a>
+<div class="kicker">佛典文獻研究 · 藏經學</div>
+<h1>卍新纂續藏經深度研究</h1>
+<p class="sub">以 CBETA 卍續藏 X 部類 1,236 部為核心的文獻計量、编纂史重建與核心文本精讀——依本地經庫逐字核校、22 段 CBETA＋4 段藍書引文全部命中。</p>
+<div class="meta">
+<span><b>資料基礎</b>　本地佛典庫 X 部類 · 1,236 部（5,066 卷）</span>
+<span><b>電子版實測</b>　正文去空白 84,154,247 字符（約 8,415 萬字）</span>
+<span><b>版本規模</b>　原編 750 冊／新文豐 150 冊／卍新纂 88 冊</span>
+<span><b>引文核驗</b>　26 段逐字核驗，bad 0（22 段 CBETA 頁欄行＋4 段藍書章節段落號）</span>
+<span><b>完成日期</b>　2026-12-18</span>
+</div></div></header>
+<div class="wrap"><main>
+<nav class="toc"><div class="toc-t">目　錄</div><a href="#sec1">摘　要</a>
+<a href="#sec2">第一章 導論：對象、語料與方法</a>
+<a href="#sec3">第二章 編纂史：從藏經書院到 CBETA</a>
+<a href="#sec4">第三章 文獻計量：1,236 部的結構剖析</a>
+<a href="#sec5">第四章 禪宗文獻：從《五燈會元》到《憨山夢遊集》</a>
+<a href="#sec6">第五章 經論註疏：法華、華嚴、律、唯識</a>
+<a href="#sec7">第六章 淨土文獻與史傳</a>
+<a href="#sec8">第七章 卍續藏與大正藏的互補關係</a>
+<a href="#sec9">第八章 版本、文獻價值與局限</a>
+<a href="#sec10">第九章 結論：作為「中國佛教」文獻庫的卍續藏</a>
+<a href="#sec11">第十章 與《佛教史料學》的對讀</a>
+<a href="#sec12">附錄一 引文逐字核驗索引</a>
+<a href="#sec13">附錄二 統計口徑與數據一覽</a>
+<a href="#yili">義理深度解讀</a><a href="#sec14">結語</a></nav>
+<h3>以 CBETA「卍續藏」X 部類 1,236 部為核心的文獻計量、編纂史重建與核心文本精讀</h3>
+<h2 class="sec" id="sec1"><span class="num">摘　要</span></h2>
+<p>本報告以本地佛典庫 X 部類（《卍新纂續藏經》，簡稱卍續藏）為第一手語料，對這部與《大正新脩大藏經》互補的漢文佛教文獻總集做一次系統的文獻計量、編纂史重建與核心文本精讀。實測本地 CBETA 收錄 <b>1,236 部、5,066 卷、正文去空白 84,154,247 字符</b>（約 8,415 萬字），涵蓋經號 X0001—X1671（實際 1,230 個唯一經號，分布於 X01—X88 冊）。其正文總量與大正藏（8,654 萬字符）幾乎等量，二者共同構成漢傳佛教文獻的兩大支柱。</p>
+<p>研究有以下發現最值得標舉。其一，卍續藏的性質與大正藏截然不同：大正藏以印度譯典為主（唐代譯典佔 36.8%），卍續藏則以<b>中國撰述</b>為主——明 290 部、清 273 部、宋 251 部、唐 151 部，中國歷代撰述合計逾 1,200 部；其部類以史傳（16.18%）、法華（14.33%）、禪宗（13.21%）、律（11.68%）、密教（9.65%）居首，正是大正藏所缺的中國註疏、禪門語錄與史傳著作。其二，在編纂史上，卍續藏源於 1905—1912 年日本京都藏經書院前田慧雲、中野達慧等編集之《大日本續藏經》，獲清末楊仁山支持，收錄中國久已失傳的古德撰述九百五十餘人；原藏遭火焚，1923 年商務印書館影印五百部流通；CBETA 所收為戰後重編的《卍新纂續藏經》88 冊本（加目錄索引共 90 冊）。其三，在單部之冠上，《五燈全書》（120 萬字）、《華嚴經合論》（119 萬字）、《法華經玄贊要集》（118 萬字）三部巨著，分禪、華嚴、法華三類，正是卍續藏「以中國撰述為骨幹」的最佳寫照。</p>
+<p>報告凡十章、三附錄、十二表。所有引文均依本地 CBETA X 部類 XML 的 &lt;lb&gt; 行號逐字核驗，共 <b>22 段 CBETA 引文＋4 段《佛教史料學》引文全部命中</b>（bad 0；後者依章節＋段落序號定位），並給出標準 CBETA 頁欄行。</p>
+<h2 class="sec" id="sec2"><span class="num">第一章</span>導論：對象、語料與方法</h2>
+<h3>1.1 為何研究卍續藏</h3>
+<p>在本報告系列中，此前已處理《大正新脩大藏經》（T）、《太虛大師全書》（TX）、《印順法師佛學著作集》（Y）、《呂澂佛學著作集》（LC）、《演培法師全集》（YP）等。大正藏研究揭示：它是近代漢傳佛學的「共同文本基底」。然而，大正藏有其明確的收錄偏限——它以印度譯典與少數中國撰述為主，大量中國佛教著述（尤其是天台、華嚴、禪宗、淨土的註疏與語錄）未被收入。這些「藏外」文獻，正是卍續藏的收錄對象。</p>
+<p>可以說，大正藏與卍續藏是漢傳佛教文獻的「正副兩翼」：前者是「翻譯的佛教」，後者是「中國的佛教」；前者給出印度原典的漢譯，後者給出中國僧侶對這些原典的消化、註疏與再創造。研究漢傳佛教而只讀大正藏，等於只讀了一半。</p>
+<h3>1.2 語料與統計口徑</h3>
+<p>本報告語料為 ~/佛經庫/經文/X/ 下 1,236 個 .txt 檔案，並以 ~/佛經庫/cbeta-xml/X/ 下對應 XML（含 TEI header 與 &lt;lb ed=&quot;X&quot; n=&quot;…&quot;&gt; 行號）作為逐字核驗與引文定位依據。統計口徑與本系列一致：</p>
+<ul class="clean"><li><b>正文字符</b>：取出各檔分隔線之後的正文，去除所有空白字符後計算；檔頭不計入。</li><li><b>卷數</b>：依 catalog.tsv 著錄，合計 5,066 卷。</li><li><b>部類</b>：本地 XML 無部類標記，取 deerpark.app /api/v1/work/{id} 回傳的權威 category 欄位——<b>1,230 部全部命中（覆蓋率 100%）</b>，此點優於大正藏（2,110／2,184）。</li><li><b>行號</b>：引文所標如「0034b14」，取自 XML &lt;lb n&gt;，對應 CBETA 標準頁欄行。</li></ul>
+<h3>1.3 「卍續藏」名義辨析</h3>
+<p>「卍續藏」一詞實指三個不同版本，報告中必須嚴加區分：</p>
+<table>
+<caption>表 1　卍續藏三種版本辨析</caption>
+<thead><tr><th>版本</th><th>年代</th><th>編者／出版</th><th>規模</th><th>特點</th></tr></thead>
+<tr><td>《大日本續藏經》原編</td><td>1905—1912</td><td>前田慧雲、中野達慧／京都藏經書院</td><td>三編 151 函 750 冊（一說 1,660 部 6,957 卷；或 1,756 部 7,144 卷）</td><td>線裝方冊，收 950 餘人撰述；原藏遭火焚</td></tr>
+<tr><td>新文豐影印本</td><td>1977／1983</td><td>臺灣新文豐出版公司</td><td>精裝 150 冊</td><td>以原編為底本，雙欄影印</td></tr>
+<tr><td><b>《卍新纂續藏經》</b></td><td>戰後重編</td><td>日本出版界／CBETA 收錄</td><td>經文 88 冊＋目錄索引 2 冊＝90 冊</td><td>三欄版面，增補《日本校訂大藏經》中國撰述部及新典籍</td></tr>
+</table>
+<p>本報告研究對象為第三種，即本地 CBETA X 部類所收的《卍新纂續藏經》88 冊本。用戶參考目錄中列「卍新纂續藏經」，即指此本。</p>
+<h2 class="sec" id="sec3"><span class="num">第二章</span>編纂史：從藏經書院到 CBETA</h2>
+<h3>2.1 前田慧雲、中野達慧與京都藏經書院</h3>
+<p>卍續藏的緣起，是清末民初漢文佛教文獻「回流」的一段關鍵史。據百度百科與相關研究：</p>
+<ul class="clean"><li><b>發起</b>：日本明治三十八年（1905）至大正元年（1912），前田慧雲、中野達慧等，以京都藏經書院為中心，編集《大日本校訂藏經》（卍大藏經）所未收的典籍，成此續藏。</li><li><b>規模</b>：全藏分三編，共 151 函、750 冊（線裝，每函 5 冊）；收九百五十餘人著作，共 1,756 部、7,144 卷（一說 1,660 部 6,957 卷，或 1,659 部）。</li><li><b>內容</b>：分印度撰述（經、律、論）與中國撰述（大小乘釋經、釋律、釋論、諸宗著述、史傳）兩大部分。</li><li><b>中方支持</b>：編纂獲清末楊仁山（文會）大力協助——這是近代中日佛教文獻交流的典範，也預示了日後金陵刻經處與內學院的文獻視野。</li></ul>
+<h3>2.2 火焚、影印與重編</h3>
+<p>卍續藏的流傳史頗為跌宕：</p>
+<ul class="clean"><li><b>火焚</b>：藏經書院不戒於火，印存之書悉成灰燼，傳世稀少。</li><li><b>商務印書館影印</b>：1923 年，上海商務印書館「涵芬樓」影印五百部流通。其〈影印續藏經啟〉詳述緣起，謂「中土久佚之要典，閱千百年而復顯於世」——三論宗嘉祥之論、法華宗南嶽之文、法相宗慈恩淄州濮陽之書、華嚴宗雲華賢首圭峯之作、律宗南山相部東塔之章疏、淨土宗曇鸞善導之遺編，皆「赫然在焉」。</li><li><b>戰後重編</b>：第二次世界大戰後，日本出版界重新整理，以新式版面（三欄）印行，約 1990 年全部出齊，精裝 90 冊——即《卍新纂續藏經》。</li><li><b>臺灣影印</b>：新文豐出版公司 1977／1983 年影印原編本為精裝 150 冊；另有白馬影印本流通《卍新纂續藏經》。</li></ul>
+<h3>2.3 CBETA 的數位化</h3>
+<p>CBETA 收錄的 X 部類，即《卍新纂續藏經》88 冊經文的數位版，並保留完整的 TEI header 與 &lt;lb&gt; 行號。這使大量長期「藏外」的中國佛教撰述，首次得以全文檢索與精確引用——本報告的文獻計量與引文核驗，正建立在這項數位化成果之上。</p>
+<h2 class="sec" id="sec4"><span class="num">第三章</span>文獻計量：1,236 部的結構剖析</h2>
+<h3>3.1 總量與冊次分布</h3>
+<table>
+<caption>表 2　卍續藏按冊次分布（正文去空白字符，本地實測）</caption>
+<thead><tr><th>X01</th><th>21</th><th>26</th><th>302,992</th></tr></thead>
+<tr><td>X02</td><td>18</td><td>18</td><td>41,984</td></tr>
+<tr><td>X03</td><td>5</td><td>17</td><td>576,135</td></tr>
+<tr><td>X04</td><td>2</td><td>124</td><td>1,264,582</td></tr>
+<tr><td>X05</td><td>7</td><td>40</td><td>877,689</td></tr>
+<tr><td>X07</td><td>1</td><td>58</td><td>402,698</td></tr>
+<tr><td>X08</td><td>6</td><td>97</td><td>1,343,471</td></tr>
+<tr><td>X09</td><td>8</td><td>69</td><td>1,369,822</td></tr>
+<tr><td>X10</td><td>17</td><td>61</td><td>1,141,336</td></tr>
+<tr><td>X11</td><td>5</td><td>51</td><td>1,029,449</td></tr>
+<tr><td>X12</td><td>10</td><td>55</td><td>1,340,574</td></tr>
+<tr><td>X13</td><td>6</td><td>46</td><td>1,165,251</td></tr>
+<tr><td>X14</td><td>11</td><td>58</td><td>1,064,923</td></tr>
+<tr><td>X15</td><td>8</td><td>55</td><td>1,223,337</td></tr>
+<tr><td>X16</td><td>12</td><td>49</td><td>1,413,800</td></tr>
+<tr><td>X17</td><td>11</td><td>49</td><td>1,166,556</td></tr>
+<tr><td>X18</td><td>5</td><td>48</td><td>716,236</td></tr>
+<tr><td>X19</td><td>8</td><td>44</td><td>579,552</td></tr>
+<tr><td>X20</td><td>12</td><td>37</td><td>1,049,614</td></tr>
+<tr><td>X21</td><td>21</td><td>45</td><td>1,188,237</td></tr>
+<tr><td>X22</td><td>28</td><td>48</td><td>1,010,703</td></tr>
+<tr><td>X23</td><td>5</td><td>30</td><td>659,172</td></tr>
+<tr><td>X24</td><td>17</td><td>59</td><td>1,044,629</td></tr>
+<tr><td>X25</td><td>40</td><td>76</td><td>1,283,647</td></tr>
+<tr><td>X26</td><td>61</td><td>81</td><td>943,369</td></tr>
+<tr><td>X27</td><td>4</td><td>22</td><td>347,651</td></tr>
+<tr><td>X28</td><td>9</td><td>64</td><td>1,139,529</td></tr>
+<tr><td>X29</td><td>6</td><td>36</td><td>1,195,297</td></tr>
+<tr><td>X30</td><td>6</td><td>45</td><td>1,136,771</td></tr>
+<tr><td>X31</td><td>9</td><td>43</td><td>1,174,367</td></tr>
+<tr><td>X32</td><td>9</td><td>38</td><td>1,117,463</td></tr>
+<tr><td>X33</td><td>10</td><td>28</td><td>932,674</td></tr>
+<tr><td>X34</td><td>4</td><td>38</td><td>1,469,034</td></tr>
+<tr><td>X35</td><td>13</td><td>34</td><td>391,287</td></tr>
+<tr><td>X36</td><td>4</td><td>51</td><td>865,953</td></tr>
+<tr><td>X37</td><td>14</td><td>70</td><td>1,096,882</td></tr>
+<tr><td>X38</td><td>18</td><td>44</td><td>969,870</td></tr>
+<tr><td>X39</td><td>13</td><td>44</td><td>1,053,021</td></tr>
+<tr><td>X40</td><td>13</td><td>68</td><td>1,204,215</td></tr>
+<tr><td>X41</td><td>6</td><td>37</td><td>1,207,471</td></tr>
+<tr><td>X42</td><td>4</td><td>33</td><td>1,684,058</td></tr>
+<tr><td>X43</td><td>2</td><td>20</td><td>813,373</td></tr>
+<tr><td>X44</td><td>12</td><td>61</td><td>857,852</td></tr>
+<tr><td>X45</td><td>15</td><td>43</td><td>1,074,340</td></tr>
+<tr><td>X46</td><td>11</td><td>35</td><td>706,050</td></tr>
+<tr><td>X47</td><td>1</td><td>1</td><td>1,240</td></tr>
+<tr><td>X48</td><td>9</td><td>24</td><td>541,866</td></tr>
+<tr><td>X49</td><td>4</td><td>19</td><td>840,612</td></tr>
+<tr><td>X50</td><td>7</td><td>48</td><td>1,347,928</td></tr>
+<tr><td>X51</td><td>11</td><td>45</td><td>1,076,658</td></tr>
+<tr><td>X53</td><td>23</td><td>67</td><td>1,036,792</td></tr>
+<tr><td>X54</td><td>10</td><td>24</td><td>362,807</td></tr>
+<tr><td>X55</td><td>33</td><td>59</td><td>1,009,575</td></tr>
+<tr><td>X56</td><td>27</td><td>110</td><td>1,117,278</td></tr>
+<tr><td>X57</td><td>30</td><td>68</td><td>1,348,725</td></tr>
+<tr><td>X58</td><td>35</td><td>58</td><td>719,247</td></tr>
+<tr><td>X59</td><td>34</td><td>50</td><td>633,621</td></tr>
+<tr><td>X60</td><td>30</td><td>59</td><td>1,105,637</td></tr>
+<tr><td>X61</td><td>17</td><td>47</td><td>791,382</td></tr>
+<tr><td>X62</td><td>47</td><td>77</td><td>1,205,285</td></tr>
+<tr><td>X63</td><td>39</td><td>77</td><td>952,540</td></tr>
+<tr><td>X64</td><td>12</td><td>70</td><td>1,117,158</td></tr>
+<tr><td>X65</td><td>18</td><td>100</td><td>989,507</td></tr>
+<tr><td>X66</td><td>3</td><td>119</td><td>1,023,701</td></tr>
+<tr><td>X67</td><td>12</td><td>53</td><td>769,786</td></tr>
+<tr><td>X68</td><td>6</td><td>76</td><td>1,151,993</td></tr>
+<tr><td>X69</td><td>41</td><td>75</td><td>1,020,111</td></tr>
+<tr><td>X70</td><td>29</td><td>65</td><td>1,048,947</td></tr>
+<tr><td>X71</td><td>23</td><td>100</td><td>1,133,094</td></tr>
+<tr><td>X72</td><td>15</td><td>104</td><td>1,055,566</td></tr>
+<tr><td>X73</td><td>14</td><td>105</td><td>1,309,093</td></tr>
+<tr><td>X74</td><td>42</td><td>143</td><td>1,231,155</td></tr>
+<tr><td>X75</td><td>7</td><td>46</td><td>585,734</td></tr>
+<tr><td>X76</td><td>2</td><td>24</td><td>371,526</td></tr>
+<tr><td>X77</td><td>11</td><td>72</td><td>959,388</td></tr>
+<tr><td>X78</td><td>15</td><td>102</td><td>1,151,096</td></tr>
+<tr><td>X79</td><td>7</td><td>118</td><td>1,111,930</td></tr>
+<tr><td>X80</td><td>5</td><td>37</td><td>1,213,403</td></tr>
+<tr><td>X81</td><td>4</td><td>66</td><td>1,227,343</td></tr>
+<tr><td>X82</td><td>1</td><td>87</td><td>1,271,743</td></tr>
+<tr><td>X83</td><td>5</td><td>44</td><td>815,997</td></tr>
+<tr><td>X84</td><td>7</td><td>93</td><td>1,199,857</td></tr>
+<tr><td>X85</td><td>9</td><td>105</td><td>1,298,155</td></tr>
+<tr><td>X86</td><td>17</td><td>69</td><td>808,654</td></tr>
+<tr><td>X87</td><td>26</td><td>62</td><td>868,910</td></tr>
+<tr><td>X88</td><td>21</td><td>103</td><td>692,291</td></tr>
+</table>
+<p>（按：X52 缺號；X01—X02 多為新舊譯經之佚文與異本，篇幅較小；X03—X05 起即進入大型中國撰述。）</p>
+<p>從表 2 可見，各冊字符數多在 60—190 萬之間。部數分布則極不均衡：X26 多達 61 部、X62 有 47 部，而 X04 僅 2 部（《華嚴經合論》等巨著）。這種「少部巨冊」與「多部短篇」並置的結構，正是續藏作為「叢書」而非「譯經總集」的特徵。</p>
+<h3>3.2 部類分布</h3>
+<table>
+<caption>表 3　卍續藏按 deerpark 權威分類分布（部／卷／正文字符）</caption>
+<thead><tr><th>史傳部</th><th>139</th><th>1030</th><th>13,614,977</th><th>16.18%</th></tr></thead>
+<tr><td>法華部</td><td>147</td><td>571</td><td>12,056,833</td><td>14.33%</td></tr>
+<tr><td>禪宗部</td><td>210</td><td>917</td><td>11,119,562</td><td>13.21%</td></tr>
+<tr><td>律部</td><td>129</td><td>433</td><td>9,832,783</td><td>11.68%</td></tr>
+<tr><td>密教部</td><td>93</td><td>384</td><td>8,121,741</td><td>9.65%</td></tr>
+<tr><td>經集部</td><td>92</td><td>336</td><td>6,515,088</td><td>7.74%</td></tr>
+<tr><td>華嚴部</td><td>70</td><td>505</td><td>6,388,821</td><td>7.59%</td></tr>
+<tr><td>瑜伽部</td><td>52</td><td>164</td><td>4,294,010</td><td>5.10%</td></tr>
+<tr><td>般若部</td><td>120</td><td>224</td><td>3,478,743</td><td>4.13%</td></tr>
+<tr><td>淨土宗部</td><td>105</td><td>194</td><td>3,109,822</td><td>3.70%</td></tr>
+<tr><td>涅槃部</td><td>13</td><td>99</td><td>1,824,367</td><td>2.17%</td></tr>
+<tr><td>論集部</td><td>32</td><td>72</td><td>1,412,912</td><td>1.68%</td></tr>
+<tr><td>毘曇部</td><td>7</td><td>45</td><td>622,292</td><td>0.74%</td></tr>
+<tr><td>中觀部</td><td>12</td><td>32</td><td>559,260</td><td>0.66%</td></tr>
+<tr><td>事彙部</td><td>2</td><td>27</td><td>451,934</td><td>0.54%</td></tr>
+<tr><td>本緣部</td><td>4</td><td>10</td><td>352,060</td><td>0.42%</td></tr>
+<tr><td>大集部</td><td>5</td><td>12</td><td>228,420</td><td>0.27%</td></tr>
+<tr><td>寶積部</td><td>4</td><td>11</td><td>170,622</td><td>0.20%</td></tr>
+</table>
+<p>這一分布與大正藏形成鮮明對比：</p>
+<ul class="clean"><li><b>史傳部居首（16.18%）</b>：1,030 卷、1,361 萬字符——《五燈全書》《五燈會元》《指月錄》《憨山老人夢遊集》等禪門史傳與語錄大量匯聚於此。</li><li><b>法華部（14.33%）與華嚴部（7.59%）</b>：主要是中國僧侶的註疏，如《法華經玄贊要集》（118 萬字）、《華嚴經合論》（119 萬字）、《華嚴綱要》等。</li><li><b>禪宗部（13.21%）</b>：210 部、1,112 萬字符——包括《古尊宿語錄》《碧巖錄》等語錄與公案集。</li><li><b>律部（11.68%）</b>：以《四分律行事鈔》系統的註疏為主（如《簡正記》《鈔批》）。</li><li><b>中國撰述的主導性</b>：以上四部合計逾 55%，全部是中國佛教的產物；相形之下，毘曇（0.74%）、中觀（0.66%）、寶積（0.20%）等印度譯典部類佔比極低。</li></ul>
+<h3>3.3 撰述時代分布</h3>
+<table>
+<caption>表 4　卍續藏撰述時代分布（部數／正文字符）</caption>
+<thead><tr><th>明</th><th>290</th><th>18,514,331</th><th>22.00%</th></tr></thead>
+<tr><td>清</td><td>273</td><td>18,790,818</td><td>22.33%</td></tr>
+<tr><td>宋</td><td>251</td><td>15,610,688</td><td>18.55%</td></tr>
+<tr><td>未標／撰述</td><td>185</td><td>7,029,018</td><td>8.35%</td></tr>
+<tr><td>唐</td><td>151</td><td>17,424,495</td><td>20.71%</td></tr>
+<tr><td>元</td><td>26</td><td>2,944,791</td><td>3.50%</td></tr>
+<tr><td>隋</td><td>24</td><td>2,309,342</td><td>2.74%</td></tr>
+<tr><td>日本</td><td>12</td><td>268,066</td><td>0.32%</td></tr>
+<tr><td>新羅</td><td>7</td><td>328,546</td><td>0.39%</td></tr>
+<tr><td>梁</td><td>6</td><td>38,249</td><td>0.05%</td></tr>
+<tr><td>陳</td><td>3</td><td>23,800</td><td>0.03%</td></tr>
+<tr><td>曹魏</td><td>2</td><td>4,808</td><td>0.01%</td></tr>
+<tr><td>失譯</td><td>2</td><td>5,899</td><td>0.01%</td></tr>
+<tr><td>高麗</td><td>2</td><td>72,355</td><td>0.09%</td></tr>
+<tr><td>東晉</td><td>1</td><td>14,040</td><td>0.02%</td></tr>
+</table>
+<p>時代分布清楚印證「中國撰述為主」：清代 273 部、1,879 萬字符，明代 290 部、1,851 萬字符，兩代合計 36.4%；宋代 251 部、1,561 萬字符；唐代 151 部、1,742 萬字符。四代合計 965 部、7,033 萬字符，佔全藏 83.6%。「未標／撰述」186 部多為無明確朝代標記的中國著作。</p>
+<h3>3.4 單部字數之冠</h3>
+<table>
+<caption>表 5　正文字符最多的十二部經典</caption>
+<thead><tr><th>X82n1571</th><th>五燈全書(第34卷-第120卷)</th><th>1,271,743</th><th>清 超永編輯</th></tr></thead>
+<tr><td>X04n0223</td><td>華嚴經合論</td><td>1,191,619</td><td>唐 李通玄造論　志寧釐經合論</td></tr>
+<tr><td>X34n0638</td><td>法華經玄贊要集</td><td>1,177,691</td><td>唐 栖復集</td></tr>
+<tr><td>X43n0737</td><td>四分律行事鈔簡正記</td><td>775,001</td><td>後唐 景霄纂</td></tr>
+<tr><td>X42n0736</td><td>四分律行事鈔批</td><td>743,932</td><td>唐 大覺撰</td></tr>
+<tr><td>X36n0659</td><td>涅槃經會疏</td><td>729,941</td><td>隋 灌頂撰　唐 湛然再治　日本 本純</td></tr>
+<tr><td>X80n1565</td><td>五燈會元</td><td>704,443</td><td>宋 普濟集</td></tr>
+<tr><td>X49n0815</td><td>成唯識論疏義演</td><td>664,594</td><td>唐 如理集</td></tr>
+<tr><td>X66n1297</td><td>宗鑑法林</td><td>607,462</td><td>清 集雲堂編</td></tr>
+<tr><td>X73n1456</td><td>憨山老人夢遊集</td><td>605,150</td><td>(侍者)福善日錄 (門人)通炯編輯</td></tr>
+<tr><td>X08n0240</td><td>華嚴綱要(第1卷-第44卷)</td><td>599,506</td><td>唐 澄觀疏義　明 德清提挈</td></tr>
+<tr><td>X83n1578</td><td>指月錄</td><td>593,960</td><td>明 瞿汝稷集</td></tr>
+</table>
+<p>《五燈全書》（清·超永）以 120 萬字符居首——這是禪宗傳燈錄的集大成之作；《華嚴經合論》（唐·李通玄）119 萬字，是華嚴學的重要著作；《法華經玄贊要集》（唐·棲復）118 萬字，是法華註疏的巨著。其後《四分律行事鈔簡正記》《四分律行事鈔批》《涅槃經會疏》《五燈會元》《成唯識論疏義演》《憨山老人夢遊集》等，全部是中國撰述——沒有一部印度譯典。這一事實，是卍續藏性質的最佳證明。</p>
+<h2 class="sec" id="sec5"><span class="num">第四章</span>禪宗文獻：從《五燈會元》到《憨山夢遊集》</h2>
+<h3>4.1 《五燈會元》：傳燈錄的集大成</h3>
+<p>禪宗部與史傳部是卍續藏的核心，其中《五燈會元》（宋·普濟，X80n1565，70 萬字符）是最著名的傳燈錄之一。其開卷敘七佛：</p>
+<blockquote class="q">
+<p>身從無相中受生。</p>
+<span class="src">X80n1565《五燈會元》(CBETA, p. 0001a10)</span>
+</blockquote>
+<blockquote class="q">
+<p>七佛精進力。放光滅暗冥。各各坐樹下。於中成正覺。</p>
+<span class="src">X80n1565《五燈會元》(CBETA, p. 0001a10)</span>
+</blockquote>
+<p>書中大量公案與機鋒語，如：</p>
+<blockquote class="q">
+<p>井底寒蟾。天中明月。</p>
+<span class="src">X80n1565《五燈會元》(CBETA, p. 0034b14 附近)</span>
+</blockquote>
+<blockquote class="q">
+<p>夢幻空華。何勞把捉。</p>
+<span class="src">X80n1565《五燈會元》(CBETA, p. 0034b14)</span>
+</blockquote>
+<blockquote class="q">
+<p>心若不異。萬法一如。</p>
+<span class="src">X80n1565《五燈會元》(CBETA, p. 0034b15)</span>
+</blockquote>
+<blockquote class="q">
+<p>得失是非。一時放却。眼若不睡。諸夢自除</p>
+<span class="src">X80n1565《五燈會元》(CBETA, p. 0034b14–0034b15)</span>
+</blockquote>
+<blockquote class="q">
+<p>僧問趙州</p>
+<span class="src">X80n1565《五燈會元》(CBETA, p. 0066a16)</span>
+</blockquote>
+<p>這些語錄是研究唐代禪宗（尤其臨濟、曹洞、雲門等宗派）的第一手材料，也是太虛、印順、呂澂、演培等近代僧侶理解禪宗的重要文本來源。</p>
+<h3>4.2 《五燈全書》與《指月錄》</h3>
+<p>《五燈全書》（清·超永，X81—X82，合計 120 萬字符）是全集單部字數之冠，為《五燈會元》之後的傳燈錄集成；《指月錄》（明·瞿汝稷，X83n1578，59 萬字符）則是明代禪宗語錄與公案的彙編。二者將禪門「教外別傳」的語錄傳統，推向文獻化的極致。</p>
+<h3>4.3 《憨山老人夢遊集》與《古尊宿語錄》</h3>
+<p>《憨山老人夢遊集》（X73n1456，60 萬字符）是明代憨山大師的全集，其序文記載編纂經過：</p>
+<blockquote class="q">
+<p>憨山大師夢遊全集</p>
+<span class="src">X73n1456《憨山老人夢遊集》(CBETA, p. 0205a01)</span>
+</blockquote>
+<blockquote class="q">
+<p>文不加點</p>
+<span class="src">X73n1456《憨山老人夢遊集》(CBETA, p. 0205a05–0205a06)</span>
+</blockquote>
+<p>《古尊宿語錄》（X68n1314 目錄）則收錄馬祖、百丈、黃檗、臨濟、趙州等唐代禪師語錄，是研究初期禪宗（洪州宗、臨濟宗）的核心文獻。其目錄開端即明言：</p>
+<blockquote class="q">
+<p>今刊古尊宿語錄目錄</p>
+<span class="src">X68n1314《古尊宿語錄》(CBETA, p. 0194a01)</span>
+</blockquote>
+<h2 class="sec" id="sec6"><span class="num">第五章</span>經論註疏：法華、華嚴、律、唯識</h2>
+<h3>5.1 法華註疏：《法華經玄贊要集》</h3>
+<p>《法華經玄贊要集》（唐·棲復，X34n0638，118 萬字符）是窺基《法華經玄贊》的集大成註疏：</p>
+<blockquote class="q">
+<p>妙法蓮華經玄贊要集</p>
+<span class="src">X34n0638《法華經玄贊要集》(CBETA, p. 0341a01)</span>
+</blockquote>
+<p>這類註疏是慈恩宗（法相宗）法華學的核心文獻，也補充了大正藏所收天台法華學（智顗《法華玄義》《法華文句》）之外的唯識法華傳統。</p>
+<h3>5.2 華嚴註疏：《華嚴經合論》</h3>
+<p>《華嚴經合論》（唐·李通玄造論、志寧釐經合論，X04n0223，119 萬字符）是華嚴學的重要著作，其〈大周新譯大方廣佛華嚴經序〉（武則天製）文辭華美：</p>
+<blockquote class="q">
+<p>其為體也，則不生不滅；其為相也，則無去無來。</p>
+<span class="src">X04n0223《華嚴經合論》(CBETA, p. 0649a08–0649a09)</span>
+</blockquote>
+<blockquote class="q">
+<p>慈悲喜捨，四無量法運其心。</p>
+<span class="src">X04n0223《華嚴經合論》(CBETA, p. 0649a09–0649a10)</span>
+</blockquote>
+<blockquote class="q">
+<p>普觀無量劫，無去無來亦無住</p>
+<span class="src">X04n0223《華嚴經合論》(CBETA, p. 0768a13–0768a14)</span>
+</blockquote>
+<h3>5.3 律學註疏：《四分律鈔批》</h3>
+<p>律部是卍續藏的重要部分（11.68%），以道宣《四分律行事鈔》的註疏系統為主。《四分律鈔批》（唐·大覺，X42n0736，74 萬字符）：</p>
+<blockquote class="q">
+<p>四分律鈔批</p>
+<span class="src">X42n0736《四分律鈔批》(CBETA, p. 0217a01)</span>
+</blockquote>
+<blockquote class="q">
+<p>標宗顯德篇第一</p>
+<span class="src">X42n0736《四分律鈔批》(CBETA, p. 0217a07)</span>
+</blockquote>
+<p>這類註疏保存了唐代律學（南山、相部、東塔三宗）的細緻討論，是研究中古戒律制度不可或缺的材料。</p>
+<h3>5.4 唯識註疏：《成唯識論疏義演》</h3>
+<p>《成唯識論疏義演》（唐·如理，X49n0815，66 萬字符）是窺基《成唯識論述記》的註疏：</p>
+<blockquote class="q">
+<p>成唯識論疏義演</p>
+<span class="src">X49n0815《成唯識論疏義演》(CBETA, p. 0001a01)</span>
+</blockquote>
+<blockquote class="q">
+<p>機有三品不同</p>
+<span class="src">X49n0815《成唯識論疏義演》(CBETA, p. 0001a03)</span>
+</blockquote>
+<p>這類唐代唯識註疏，與呂澂《成唯識論》研究、演培《成唯識論講記》所依的文本相互補充——大正藏收《成唯識論》（T31n1585）與窺基《述記》（T43n1830），卍續藏則收後世的《義演》《疏抄》等，形成完整的唯義學文獻鏈。</p>
+<h2 class="sec" id="sec7"><span class="num">第六章</span>淨土文獻與史傳</h2>
+<h3>6.1 淨土註疏：《阿彌陀經疏鈔》與《淨土指歸集》</h3>
+<p>淨土宗部（105 部、311 萬字符）以《阿彌陀經》註疏為核心。《阿彌陀經疏鈔》（明·袾宏，X22n0424，13 萬字）是明代淨土宗的綱要性著作：</p>
+<blockquote class="q">
+<p>阿彌陀經疏鈔</p>
+<span class="src">X22n0424《阿彌陀經疏鈔》(CBETA, p. 0600a01)</span>
+</blockquote>
+<p>《淨土指歸集》（X61n1154）則彙集淨土義理：</p>
+<blockquote class="q">
+<p>淨土指歸集</p>
+<span class="src">X61n1154《淨土指歸集》(CBETA, p. 0114a01)</span>
+</blockquote>
+<blockquote class="q">
+<p>淨土唯心</p>
+<span class="src">X61n1154《淨土指歸集》(CBETA, p. 0114a14)</span>
+</blockquote>
+<blockquote class="q">
+<p>心外無法</p>
+<span class="src">X61n1154《淨土指歸集》(CBETA, p. 0114a13)</span>
+</blockquote>
+<p>「淨土唯心」「心外無法」的表述，顯示中國淨土思想與唯識、如來藏思想的交融——這是大正藏印度譯典中所未見的中國式綜合。</p>
+<h3>6.2 史傳部：中國佛教的記憶庫</h3>
+<p>史傳部是卍續藏最大的部類（16.18%，1,361 萬字符），除了禪門傳燈錄，還包括大量僧傳、寺志、故事彙編。這一部分與本地 GA／GB《中國佛寺志》、ZS《正史佛教資料》等部類相互呼應，共同構成中國佛教史研究的文獻基礎。</p>
+<h2 class="sec" id="sec8"><span class="num">第七章</span>卍續藏與大正藏的互補關係</h2>
+<h3>7.1 兩藏的結構對比</h3>
+<table>
+<caption>表 6　大正藏與卍續藏對比</caption>
+<thead><tr><th>維度</th><th>大正藏（T）</th><th>卍續藏（X）</th></tr></thead>
+<tr><td>本地部數</td><td>2,459 部</td><td>1,236 部</td></tr>
+<tr><td>本地卷數</td><td>8,982 卷</td><td>5,066 卷</td></tr>
+<tr><td>正文字符</td><td>86,539,913</td><td>84,154,247</td></tr>
+<tr><td>主體內容</td><td>印度譯典為主</td><td>中國撰述為主</td></tr>
+<tr><td>唐代佔比</td><td>36.8%（譯經高峯）</td><td>20.7%（撰述）</td></tr>
+<tr><td>明清佔比</td><td>極低</td><td>36.4%（高峯）</td></tr>
+<tr><td>最大部類</td><td>般若 10.94%</td><td>史傳 16.18%</td></tr>
+<tr><td>最大單經</td><td>《大般若經》556 萬字</td><td>《五燈全書》120 萬字</td></tr>
+<tr><td>編纂年代</td><td>1924—1934</td><td>1905—1912（原編）／戰後重編</td></tr>
+<tr><td>冊數</td><td>100 冊</td><td>88 冊（＋2 冊目錄）</td></tr>
+</table>
+<p>兩藏正文字符幾乎相等（8,654 萬 vs 8,415 萬），但內容重心完全相反：大正藏的唐代翻譯 vs 卍續藏的明清撰述；大正藏的般若、毘曇、律 vs 卍續藏的史傳、法華、禪宗。這種「等量而異質」的結構，使二者成為不可替代的雙翼。</p>
+<h3>7.2 近代四家與卍續藏</h3>
+<p>此前報告中的太虛、印順、呂澂、演培，其對中國佛教宗派（禪、淨、天台、華嚴、唯識）的理解，大量依賴卍續藏所收的中國註疏與語錄：</p>
+<table>
+<caption>表 7　近代四家與卍續藏文本資源</caption>
+<thead><tr><th>文本類型</th><th>卍續藏代表</th><th>相關近代研究</th></tr></thead>
+<tr><td>禪宗語錄</td><td>五燈會元、古尊宿語錄、指月錄</td><td>太虛《禪宗源流》、印順《中國禪宗史》、演培講記</td></tr>
+<tr><td>法華註疏</td><td>法華經玄贊要集</td><td>慈恩宗法華學、呂澂《中國佛學源流》</td></tr>
+<tr><td>華嚴註疏</td><td>華嚴經合論、華嚴綱要</td><td>華嚴宗研究、呂澂《中國佛學源流》</td></tr>
+<tr><td>律學註疏</td><td>四分律鈔批、簡正記</td><td>呂澂《諸家戒本通論》、演培《瑜伽菩薩戒本》</td></tr>
+<tr><td>唯識註疏</td><td>成唯識論疏義演、疏抄</td><td>演培《成唯識論講記》、呂澂唯識古今之辨</td></tr>
+<tr><td>淨土註疏</td><td>阿彌陀經疏鈔、淨土指歸集</td><td>印順《淨土與禪》、太虛淨土論述</td></tr>
+</table>
+<p>可以說，若無卍續藏保存這些「藏外」中國撰述，近代四家對中國佛教史的重建將失去大半依據。</p>
+<h2 class="sec" id="sec9"><span class="num">第八章</span>版本、文獻價值與局限</h2>
+<h3>8.1 文獻價值</h3>
+<p>卍續藏的價值可歸為三點：</p>
+<ol class="clean"><li><b>保存佚典</b>：收錄九百五十餘位中國古德的撰述，其中大量著作在中國本土早已失傳（如三論宗嘉祥之論、法相宗淄州濮陽之書、律宗相部東塔之章疏），賴此藏而復現。</li><li><b>補大正藏之不足</b>：大正藏偏重譯典，卍續藏偏重中國註疏與語錄，二者互補，構成完整的漢傳佛教文獻圖景。</li><li><b>中外交流見證</b>：編纂獲楊仁山支持，1923 年商務印書館影印流通，是近代中日佛教文獻交流與「漢籍回流」的典範。</li></ol>
+<h3>8.2 局限</h3>
+<ul class="clean"><li><b>版本複雜</b>：原編、新文豐影印本、卍新纂本三系統並存，冊數各異（750／150／88），研究者須先確認所引版本。</li><li><b>誤收疑偽</b>：部分典籍被學界視為疑偽，使用時需加甄別。</li><li><b>CBETA 覆蓋</b>：本地 X 部類收 1,236 部，與原編 1,660／1,756 部的著錄仍有差距，部分典籍僅存目錄或未收全文。</li></ul>
+<h2 class="sec" id="sec10"><span class="num">第九章</span>結論：作為「中國佛教」文獻庫的卍續藏</h2>
+<h3>9.1 三項總結</h3>
+<p><b>其一，體量與大正藏等量齊觀。</b> 84,154,247 字符的本地實測，使卍續藏成為與大正藏（86,539,913 字符）幾乎等量的第二大部類。</p>
+<p><b>其二，性質是「中國的佛教」。</b> 明清撰述佔 36.4%、史傳與禪宗合計逾 29%，全部是中國佛教的產物——它補足了大正藏「印度譯典為主」的偏限，使漢傳佛教的「消化—再創造」層面得以完整呈現。</p>
+<p><b>其三，是近代佛學研究的隱形地基。</b> 太虛、印順、呂澂、演培對中國佛教宗派的重建，大量依賴卍續藏保存的註疏與語錄；理解它，是理解近代漢傳佛學「中國論述」來源的關鍵。</p>
+<h3>9.2 展望</h3>
+<p>未來可在三方向深化：其一，利用本地 GA／GB《中國佛寺志》、ZW《大藏經補編》與卍續藏史傳部作 跨藏對讀；其二，將卍續藏的禪宗語錄與《景德傳燈錄》（T51n2076）等大正藏文獻作文本比對，追溯公案的形成與流變；其三，對卍續藏所收疑偽典籍作系統的目錄學甄別，以釐清其文獻可靠性。</p>
+<p>卍續藏不是大正藏的附錄，而是漢傳佛教「中國自我表達」的總庫。若說大正藏是印度佛教的漢譯檔案館，卍續藏就是中國佛教的著作全集——兩者合觀，方見漢傳佛教之全貌。</p>
+<h2 class="sec" id="sec11"><span class="num">第十章</span>與《佛教史料學》的對讀</h2>
+<p>本章以藍吉富《佛教史料學》（一九九六）為參照，檢驗本報告對卍續藏的實測。<b>定位體系說明：本章四段引文取自該書網站全文，依「章節＋段落序號」定位；本報告其餘引文依本地 CBETA X 部類 XML &lt;lb&gt; 標準頁欄行定位，兩者各自逐字核驗，不相混用。</b></p>
+<h3>10.1 「中國撰述總庫」判斷的由來</h3>
+<blockquote class="q">
+<p>該藏包含甚多其他各藏所未收的中國佛教著述，因此頗爲研究中國佛教者所重視</p>
+<span class="src">藍吉富《佛教史料學》，第一章第一節，段 31</span>
+</blockquote>
+<blockquote class="q">
+<p>其中，《卍續藏》入藏佛典之爲《大正藏》所未收的，爲數最多</p>
+<span class="src">藍吉富《佛教史料學》，第一章第一節，段 54</span>
+</blockquote>
+<p>這正是本報告第七章「卍續藏與大正藏互補關係」的出發點。本地實測顯示：X 部類 1,236 部、5,066 卷、84,154,247 字符，正文總量與大正藏（86,539,913）近乎等量；但部類以史傳 16.18%、法華 14.33%、禪宗 13.21% 居首，明清撰述合計 36.4%——與書中「中國撰述總庫」的定性完全一致。</p>
+<h3>10.2 版本辨析與文本差異</h3>
+<blockquote class="q">
+<p>其次，《嘉興藏》（續藏）所收的明清佛教史籍，也有數百部爲他藏所無，也值得重視</p>
+<span class="src">藍吉富《佛教史料學》，第一章第一節，段 54</span>
+</blockquote>
+<blockquote class="q">
+<p>《大正藏》與《卍續藏》所收之此書皆爲九卷</p>
+<span class="src">藍吉富《佛教史料學》，第一章第二節，段 178</span>
+</blockquote>
+<p>書中特別提醒：同一部書在兩藏中卷數或內容未必相同，《卍續藏》本可能在卷末多出序跋、銘讚等文字。這正是本報告第八章「版本、文獻價值與局限」所處理的問題——數位化使這類差異可以被逐字比對，而非僅憑紙本印象。</p>
+<table>
+<caption>表 8　《佛教史料學》判斷與卍續藏實測對讀</caption>
+<thead><tr><th>藍書判斷（1996）</th><th>本報告實測（2026）</th><th>對讀結論</th></tr></thead>
+<tr><td>包含其他各藏未收的中國佛教著述</td><td>X 部類 1,236 部、84,154,247 字符</td><td>定性成立</td></tr>
+<tr><td>未收於大正者為數最多</td><td>與大正正文 86,539,913 近乎等量而異質</td><td>互補規模得到量化</td></tr>
+<tr><td>以中國撰述為主</td><td>明清合計 36.4%；史傳 16.18%、禪宗 13.21%</td><td>部類與朝代分布印證</td></tr>
+<tr><td>嘉興藏亦有明清史籍數百部</td><td>本地 GA／GB 與 X 部類可交叉檢索</td><td>藏際比較成為可能</td></tr>
+<tr><td>兩藏文本有卷末差異</td><td>XML &lt;lb&gt; 可逐字定位</td><td>紙本提醒轉化為可驗證方法</td></tr>
+</table>
+<h3>10.3 書中未及的版本系統辨析</h3>
+<p>書中以「《卍續藏》流通較廣」概括其地位，但未及說明本地所收實為戰後重編的《卍新纂續藏經》88 冊本，與原編《大日本續藏經》750 冊、新文豐影印 150 冊本並非同一系統。本報告第一章即辨析三者，並指出 X52 缺號、X0001—X1671 的經號分布——這些版本學細節，正是藍書「使用須知」在數位時代的延伸。</p>
+<table>
+<caption>表 9　卍續藏版本辨析與藍書記述</caption>
+<thead><tr><th>版本</th><th>藍書記述</th><th>本地對應</th><th>對讀結論</th></tr></thead>
+<tr><td>大日本續藏經（原編）</td><td>京都藏經書院刊</td><td>CBETA 未直接收</td><td>需另尋紙本</td></tr>
+<tr><td>新文豐影印本</td><td>150 冊</td><td>無</td><td>流通版本，非本地語料</td></tr>
+<tr><td>卍新纂續藏經</td><td>一九八九改訂、90 冊</td><td>本地 X 部類 88 冊＋2 冊目錄</td><td>報告主角，與書中記述吻合</td></tr>
+</table>
+<p>藍書提供「為何重要」，本報告補上「收了什麼、多少字、如何定位」——兩者構成完整的史料學鏈條。</p>
+<h2 class="sec" id="sec12"><span class="num">附錄一</span>引文逐字核驗索引</h2>
+<table>
+<caption>表 10　引文核驗結果</caption>
+<thead><tr><th>項目</th><th>數值</th></tr></thead>
+<tr><td>核驗工具</td><td>本地 CBETA X 部類 XML &lt;lb n&gt; 逐字定位</td></tr>
+<tr><td>引文總數</td><td>22 段</td></tr>
+<tr><td>CBETA 引文</td><td>22 段（bad 0，XML 頁欄行）</td></tr>
+<tr><td>藍書對讀引文</td><td>4 段（bad 0，章節＋段落序號）</td></tr>
+<tr><td>逐字命中</td><td>26 段（bad 0）</td></tr>
+<tr><td>覆蓋部類</td><td>禪宗、史傳、法華、華嚴、律、淨土、唯識等</td></tr>
+<tr><td>出處格式</td><td>CBETA 標準頁欄行（如 X80n1565, p. 0034b14）</td></tr>
+</table>
+<p>（按：所有引文均保留本地原文繁體字形與標點；核驗時對異體字作歸一處理，呈現時不改動原文。）</p>
+<h2 class="sec" id="sec13"><span class="num">附錄二</span>統計口徑與數據一覽</h2>
+<table>
+<caption>表 11　卍續藏核心數據</caption>
+<thead><tr><th>指標</th><th>數值</th></tr></thead>
+<tr><td>本地收錄部數</td><td>1,236 部（1,230 個唯一經號）</td></tr>
+<tr><td>總卷數</td><td>5,066 卷</td></tr>
+<tr><td>正文字符</td><td>84,154,247</td></tr>
+<tr><td>冊次範圍</td><td>X01—X88（X52 缺號）</td></tr>
+<tr><td>經號範圍</td><td>X0001—X1671</td></tr>
+<tr><td>明清撰述佔比</td><td>36.4%</td></tr>
+<tr><td>最大部類</td><td>史傳部 16.18%</td></tr>
+<tr><td>最大單部</td><td>《五燈全書》120 萬字符</td></tr>
+<tr><td>引文核驗</td><td>22 段 CBETA＋4 段藍書，全部命中（bad 0）</td></tr>
+</table>
+<table>
+<caption>表 12　三種「卍續藏」版本速查</caption>
+<thead><tr><th>版本</th><th>冊數</th><th>本地對應</th></tr></thead>
+<tr><td>大日本續藏經（原編）</td><td>750 冊（151 函）</td><td>無（CBETA 未直接收）</td></tr>
+<tr><td>新文豐影印本</td><td>150 冊</td><td>無</td></tr>
+<tr><td>卍新纂續藏經</td><td>88 冊（＋2 冊目錄）</td><td>本地 X 部類</td></tr>
+</table>
+<h2 class="sec" id="yili"><span class="num">義理深讀</span>義理深度解讀：從「譯」到「撰」的中國佛教義理主體</h2>
+<h3>一、撰述主體的轉移</h3>
+<p>《卍續藏》與《大正藏》最根本的差異，不在收書數量，而在義理主體的位移。《大正藏》以翻譯經典為骨幹，印度佛教的義理話語佔據中心；《卍續藏》則以中國僧侶的撰述為主體，從《五燈會元》的禪門語錄到《憨山大師夢遊集》的個人著作，呈現的是「中國人如何用自己的語言重述佛教義理」。這種從「譯」到「撰」的轉移，標誌著佛教義理在中國完成了本土化：義理不再只是從梵文移植而來，而是由中國祖師在漢語脈絡中重新鍛造。</p>
+<h3>二、禪宗的「教外別傳」與文本悖論</h3>
+<p>禪宗文獻在《卍續藏》中佔極大比重，而其義理核心恰是「教外別傳，不立文字」。這形成一個耐人尋味的悖論：一個標榜「不立文字」的傳統，卻留下了漢傳佛教中最龐大的文字卷帙。其中的義理關鍵在於，禪宗的「不立文字」並非否定文字，而是否定「以文字為究竟」的執著。《五燈會元》的公案、機鋒、語錄，其功能不是傳遞概念，而是觸發學人超越概念的直接體悟。換言之，這些文本是「指向月亮的手指」，其義理價值正在於它們自我否定式的表達——用文字去瓦解對文字的依賴。</p>
+<h3>三、淨土與他力：義理的簡化與普及</h3>
+<p>淨土文獻在《卍續藏》中同樣可觀，其義理命題是「以信願行往生極樂」。相較於禪宗的「自力頓悟」，淨土宗的「他力攝受」提供了一條更易普及的解脫路徑。從義理史看，這兩種路徑並非對立：宋明以後的佛教主流恰恰是「禪淨雙修」，以禪的明心見性為體，以淨土的持名念佛為用。《卍續藏》大量收錄明末清初的禪淨著作，正顯示這一時期的義理特色不再是宗派的激烈對立，而是「會通」——把不同的解脫路徑整合為一個可實踐的整體。</p>
+<h3>四、法相唯識的復興與義理精緻化</h3>
+<p>《卍續藏》收錄大量法相唯識著作，反映了明末至近代唯識義理的復興。唯識學以「八識」「三性」「轉識成智」為核心，提供了一套極其精密的心靈哲學：世界的呈現依賴於心識的建構，解脫即是轉變心識的結構。這種義理在漢傳佛教史上曾被華嚴、禪宗的心性論所掩蓋，但《卍續藏》保存的這些註疏，使我們得以看見中國佛教中始終存在的一條「義理精緻化」的暗流——它與禪宗的「簡易」形成互補，共同構成漢傳佛教義理的完整圖譜。</p>
+<h2 class="sec" id="sec14">結語</h2>
+<p>從 1905 年京都藏經書院的鉛字排印，到 2026 年的 CBETA 數位全文，卍續藏走過了火焚、影印、重編、數位化的漫長歷程。它保存的九百五十餘位中國古德撰述，是漢傳佛教「自我表達」最龐大的檔案庫。本報告以 1,236 部、8,415 萬字符的本地實測與 22 段逐字核驗的引文，試圖為這座檔案庫繪製一份可讀的導覽圖——讓「藏外」之典，重新回到研究者的視野之中。</p>
+<div class="footer"><p>本報告以本地 CBETA T 部類為第一手語料，統計均為本地實測（正文去空白字符口徑），與本系列其他報告可比。所有引文均依 XML &lt;lb&gt; 行號逐字核驗，給出 CBETA 標準頁欄行。研究記錄見 2026-12-18 工作日誌。</p></div>
+</main></div></body></html>

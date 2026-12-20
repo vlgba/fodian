@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>歷代藏經補輯深度研究報告</title><style>
+:root{
+  --ink:#1e1b16;
+  --ink-soft:#4a443a;
+  --ink-mute:#7a7264;
+  --paper:#faf7f1;
+  --paper-2:#f3eee4;
+  --line:#e0d8c8;
+  --accent:#7b2d26;
+  --accent-2:#1f4e5a;
+  --gold:#a8823c;
+  --card:#fffdf8;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","PingFang TC",serif;
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px 96px;}
+header.cover{
+  background:linear-gradient(150deg,#f9f3e7 0%,#f3e7d2 55%,#ebd9bd 100%);
+  color:#3a2c22;
+  padding:72px 28px 60px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #ddc9a8;
+}
+header.cover::after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);
+}
+.cover-inner{max-width:920px;margin:0 auto;position:relative;z-index:1;}
+.cover .kicker{
+  letter-spacing:.32em;font-size:13px;color:#8a6a35;font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  margin-bottom:22px;
+}
+.cover h1{
+  font-size:46px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:.04em;
+}
+.cover .sub{font-size:19px;color:#6b5944;line-height:1.8;margin:0 0 34px;max-width:720px;}
+.cover .meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:#7a6851;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  border-top:1px solid #ddc9a8;padding-top:20px;
+}
+.cover .meta b{color:#7b2d26;font-weight:600;}
+main{padding-top:44px;}
+.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;margin-bottom:52px;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.toc h2{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;border:0;padding:0;font-family:"PingFang TC",sans-serif;}
+.toc ol{columns:2;column-gap:44px;margin:0;padding-left:20px;font-size:15.5px;line-height:2.05;}
+.toc-t{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;font-family:"PingFang TC",sans-serif;}
+.toc a{display:block;color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted transparent;font-size:15.5px;line-height:2.05;padding:1px 0;}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent);}
+@media(max-width:680px){.toc ol{columns:1;}}
+h2.sec{
+  font-size:29px;line-height:1.4;margin:64px 0 8px;padding-bottom:12px;border-bottom:2px solid var(--ink);
+  display:flex;align-items:baseline;gap:14px;
+}
+h2.sec .num{
+  font-family:"PingFang TC",sans-serif;font-size:13px;letter-spacing:.12em;color:var(--paper);
+  background:var(--accent);padding:3px 9px;border-radius:3px;transform:translateY(-4px);white-space:nowrap;
+}
+h3{font-size:21px;margin:40px 0 10px;line-height:1.5;color:var(--ink);}
+h3::before{content:"◆";color:var(--gold);font-size:12px;margin-right:9px;vertical-align:2px;}
+h4{font-size:17.5px;margin:26px 0 6px;color:var(--accent-2);}
+p{margin:0 0 16px;text-align:justify;}
+.lead{font-size:18.5px;color:var(--ink-soft);}
+.abstract{
+  background:var(--card);border-left:4px solid var(--accent);padding:26px 30px;margin:0 0 30px;border-radius:0 8px 8px 0;
+  font-size:16.5px;line-height:2.0;color:var(--ink-soft);
+}
+.abstract b{color:var(--ink);}
+blockquote.q{
+  margin:26px 0;padding:18px 24px 16px;background:#fffdf8;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;font-size:16.5px;line-height:2.0;
+}
+blockquote.q p{margin:0 0 8px;}
+blockquote.q .src{display:block;font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.7;margin-top:8px;}
+blockquote.q .src::before{content:"— ";}
+table{width:100%;border-collapse:collapse;margin:22px 0 10px;font-size:14.5px;line-height:1.75;background:var(--card);}
+caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--ink-mute);padding-bottom:8px;font-family:"PingFang TC",sans-serif;letter-spacing:.03em;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--paper-2);font-weight:700;font-size:13.5px;color:var(--ink-soft);white-space:nowrap;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:"PingFang TC",sans-serif;font-size:13px;}
+tr.total td{font-weight:700;background:var(--paper-2);}
+.tbl-note{font-size:13px;color:var(--ink-mute);margin:4px 0 22px;line-height:1.8;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 26px;}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0 26px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;line-height:1.8;
+}
+.card .tag{
+  display:inline-block;font-family:"PingFang TC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#fff;background:var(--accent-2);padding:2px 8px;border-radius:3px;margin-bottom:8px;
+}
+.card .tag.red{background:var(--accent);}
+.card .tag.gold{background:var(--gold);}
+.card h5{margin:0 0 6px;font-size:16.5px;}
+.card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
+@media(max-width:680px){.grid3,.grid2{grid-template-columns:1fr;}}
+ul.clean{padding-left:22px;margin:8px 0 18px;}
+ul.clean li{margin-bottom:8px;text-align:justify;}
+ol.steps{padding-left:22px;margin:8px 0 18px;}
+ol.steps li{margin-bottom:10px;text-align:justify;}
+.kv{display:flex;gap:10px;margin:4px 0;font-size:15px;}
+.kv b{min-width:84px;color:var(--accent);}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px;}
+.pill{font-family:"PingFang TC",sans-serif;font-size:13px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:3px 13px;color:var(--ink-soft);}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0 8px;}
+.flow .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;}
+.flow .box h5{margin:0 0 4px;font-size:16px;color:var(--accent);}
+.flow .box .sub{font-size:12.5px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;letter-spacing:.06em;margin-bottom:6px;}
+.flow .box p{font-size:14px;margin:0;color:var(--ink-soft);}
+.flow-note{font-size:13px;color:var(--ink-mute);text-align:center;margin:4px 0 22px;}
+hr.soft{border:0;border-top:1px solid var(--line);margin:44px 0;}
+.footer{
+  margin-top:70px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.9;
+}
+a{color:var(--accent-2);}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--paper-2);padding:1px 5px;border-radius:3px;}
+pre{background:#221d17;color:#eee5d3;padding:16px 18px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.8;}
+pre code{background:transparent;padding:0;color:inherit;}
+.small{font-size:14px;color:var(--ink-mute);}
+@media print{
+  header.cover{background:#f3e7d2 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff;}
+  .toc{display:none;}
+  h2.sec{page-break-after:avoid;}
+  blockquote.q,table,.card{page-break-inside:avoid;}
+}
+
+.back{
+  display:inline-block;margin-bottom:20px;padding:5px 12px;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;font-size:13px;
+  color:var(--accent);text-decoration:none;
+  border:1px solid var(--accent);border-radius:4px;
+  background:rgba(255,255,255,.35);
+  transition:background .18s,color .18s;
+}
+.back:hover{background:var(--accent);color:#fff;}
+</style></head><body>
+<header class="cover"><div class="cover-inner">
+<a class="back" href="index.html">← 返回總目錄</a>
+<div class="kicker">佛典文獻研究 · 歷代藏經補輯</div>
+<h1>歷代藏經補輯深度研究</h1>
+<p class="sub">以 CBETA 十一部類 478 檔為核心的文獻計量、編集史重建與核心文本精讀——28 段 CBETA 引文＋4 段藍書引文全部逐字命中。</p>
+<div class="meta">
+<span><b>資料基礎</b>　CBETA 十一部類（F/A/K/S/U/P/J/L/M/G/C）· 478 檔 · 2,859 卷</span>
+<span><b>正文實測</b>　去空白 28,817,148 字符（約 2,882 萬字）</span>
+<span><b>版本來源</b>　石經、金藏、高麗藏、明清南北藏、方冊藏與近代新編</span>
+<span><b>引文核驗</b>　32 段逐字核驗，bad 0（28 段 XML 頁欄行＋4 段章節段落號）</span>
+<span><b>完成日期</b>　2026-12-18</span>
+</div></div></header>
+<div class="wrap"><main>
+<nav class="toc"><div class="toc-t">目　錄</div><a href="#sec1">摘　要</a>
+<a href="#sec2">第一章 導論：對象、語料與方法</a>
+<a href="#sec3">第二章 編集史：從「臺北版電子佛典集成」到「歷代藏經補輯」</a>
+<a href="#sec4">第三章 文獻計量：十一藏的結構</a>
+<a href="#sec5">第四章 石刻、寫本與孤本：房山石經、趙城金藏、宋藏遺珍</a>
+<a href="#sec6">第五章 高麗藏與卍正藏：校勘與域外刻藏</a>
+<a href="#sec7">第六章 明代南北藏：洪武南藏與永樂北藏</a>
+<a href="#sec8">第七章 嘉興藏：方冊藏與明清語錄的總庫</a>
+<a href="#sec9">第八章 乾隆藏與佛教大藏經：官刻與近代集成</a>
+<a href="#sec10">第九章 中華藏與跨域對讀</a>
+<a href="#sec11">第十章 與《佛教史料學》及本系列的對讀</a>
+<a href="#sec12">第十一章 方法論意義與局限</a>
+<a href="#sec13">附錄一 三十二段引文逐字核驗索引</a>
+<a href="#sec14">附錄二 統計口徑與核心數據</a>
+<a href="#yili">義理深度解讀</a><a href="#sec15">結語</a></nav>
+<h2 class="sec" id="sec1"><span class="num">摘　要</span></h2>
+<p>本報告以本地佛典庫中「歷代藏經補輯」所屬的十一個部類為一整體語料，對這批來自石刻、寫本、宋元明清官私刻藏與近代新編藏經的選輯做一次系統的文獻計量、編集史重建與核心文本精讀。「歷代藏經補輯」在 CBETA 並不是一部單一藏經，而是一個收錄單元：它把《房山石經》《趙城金藏》《高麗藏》《宋藏遺珍》《洪武南藏》《永樂北藏》《嘉興藏》《乾隆藏》《卍正藏》《佛教大藏經》《中華藏》等十一種來源不同、時代不同、載體不同的漢文佛典選本，並置於同一數位平臺上。</p>
+<p>本地實測共 <b>478 檔、2,859 卷、正文去空白 28,817,148 字符</b>（約 2,882 萬字），catalog 位元組 87,434,491。CBETA 官方「所收各藏典籍數量列表」著錄為 433 部、2,773 卷；兩者差距主要來自 2023—2025 年的後續增補（合計 48 部、142 卷）與本地將長卷拆分為多檔的檔案切分方式，而非統計錯誤。</p>
+<p>十一藏之中，《嘉興藏》以 287 檔、1,659 卷、17,237,115 字符佔 59.82%，是整個補輯的主體；其次為《佛教大藏經》11.81%、《乾隆藏》10.43%、《永樂北藏》6.30%。時代分布以明 32.44%、清 32.32% 為雙峰，合計近三分之二；文獻類型則以語錄／偈頌 45.88% 居首，註疏／義解 22.35% 次之。詞頻「佛」202,441、「法」174,670、「心」119,079 居前，而「禪」49,744 次遠高於「唯識」1,027 次，反映這批選本以禪門語錄與明清義學為主軸，不同於大正藏的經律論均衡結構。</p>
+<p>研究和藍吉富《佛教史料學》對讀，可見藍書「大藏經是史料集」「版本優劣影響史料可靠性」「《大正藏》以《高麗藏》為底本」三項命題，在本地補輯中都有可逐檔查核的對應：高麗藏的校勘別錄、房山石經的拓本、趙城金藏與宋藏遺珍的孤本、嘉興藏的方冊木刻，皆使「版本」從抽象的目錄學名詞變成可計量的中繼資料。報告凡十一章、二附錄、十五表；28 段 CBETA 引文與 4 段藍書引文合計 32 段，全部逐字命中（bad 0）。</p>
+<h2 class="sec" id="sec2"><span class="num">第一章</span>導論：對象、語料與方法</h2>
+<h3>1.1 研究對象</h3>
+<p>「歷代藏經補輯」這個名稱容易使人誤以為它是一部專門藏經。實際上，它是 CBETA 在第三期（2009—2014）建立的收錄單元，用來安置《大正新脩大藏經》《卍新纂續藏經》之外，來自歷代漢文藏經與近代新編藏經的選錄文本。CBETA 簡史明白記載，2011 年光碟新增來自《趙城金藏》（1148—1173 年，以及 1935 年所選輯的「宋藏遺珍」）、遼金《房山石經》、《高麗大藏經》（1236—1251 年）、《洪武南藏》（1372—1403 年）、《永樂北藏》（1410—1440 年）、《乾隆大藏經》（1735—1738 年）、《卍正藏》（1902—1905 年）、《佛教大藏經》（1977—1983 年，以《頻伽藏》《普慧藏》為底本）、《中華大藏經》（1984—1997 年編）所收 100 部（972 卷），稱為「歷代藏經補輯」。</p>
+<p>值得注意的是，CBETA 官方統計表另有「所收各藏典籍數量列表」，把《嘉興藏》285 部、1,659 卷也納入同一清單，總計 433 部、2,773 卷。也就是說，「歷代藏經補輯」在不同語境下有廣狹二義：狹義指 2011 年新增的十種藏經（不含嘉興藏），廣義則包含《嘉興藏》，成為十一種歷代藏經的集合。本報告採廣義，因為本地 catalog 中這十一個部類代碼（F、A、K、S、U、P、J、L、M、G、C）正是以同一收錄單元呈現，且《嘉興藏》在本地語料中佔比近六成，若排除它將使整個補輯失去主體。</p>
+<h3>1.2 語料與統計口徑</h3>
+<p>本報告以本地 ~/佛经库/catalog.tsv 中部類代碼 F、A、K、S、U、P、J、L、M、G、C 的全部紀錄為語料，逐檔讀取 ~/佛经库/经文/&lt;部類&gt;/*.txt。統計口徑沿用本系列標準：<b>扣除檔頭分隔線之前的題名、出處、撰者、卷數等書目資訊，僅計正文，並去除所有空白字符</b>。此一口徑不同於 CBETA 官方「字數」統計，也不同於紙本頁數或 catalog 位元組數，三者不宜直接換算。</p>
+<p>實測結果為 478 檔、2,859 卷、正文去空白 28,817,148 字符、catalog 位元組 87,434,491，字符與位元組比值約 1:3.03。各藏 XML &lt;sourceDesc&gt; 的題名與版本描述一併抽取，作為版本譜系的證據；例如《嘉興藏》著錄「嘉興大藏經（新文豐版）」，《高麗藏》《乾隆藏》《宋藏遺珍》《卍正藏》亦題「新文豐版」，其餘各藏則僅著錄藏名。</p>
+<h3>1.3 方法與引文定位</h3>
+<p>研究方法有三層。其一，以 catalog 中繼資料統計部類、卷數、撰者時代與文獻類型；其二，以 CBETA 官方統計表、簡史與收藏清單重建編集史，並以本地 XML &lt;sourceDesc&gt; 相互印證；其三，以 &lt;lb n&gt; 標記逐字定位引文，給出「冊、經號、頁欄行」。</p>
+<p>引文定位工具為 /tmp/llib.py，由 catalog 的 txt 路徑取得部類與冊次，再映射到 cbeta-xml/&lt;部類&gt;/&lt;冊次&gt;/&lt;冊次&gt;n&lt;經號&gt;.xml。《嘉興藏》的 catalog 經號作 JB37nB394，XML 檔案則名為 J37nB394.xml，工具亦處理了前綴字母的歸一。28 段 CBETA 引文全部給出標準冊／經／頁欄行；第十章所引《佛教史料學》原文則依「章節＋段落序號」定位。兩套體系明確區分、各自核驗，不相混用。</p>
+<h2 class="sec" id="sec3"><span class="num">第二章</span>編集史：從「臺北版電子佛典集成」到「歷代藏經補輯」</h2>
+<h3>2.1 第三期計畫的緣起</h3>
+<p>CBETA 第三期計畫的名稱並不是「歷代藏經補輯」，而是「臺北版電子佛典集成之研究與建構」。依 CBETA 簡史所述，2007 年團隊為了申請「數位典藏與數位學習國家型科技計畫」的「數位內容公開甄選子計畫」，需要一個能與「拓展臺灣數位典藏」目標相符的題目。由於歷代大藏經或以朝代命名（宋藏、元藏），或以地名命名（嘉禾楞嚴寺所刻稱《嘉興藏》），而這套電子佛典集成在臺北製作，故以「臺北版電子佛典集成」為名，執行期間自 2007 年 3 月至 2010 年 7 月。</p>
+<p>這段背景對理解「補輯」很重要：它不是選書的學術分類，而是<b>數位化工程的分期成果</b>。2009 年新增《嘉興藏》選輯 269 部、1,469 卷，並加入《正史佛教資料類編》《藏外佛教文獻》第一至三輯；2010 年再新增《嘉興藏》16 部、190 卷，《藏外佛教文獻》第四至九輯，以及《北朝佛教石刻拓片百品》。2011 年才把十種歷代藏經的 100 部、972 卷命名為「歷代藏經補輯」。換言之，補輯是第三期工程中「補足現存歷代藏經」這一目標的產物。</p>
+<p>技術上，這批材料也帶來了新的挑戰。CBETA 簡史指出，《大正藏》《卍續藏》底本是現代鉛版印刷，字型固定；而《嘉興藏》是古代木刻本，異體字極多，無法單靠光學辨識；《北朝佛教石刻拓片百品》與寫本的文字變化更大。為了解決缺字問題，CBETA 制定了用字規範。這使得補輯不只是「多收幾部經」，而是迫使電子佛典的標記方法從鉛字時代走向木刻、石刻與寫本時代。</p>
+<h3>2.2 2011 年的形成與官方統計</h3>
+<p>CBETA 歷年成果統計表將 2008—2011 年的成果分列為：《嘉興藏》285 部、1,659 卷、13,025,000 字；歷代藏經補輯 100 部、972 卷、11,168,000 字。若按廣義把《嘉興藏》計入，則 2008—2011 年這批歷代藏經選輯合計 385 部、2,631 卷、約 24,193,000 字。</p>
+<p>官方「所收各藏典籍數量列表」則給出另一種口徑：房山石經 27 部 77 卷、趙城金藏 9 部 80 卷、高麗藏 9 部 143 卷、宋藏遺珍 2 部 3 卷、洪武南藏 2 部 21 卷、永樂北藏 13 部 232 卷、嘉興藏 285 部 1,659 卷、乾隆藏 21 部 287 卷、卍正藏 1 部 5 卷、佛教大藏經 53 部 140 卷、中華藏 11 部 126 卷，總計 433 部、2,773 卷。這張表把《嘉興藏》包含在內，印證了廣義用法。</p>
+<h3>2.3 後續增補與清單口徑</h3>
+<p>補輯並非在 2011 年凍結。官方統計表顯示，2023 年新增 24 部、27 卷、27,000 字；2024 年新增 16 部、26 卷、549,000 字；2025 年新增 8 部、89 卷、1,034,000 字。三年合計 48 部、142 卷。這正好解釋了本地 478 檔與官方 433 部的差距（45 檔），以及本地 2,859 卷與官方 2,773 卷的差距（86 卷）為何處於同一量級。</p>
+<p>本地檔案數略少於「433＋48＝481」，原因可能是部分新增文本與既有檔合併，或官方「部」與本地「檔」的切分方式不同；本地卷數略高於「2,773＋142＝2,915」，則可能來自長卷拆分。本報告不強行調和這兩個口徑，而在表中並列呈現，並以本地去空白字符作為所有統計的單一標準。</p>
+<table>
+<caption>表 1　本地「歷代藏經補輯」基本規模</caption>
+<thead><tr><th>指標</th><th>數值</th></tr></thead>
+<tr><td>部類代碼</td><td>F、A、K、S、U、P、J、L、M、G、C</td></tr>
+<tr><td>本地檔數</td><td>478 檔</td></tr>
+<tr><td>總卷數</td><td>2,859 卷</td></tr>
+<tr><td>正文去空白字符</td><td>28,817,148</td></tr>
+<tr><td>catalog 位元組</td><td>87,434,491</td></tr>
+<tr><td>字符／位元組比</td><td>約 1:3.03</td></tr>
+<tr><td>平均每檔字符</td><td>60,287</td></tr>
+<tr><td>平均每卷字符</td><td>10,079</td></tr>
+<tr><td>官方清單總計</td><td>433 部、2,773 卷</td></tr>
+<tr><td>2023—2025 新增</td><td>48 部、142 卷</td></tr>
+</table>
+<h2 class="sec" id="sec4"><span class="num">第三章</span>文獻計量：十一藏的結構</h2>
+<h3>3.1 總量與官方清單對照</h3>
+<table>
+<caption>表 2　官方清單與本地實測對照</caption>
+<thead><tr><th>部類</th><th>藏名</th><th>官方部數</th><th>官方卷數</th><th>本地檔數</th><th>本地卷數</th><th>正文字符</th><th>佔比</th></tr></thead>
+<tr><td>F</td><td>房山石經</td><td>27</td><td>77</td><td>27</td><td>77</td><td>399,274</td><td>1.39%</td></tr>
+<tr><td>A</td><td>趙城金藏</td><td>9</td><td>80</td><td>12</td><td>80</td><td>747,974</td><td>2.60%</td></tr>
+<tr><td>K</td><td>高麗藏</td><td>9</td><td>143</td><td>10</td><td>143</td><td>737,922</td><td>2.56%</td></tr>
+<tr><td>S</td><td>宋藏遺珍</td><td>2</td><td>3</td><td>2</td><td>3</td><td>39,177</td><td>0.14%</td></tr>
+<tr><td>U</td><td>洪武南藏</td><td>2</td><td>21</td><td>3</td><td>21</td><td>112,801</td><td>0.39%</td></tr>
+<tr><td>P</td><td>永樂北藏</td><td>13</td><td>232</td><td>20</td><td>232</td><td>1,814,562</td><td>6.30%</td></tr>
+<tr><td>J</td><td>嘉興藏</td><td>285</td><td>1,659</td><td>287</td><td>1,659</td><td>17,237,115</td><td>59.82%</td></tr>
+<tr><td>L</td><td>乾隆藏</td><td>21</td><td>287</td><td>26</td><td>290</td><td>3,004,220</td><td>10.43%</td></tr>
+<tr><td>M</td><td>卍正藏</td><td>1</td><td>5</td><td>1</td><td>5</td><td>244,270</td><td>0.85%</td></tr>
+<tr><td>G</td><td>佛教大藏經</td><td>53</td><td>140</td><td>78</td><td>223</td><td>3,401,997</td><td>11.81%</td></tr>
+<tr><td>C</td><td>中華藏</td><td>11</td><td>126</td><td>12</td><td>126</td><td>1,077,836</td><td>3.74%</td></tr>
+<tr><td>合計</td><td>—</td><td>433</td><td>2,773</td><td>478</td><td>2,859</td><td>28,817,148</td><td>100%</td></tr>
+</table>
+<p>《嘉興藏》一藏獨佔近六成字符，這是由於它收錄大量明清禪師語錄，單部篇幅動輒數十卷。若把《嘉興藏》排除，其餘十藏合計僅 11,580,033 字符，約佔補輯的 40.18%，可見「補輯」的字符結構實際上由嘉興藏主導。</p>
+<h3>3.2 時代與譯著</h3>
+<table>
+<caption>表 3　撰述時代分布（依 catalog 譯著欄）</caption>
+<thead><tr><th>時代</th><th>檔數</th><th>卷數</th><th>正文字符</th><th>佔比</th></tr></thead>
+<tr><td>明</td><td>114</td><td>850</td><td>9,348,186</td><td>32.44%</td></tr>
+<tr><td>清</td><td>180</td><td>994</td><td>9,314,309</td><td>32.32%</td></tr>
+<tr><td>未題</td><td>81</td><td>271</td><td>3,294,024</td><td>11.43%</td></tr>
+<tr><td>唐</td><td>39</td><td>299</td><td>3,257,210</td><td>11.30%</td></tr>
+<tr><td>宋</td><td>43</td><td>328</td><td>2,329,400</td><td>8.08%</td></tr>
+<tr><td>元</td><td>18</td><td>114</td><td>1,268,000</td><td>4.40%</td></tr>
+<tr><td>東晉</td><td>1</td><td>1</td><td>5,001</td><td>0.02%</td></tr>
+<tr><td>日本</td><td>1</td><td>1</td><td>566</td><td>0.00%</td></tr>
+<tr><td>遼</td><td>1</td><td>1</td><td>452</td><td>0.00%</td></tr>
+</table>
+<p>明清兩代合計 64.76%，與《嘉興藏》的主導地位一致。唐、宋兩代合計 19.38%，主要來自《房山石經》《趙城金藏》《高麗藏》《永樂北藏》所收的早期譯典與註疏。未題撰者 11.43% 則多為石刻、目錄與殘卷，反映選輯中仍有相當比例的匿名材料。</p>
+<h3>3.3 文獻類型</h3>
+<table>
+<caption>表 4　文獻類型分布（依題名關鍵詞）</caption>
+<thead><tr><th>類型</th><th>檔數</th><th>卷數</th><th>正文字符</th><th>佔比</th></tr></thead>
+<tr><td>語錄／偈頌</td><td>223</td><td>1,399</td><td>13,220,799</td><td>45.88%</td></tr>
+<tr><td>其他（類書、綱要、目錄等）</td><td>123</td><td>755</td><td>7,687,569</td><td>26.68%</td></tr>
+<tr><td>註疏／義解</td><td>80</td><td>508</td><td>6,440,620</td><td>22.35%</td></tr>
+<tr><td>經咒</td><td>39</td><td>153</td><td>1,112,388</td><td>3.86%</td></tr>
+<tr><td>願文／儀軌</td><td>12</td><td>41</td><td>341,534</td><td>1.19%</td></tr>
+<tr><td>目錄</td><td>1</td><td>3</td><td>14,238</td><td>0.05%</td></tr>
+</table>
+<p>這個分布與大正藏、卍續藏形成鮮明對比。大正藏以經律論譯典為骨幹，卍續藏以中國撰述為主；歷代藏經補輯則以語錄為最大宗，其次是類書與註疏。這不是選書偏差，而是《嘉興藏》「續藏、又續藏」大量收入明清語錄的結果。</p>
+<h3>3.4 詞頻</h3>
+<table>
+<caption>表 5　核心詞頻（正文去空白）</caption>
+<thead><tr><th>詞</th><th>次數</th><th>詞</th><th>次數</th></tr></thead>
+<tr><td>佛</td><td>202,441</td><td>法</td><td>174,670</td></tr>
+<tr><td>心</td><td>119,079</td><td>經</td><td>60,744</td></tr>
+<tr><td>菩薩</td><td>53,540</td><td>禪</td><td>49,744</td></tr>
+<tr><td>語錄</td><td>5,420</td><td>疏</td><td>6,159</td></tr>
+<tr><td>陀羅尼</td><td>2,400</td><td>淨土</td><td>2,261</td></tr>
+<tr><td>鈔</td><td>1,561</td><td>唯識</td><td>1,027</td></tr>
+</table>
+<p>「禪」49,744 次遠高於「唯識」1,027 次，與語錄佔比 45.88% 互為表裡；「陀羅尼」2,400 次則反映《房山石經》《永樂北藏》中密咒文本的份量。相較之下，本系列《大藏經補編》詞頻以「禪」29,693 居首，但「華嚴」4,528、「婆羅」4,170 亦高；補輯的詞頻更集中於禪門與淨土，顯示兩部「補」書的選材邏輯並不相同。</p>
+<h2 class="sec" id="sec5"><span class="num">第四章</span>石刻、寫本與孤本：房山石經、趙城金藏、宋藏遺珍</h2>
+<p>這三藏共同構成補輯中的「稀有載體」層：一為石刻，一為金代刻藏，一為近代從金藏中輯出的孤本。它們的字符總量不大（合計 1,186,425，僅佔 4.12%），但版本史意義最為突出。</p>
+<h3>4.1 房山石經</h3>
+<p>房山石經始刻於隋大業年間（605 年），由靜琬發起，歷隋、唐、遼、金、元、明六朝，前後近千年；1956 年中國佛教協會進行發掘拓印，使藏在洞中一千三百餘年的石經重見於世。CBETA 本地收 27 檔、77 卷、399,274 字符，篇幅最大的兩部是《一切佛菩薩名集》（207,443）與《釋教最上乘秘密藏陀羅尼集》（139,137），合計佔房山石經字符的 87.0%。</p>
+<p>《金剛般若波羅蜜經（御注並序）》保存唐玄宗御注，其注文云：</p>
+<blockquote class="q">
+<p>不著人我不住福德</p>
+<span class="src">《金剛般若波羅蜜經（御注並序）》（CBETA, F03, no. 0100, p. 0333a04）</span>
+</blockquote>
+<p>《釋教最上乘秘密藏陀羅尼集》序文則自釋「陀羅尼」之義：</p>
+<blockquote class="q">
+<p>陁羅尼者，揔持之梵稱也</p>
+<span class="src">《釋教最上乘秘密藏陀羅尼集》（CBETA, F28, no. 1071, p. 0001a03）</span>
+</blockquote>
+<p>《一切佛菩薩名集》序文敘三寶出現：</p>
+<blockquote class="q">
+<p>三寶於是乎現</p>
+<span class="src">《一切佛菩薩名集》（CBETA, F28, no. 1072, p. 0251a04）</span>
+</blockquote>
+<p>這三段分別代表房山石經的三種文本類型：皇帝御注的經注、密教陀羅尼集的序釋、以及名字集成了義的序文。石刻文本保留了大量俗字與異體字，如「陁」「揔」等，正是本地 XML 需要逐字保留原形的理由。</p>
+<h3>4.2 趙城金藏</h3>
+<p>《趙城金藏》金代由潞州崔法珍斷臂募資發起，山西解州靜林山天寧寺刻造，歷時二十五年（1148—1173），以北宋《開寶藏》為底本。1933 年在山西趙城廣勝寺被發現，抗戰期間由八路軍搶救，1949 年後移交北平圖書館，成為《中華大藏經》主要底本之一。CBETA 本地收 12 檔、80 卷、747,974 字符。</p>
+<p>《天聖釋教總錄》是保存宋代經錄原貌的孤本材料，其舊入藏錄云：</p>
+<blockquote class="q">
+<p>《四諦經》一卷。三藏安世高譯</p>
+<span class="src">《天聖釋教總錄》（CBETA, A110, no. 1490, p. 0661b03–0661b04）</span>
+</blockquote>
+<p>《瑜伽師地論義演》則展示金藏所收唐代義學註疏的規模：</p>
+<blockquote class="q">
+<p>不生不滅假生滅而辯真</p>
+<span class="src">《瑜伽師地論義演(第1卷-第32卷)》（CBETA, A120, no. 1561, p. 0175b05）</span>
+</blockquote>
+<p>《大唐開元釋教廣品歷章》為另一種經錄文獻：</p>
+<blockquote class="q">
+<p>大唐開元釋教廣品歷章</p>
+<span class="src">《大唐開元釋教廣品歷章(第5卷-第20卷)》（CBETA, A098, no. 1267, p. 0059a04）</span>
+</blockquote>
+<p>以「四諦經一卷。三藏安世高譯」這樣短短一行而論，其史料價值不在文學，而在它保存了宋人入藏錄的著錄格式：經名、卷數、譯者三項具足。藍吉富《佛教史料學》所強調的目錄學價值，在此類材料中得到最直接的體現。</p>
+<h3>4.3 宋藏遺珍</h3>
+<p>《宋藏遺珍》是 1935 年前後由北京三時學會、上海影印宋版藏經會與北平圖書館從《趙城藏》中選印的孤本叢書，收錄其他宋版藏經所缺的珍本佛書。本地僅 2 檔、3 卷、39,177 字符，是補輯中最小的部類之一，但所收《上生經會古通今新抄》保存了唐代講經文的原貌：</p>
+<blockquote class="q">
+<p>千丈化身具德相好圓明居淨土中</p>
+<span class="src">《上生經會古通今新抄》（CBETA, S06, no. 0046, p. 4163a05–4163a06）</span>
+</blockquote>
+<p>敦煌寫卷與宋版藏經的差異，在這裡轉化為「同一講經文在不同刻藏系統中的存活問題」：《宋藏遺珍》不是新譯新撰，而是把即將散佚的刻本孤本重新納入流通。</p>
+<table>
+<caption>表 6　石刻、寫本與孤本三藏</caption>
+<thead><tr><th>部類</th><th>藏名</th><th>本地檔數</th><th>卷數</th><th>正文字符</th><th>最大單檔</th></tr></thead>
+<tr><td>F</td><td>房山石經</td><td>27</td><td>77</td><td>399,274</td><td>一切佛菩薩名集 207,443</td></tr>
+<tr><td>A</td><td>趙城金藏</td><td>12</td><td>80</td><td>747,974</td><td>瑜伽師地論義演 365,610</td></tr>
+<tr><td>S</td><td>宋藏遺珍</td><td>2</td><td>3</td><td>39,177</td><td>上生經會古通今新抄 32,883</td></tr>
+</table>
+<h2 class="sec" id="sec6"><span class="num">第五章</span>高麗藏與卍正藏：校勘與域外刻藏</h2>
+<p>《高麗大藏經》1236—1251 年再雕，以《開寶藏》為底本，並參校宋、遼、金諸本，向來被視為漢文大藏經中校勘精審的代表。本地收 10 檔、143 卷、737,922 字符，其中最重要的是《高麗國新雕大藏校正別錄》（194,392）與《新集藏經音義隨函錄》（合兩檔 401,331），兩者合計佔 80.8%。《校正別錄》詳細記錄宋本與高麗本的異文，其校勘語云：</p>
+<blockquote class="q">
+<p>此經宋本第十二幅已下有其三節之文</p>
+<span class="src">《高麗國新雕大藏校正別錄》（CBETA, K38, no. 1402, p. 0512a05–0512a06）</span>
+</blockquote>
+<p>《御製秘藏詮》為宋太宗趙炅所撰，本地題名云：</p>
+<blockquote class="q">
+<p>御製秘藏詮</p>
+<span class="src">《御製秘藏詮》（CBETA, K35, no. 1259, p. 0821a02）</span>
+</blockquote>
+<p>《大乘中觀釋論》卷首的聖教序則云：</p>
+<blockquote class="q">
+<p>大矣哉我佛之教也化導群迷闡揚宗性</p>
+<span class="src">《大乘中觀釋論(第10卷-第18卷)》（CBETA, K41, no. 1482, p. 0101c04–0101c05）</span>
+</blockquote>
+<p>《卍正藏》1902—1905 年刊於日本，本地僅 1 檔、5 卷、244,270 字符，即《大慧普覺禪師普說》。其問答體云：</p>
+<blockquote class="q">
+<p>摩竭令行傳萬古</p>
+<span class="src">《大慧普覺禪師普說》（CBETA, M59, no. 1540, p. 0789b05）</span>
+</blockquote>
+<p>高麗藏與卍正藏的對比饒有意義：前者以校勘精密著稱，成為《大正藏》底本；後者以日本刻藏的姿態保存中國禪門語錄。兩者同屬「域外刻藏」，但功能不同——高麗藏提供的是文本校正，卍正藏提供的是文本流傳。</p>
+<table>
+<caption>表 7　高麗藏與卍正藏</caption>
+<thead><tr><th>部類</th><th>藏名</th><th>本地檔數</th><th>卷數</th><th>正文字符</th><th>代表文本</th></tr></thead>
+<tr><td>K</td><td>高麗藏</td><td>10</td><td>143</td><td>737,922</td><td>高麗國新雕大藏校正別錄、新集藏經音義隨函錄</td></tr>
+<tr><td>M</td><td>卍正藏</td><td>1</td><td>5</td><td>244,270</td><td>大慧普覺禪師普說</td></tr>
+</table>
+<h2 class="sec" id="sec7"><span class="num">第六章</span>明代南北藏：洪武南藏與永樂北藏</h2>
+<p>《洪武南藏》編刊於 1372—1403 年，《永樂北藏》編刊於 1410—1440 年，兩者分別代表明代前期南北兩大官刻系統。本地《洪武南藏》3 檔、21 卷、112,801 字符，《永樂北藏》20 檔、232 卷、1,814,562 字符；後者字符量約為前者的 16 倍，反映 CBETA 對北藏的選錄遠較南藏完整。</p>
+<p>《大乘百法明門論疏》序文描述法相分歧：</p>
+<blockquote class="q">
+<p>法乖一味。水乳兩和</p>
+<span class="src">《大乘百法明門論疏》（CBETA, U205, no. 1368, p. 0231b07–0231b08）</span>
+</blockquote>
+<p>《宗門統要正續集》序文以拈花立宗：</p>
+<blockquote class="q">
+<p>靈鷲拈花之旨獨付飲光</p>
+<span class="src">《宗門統要續集(第1卷-第12卷)》（CBETA, P154, no. 1519, p. 0463a03）</span>
+</blockquote>
+<p>《大明三藏法數》則展示北藏的類書化義學：</p>
+<blockquote class="q">
+<p>謂人一念心起若善若惡雖未形現天神已自知之</p>
+<span class="src">《大明三藏法數(第14卷-第35卷)》（CBETA, P182, no. 1615, p. 0001a03–0001a04）</span>
+</blockquote>
+<p>《大佛頂萬行首楞嚴經會解》序文稱：</p>
+<blockquote class="q">
+<p>首楞嚴經者諸佛之慧命眾生之達道教網之宏綱禪門之要關也</p>
+<span class="src">《大佛頂萬行首楞嚴經會解》（CBETA, P185, no. 1618, p. 0163a03–0163a04）</span>
+</blockquote>
+<p>永樂北藏本地最大的三部——《大明三藏法數》《諸佛世尊如來菩薩尊者名稱歌曲》《諸佛世尊如來菩薩尊者神僧名經》——皆為明成祖朱棣敕編或御製，合計約 747,000 字符，佔北藏的 41.2%。這說明本地所選北藏偏重「御製類書與稱名經典」，而非一般經律論譯本。</p>
+<table>
+<caption>表 8　明代南北藏</caption>
+<thead><tr><th>部類</th><th>藏名</th><th>本地檔數</th><th>卷數</th><th>正文字符</th><th>選錄特點</th></tr></thead>
+<tr><td>U</td><td>洪武南藏</td><td>3</td><td>21</td><td>112,801</td><td>華嚴疏科、百法論疏</td></tr>
+<tr><td>P</td><td>永樂北藏</td><td>20</td><td>232</td><td>1,814,562</td><td>御製類書、稱名歌曲、楞嚴會解、宗門統要</td></tr>
+</table>
+<h2 class="sec" id="sec8"><span class="num">第七章</span>嘉興藏：方冊藏與明清語錄的總庫</h2>
+<p>《嘉興藏》又稱《徑山藏》《方冊藏》《楞嚴寺藏》，萬曆年間由紫柏真可、密藏道開等倡刻，1589 年在山西五臺山妙德庵開雕，後南遷杭州徑山寂照庵、化城寺，明末清初在嘉興楞嚴寺續刊流通，工程延續至清康熙末年。它放棄傳統梵夾裝而採方冊裝，便於流通；其續藏、又續藏大量收錄中國僧人著述，尤其是明清語錄。</p>
+<p>本地《嘉興藏》287 檔、1,659 卷、17,237,115 字符，是補輯的絕對主體。最大單檔《天界覺浪盛禪師全錄》424,128 字符，其次《靈峰蕅益大師宗論》338,387、《百癡禪師語錄》309,647、《雲棲法彙》297,300、《蔗菴範禪師語錄》281,379、《石門文字禪》279,976。</p>
+<p>《靈峰蕅益大師宗論》自傳云：</p>
+<blockquote class="q">
+<p>先大師生平，不曾乞緇素一字</p>
+<span class="src">《靈峰蕅益大師宗論》（CBETA, J36, no. B348, p. 0253a02）</span>
+</blockquote>
+<p>《閱藏知津》記《老女人經》云：</p>
+<blockquote class="q">
+<p>佛答，來無所從，去無所至，兼說緣生眾喻</p>
+<span class="src">《閱藏知津(第6卷-第44卷)》（CBETA, J32, no. B271, p. 0001a08）</span>
+</blockquote>
+<p>《天界覺浪盛禪師全錄》序文云：</p>
+<blockquote class="q">
+<p>佛以大權示現，法華顯實，末後惟拈一花東渡</p>
+<span class="src">《天界覺浪盛禪師全錄》（CBETA, J34, no. B311, p. 0587a02）</span>
+</blockquote>
+<p>《大藏一覽》則代表嘉興藏中的類書系統：</p>
+<blockquote class="q">
+<p>大藏一覽</p>
+<span class="src">《大藏一覽》（CBETA, J21, no. B109, p. 0443a01）</span>
+</blockquote>
+<p>這四段分別對應嘉興藏的四種面相：高僧自傳的史料性、經錄解題的目錄學、禪門語錄的機鋒、以及類書的集成性。若無嘉興藏，補輯的語錄佔比將由 45.88% 大幅下降，整個「歷代藏經」的結構也將從明清語錄主導轉回譯典主導。</p>
+<table>
+<caption>表 9　嘉興藏代表文本（按正文字符）</caption>
+<thead><tr><th>經號</th><th>書名</th><th>正文字符</th><th>卷數</th></tr></thead>
+<tr><td>J34nB311</td><td>天界覺浪盛禪師全錄</td><td>424,128</td><td>33</td></tr>
+<tr><td>J36nB348</td><td>靈峰蕅益大師宗論</td><td>338,387</td><td>10</td></tr>
+<tr><td>J28nB202</td><td>百癡禪師語錄</td><td>309,647</td><td>30</td></tr>
+<tr><td>J33nB277</td><td>雲棲法彙（選錄）</td><td>297,300</td><td>14</td></tr>
+<tr><td>J36nB369</td><td>蔗菴範禪師語錄</td><td>281,379</td><td>30</td></tr>
+<tr><td>J23nB135</td><td>石門文字禪</td><td>279,976</td><td>30</td></tr>
+<tr><td>J21nB109</td><td>大藏一覽</td><td>252,197</td><td>10</td></tr>
+<tr><td>J32nB271</td><td>閱藏知津</td><td>247,617</td><td>39</td></tr>
+</table>
+<h2 class="sec" id="sec9"><span class="num">第八章</span>乾隆藏與佛教大藏經：官刻與近代集成</h2>
+<p>《乾隆大藏經》始刻於雍正十一年（1733），完成於乾隆三年（1738），又名《清藏》《龍藏》，以明《北藏》為底本增減而成，是現存唯一的清代官刻大藏經版。本地收 26 檔、290 卷、3,004,220 字符，其中《大方廣佛華嚴經疏鈔會本》分四檔、合 1,225,606 字符，《妙法蓮華經玄義釋籤》366,850，兩者即佔乾隆藏的 53.0%。</p>
+<p>《妙法蓮華經玄義釋籤》論四悉檀云：</p>
+<blockquote class="q">
+<p>夫四悉檀獨有如來究竟具得微妙能用</p>
+<span class="src">《妙法蓮華經玄義釋籤(第4卷-第40卷)》（CBETA, L116, no. 1490, p. 0001a09）</span>
+</blockquote>
+<p>《御錄經海一滴》序文云：</p>
+<blockquote class="q">
+<p>普說三藏十二分文字至為浩瀚</p>
+<span class="src">《御錄經海一滴》（CBETA, L164, no. 1669, p. 0327a03–0327a04）</span>
+</blockquote>
+<p>《大方廣佛華嚴經疏鈔會本》卷首題名云：</p>
+<blockquote class="q">
+<p>大方廣佛華嚴經疏鈔會本</p>
+<span class="src">《大方廣佛華嚴經疏鈔會本(第51卷-第80卷)》（CBETA, L133, no. 1557, p. 0016b01）</span>
+</blockquote>
+<p>《佛教大藏經》1977—1983 年在臺灣編集，以《頻伽藏》《普慧藏》為底本，是一部近代新編的漢文大藏經。本地收 78 檔、223 卷、3,401,997 字符，數量與字符均超過乾隆藏。其最大單檔《楞嚴經妙心疏》408,847 字符，自序云：</p>
+<blockquote class="q">
+<p>為欲令眾生識得自己本來面目而已</p>
+<span class="src">《楞嚴經妙心疏》（CBETA, G121, no. 2316, p. 0107a02）</span>
+</blockquote>
+<p>《六祖大師法寶壇經箋註》序文敘法脈：</p>
+<blockquote class="q">
+<p>以其法傳慧可。可傳僧璨。璨傳道信。信傳弘忍。忍傳慧能</p>
+<span class="src">《六祖大師法寶壇經箋註》（CBETA, G155, no. 2590, p. 0141a06）</span>
+</blockquote>
+<p>《大乘止觀述記》卷首題名云：</p>
+<blockquote class="q">
+<p>大乘止觀述記</p>
+<span class="src">《大乘止觀述記》（CBETA, G104, no. 2285, p. 0589a01）</span>
+</blockquote>
+<p>乾隆藏與佛教大藏經的對比，是「古代官刻」與「近代新編」的對比：前者以北藏為底本，追求正統與完整；後者以頻伽、普慧為底本，並大量收入民國佛學著述（如守培、諦閑、丁福保、李翊灼），因此本地《佛教大藏經》中「民國」標題頻繁出現，與補輯其餘各藏的古代氣息明顯不同。</p>
+<table>
+<caption>表 10　乾隆藏與佛教大藏經</caption>
+<thead><tr><th>部類</th><th>藏名</th><th>本地檔數</th><th>卷數</th><th>正文字符</th><th>最大單檔</th></tr></thead>
+<tr><td>L</td><td>乾隆藏</td><td>26</td><td>290</td><td>3,004,220</td><td>妙法蓮華經玄義釋籤 366,850</td></tr>
+<tr><td>G</td><td>佛教大藏經</td><td>78</td><td>223</td><td>3,401,997</td><td>楞嚴經妙心疏 408,847</td></tr>
+</table>
+<h2 class="sec" id="sec10"><span class="num">第九章</span>中華藏與跨域對讀</h2>
+<p>《中華大藏經》1984—1997 年編集，以《趙城金藏》為主要底本，本地收 12 檔、126 卷、1,077,836 字符。最大單檔為《古尊宿語錄》414,368 字符，其次《禪宗頌古聯珠通集》255,387、《一切經音義》158,799。</p>
+<p>《古尊宿語錄》卷首敘懷讓禪師出家因緣：</p>
+<blockquote class="q">
+<p>夫出家者為無為法</p>
+<span class="src">《古尊宿語錄》（CBETA, C077, no. 1710, p. 0615a18）</span>
+</blockquote>
+<p>《大藏經綱目指要錄》敘《大般若經》云：</p>
+<blockquote class="q">
+<p>然此經諸佛之智母。菩薩之慧父</p>
+<span class="src">《大藏經綱目指要錄》（CBETA, C056, no. 1159, p. 0116a06–0116a07）</span>
+</blockquote>
+<p>《禪宗頌古聯珠通集》卷首題名云：</p>
+<blockquote class="q">
+<p>禪宗頌古聯珠通集</p>
+<span class="src">《禪宗頌古聯珠通集》（CBETA, C078, no. 1720, p. 0622b24）</span>
+</blockquote>
+<p>《古尊宿語錄》在本地至少有三個版本系統可互校：D 部類《國家圖書館善本佛典》D48n8939（宋咸淳三年刊本，360,406 字符）、X 部類《卍新纂續藏經》所收本、以及 C 部類《中華藏》C077n1710（414,368 字符）。三本字符差異達五萬以上，正是藍書「版本優劣直接影響史料可靠性」的絕佳檢驗場。</p>
+<table>
+<caption>表 11　中華藏代表文本</caption>
+<thead><tr><th>經號</th><th>書名</th><th>正文字符</th><th>卷數</th><th>版本／撰者</th></tr></thead>
+<tr><td>C077n1710</td><td>古尊宿語錄</td><td>414,368</td><td>48</td><td>宋 頤藏主集、明 淨戒重校</td></tr>
+<tr><td>C078n1720</td><td>禪宗頌古聯珠通集</td><td>255,387</td><td>21</td><td>宋 法應集、元 普會續集</td></tr>
+<tr><td>C056n1163</td><td>一切經音義（第1卷-第15卷）</td><td>158,799</td><td>15</td><td>唐 玄應撰</td></tr>
+<tr><td>C057n1163</td><td>一切經音義（第16卷-第25卷）</td><td>99,045</td><td>10</td><td>唐 玄應撰</td></tr>
+<tr><td>C097n1821</td><td>楞伽經纂</td><td>52,315</td><td>4</td><td>宋 楊彥國詮註</td></tr>
+<tr><td>C056n1159</td><td>大藏經綱目指要錄</td><td>35,243</td><td>8</td><td>宋 惟白集</td></tr>
+</table>
+<h2 class="sec" id="sec11"><span class="num">第十章</span>與《佛教史料學》及本系列的對讀</h2>
+<h3>10.1 藍書的版本命題與本地實測</h3>
+<p>藍吉富《佛教史料學》第一章第一節云：</p>
+<blockquote class="q">
+<p>大藏經又稱一切經，是古代中國人所編輯的大型佛教叢書，也是佛教研究者最應重視的史料集</p>
+<span class="src">藍吉富《佛教史料學》，第一章第一節，段 16</span>
+</blockquote>
+<p>本地補輯正是這一定義的實物化：十一藏各有一套編集年代、底本來源與流傳地域，卻共同構成漢文佛教的史料總庫。藍書第六章第二節又云：</p>
+<blockquote class="q">
+<p>版本的優劣，直接影響到其中所含史料的可靠性</p>
+<span class="src">藍吉富《佛教史料學》，第六章第二節，段 1669</span>
+</blockquote>
+<p>這句話在補輯中尤其真實。房山石經的拓本、趙城金藏的金刻、嘉興藏的方冊木刻、乾隆藏的官刻，並非同一層次的「文本」：它們的異體字、缺字、版式與題記，都直接影響我們對文句的判斷。</p>
+<h3>10.2 高麗藏與《大正藏》底本</h3>
+<p>藍書第一章第二節指出：</p>
+<blockquote class="q">
+<p>《大正藏》正編大體以《高麗藏》爲底本，並依宋、元、明大藏經、隨唐寫經、天平寫經等多種古本進行校勘</p>
+<span class="src">藍吉富《佛教史料學》，第一章第二節，段 116</span>
+</blockquote>
+<p>本地《高麗國新雕大藏校正別錄》逐卷記錄宋本與麗本的異文，正可視為這一句的實證。大正藏報告實測 T 部類 2,459 部、86,539,913 字符；補輯中的高麗藏僅 10 檔、737,922 字符，但後者是前者的底本之一。字符量與文本權威並不成正比，這是文獻計量必須配合版本學的原因。</p>
+<h3>10.3 互補關係與系列定位</h3>
+<p>藍書第一章第一節又云：</p>
+<blockquote class="q">
+<p>其中，《卍續藏》入藏佛典之爲《大正藏》所未收的，爲數最多</p>
+<span class="src">藍吉富《佛教史料學》，第一章第一節，段 54</span>
+</blockquote>
+<p>大正藏與卍續藏構成了漢文佛典的兩大骨幹；補輯的角色則是補足「藏經之外的藏經」——石刻、金藏、高麗校勘、明代南北藏、方冊語錄、清代官刻與近代新編。若說大正藏是地基、卍續藏是中國撰述總庫，則補輯是版本史上各個斷面的標本櫃。</p>
+<table>
+<caption>表 12　《佛教史料學》命題與本地實測對讀</caption>
+<thead><tr><th>藍書命題</th><th>本地對應</th><th>對讀結論</th></tr></thead>
+<tr><td>大藏經是大型佛教叢書與史料集</td><td>十一藏 478 檔、2,859 卷、2,882 萬字符</td><td>定義獲得可計量的對應物</td></tr>
+<tr><td>版本優劣影響史料可靠性</td><td>石經拓本、金藏孤本、方冊木刻、官刻並存</td><td>版本差異可直接查核</td></tr>
+<tr><td>《大正藏》以《高麗藏》為底本</td><td>高麗藏《校正別錄》記錄宋麗異文</td><td>底本命題有本地文本佐證</td></tr>
+<tr><td>《卍續藏》補大正未收最多</td><td>補輯十一藏皆在大正、卍續之外另成系統</td><td>形成「兩大骨幹＋版本標本」結構</td></tr>
+</table>
+<table>
+<caption>表 13　與本系列部類的字符規模對比</caption>
+<thead><tr><th>部類</th><th>正文字符</th><th>編集邏輯</th><th>相對補輯</th></tr></thead>
+<tr><td>大正藏（T）</td><td>86,539,913</td><td>近代通行藏經</td><td>300%</td></tr>
+<tr><td>卍續藏（X）</td><td>84,154,247</td><td>中國撰述補充</td><td>292%</td></tr>
+<tr><td>大藏經補編（B）</td><td>20,391,441</td><td>補藏之未收</td><td>71%</td></tr>
+<tr><td>藏外佛教文獻（ZW）</td><td>2,153,640</td><td>新整理藏外文獻</td><td>7%</td></tr>
+<tr><td>漢譯南傳大藏經（N）</td><td>8,714,297</td><td>異語系全藏漢譯</td><td>30%</td></tr>
+<tr><td>國家圖書館善本佛典（D）</td><td>4,119,575</td><td>版本稀有性選編</td><td>14%</td></tr>
+<tr><td>歷代藏經補輯（F/A/K/S/U/P/J/L/M/G/C）</td><td>28,817,148</td><td>歷代藏經選輯</td><td>100%</td></tr>
+</table>
+<p>補輯的 2,882 萬字符，約當大正藏的三分之一、卍續藏的34%，但高於《大藏經補編》的 2,039 萬字符。這使它在本地語料中位居第三大集合，僅次於兩大骨幹藏經。</p>
+<h2 class="sec" id="sec12"><span class="num">第十一章</span>方法論意義與局限</h2>
+<p><b>方法論意義。</b> 其一，補輯示範了如何把「藏經版本」轉化為可計量的語料：十一種來源、十一套編集邏輯，被統一為同一 catalog 結構與同一 &lt;lb&gt; 定位體系，使跨藏比較成為可行。其二，它補足了本系列的地圖：大正藏、卍續藏是兩大骨幹，B、ZW 是藏外與補編，D 是善本選編，N 是異語系漢譯，而補輯則是歷代漢文藏經的版本標本。其三，嘉興藏一藏獨佔六成字符，提醒我們「全集式比例尺」可能遮蓋內部結構；文獻計量必須同時給出總量與分部佔比。</p>
+<p><b>局限。</b> 其一，本地 478 檔是 CBETA 選錄，不是十一藏的完整紙本；官方 433 部與 2023—2025 年新增 48 部的差距，說明補輯仍在增修，任何統計都是特定時間點的快照。其二，去空白字符口徑包含標點與符號，與官方「字數」不同，不宜直接換算或與紙本字數比較。其三，石經、寫本與木刻本保留大量俗字、異體與缺字，引文核驗必須依賴 XML 原始字形；本報告已對「陁」「揔」「辯」等字保留原形，不作現代化改寫。其四，第十章對讀以《佛教史料學》（1996）為參照，其對數位化與版本學的論述已有更新，對讀僅限於方法論層次。</p>
+<h2 class="sec" id="sec13"><span class="num">附錄一</span>三十二段引文逐字核驗索引</h2>
+<table>
+<caption>表 14　引文核驗結果</caption>
+<thead><tr><th>項目</th><th>數值</th></tr></thead>
+<tr><td>CBETA 引文</td><td>28 段（十一部類 XML &lt;lb&gt; 頁欄行）</td></tr>
+<tr><td>藍書對讀引文</td><td>4 段（章節＋段落序號）</td></tr>
+<tr><td>引文總數</td><td>32 段</td></tr>
+<tr><td>逐字命中</td><td>32 段（bad 0）</td></tr>
+<tr><td>定位格式</td><td>冊、經號、頁欄行（如 J36, no. B348, p. 0253a02）</td></tr>
+<tr><td>說明</td><td>兩套定位體系各自核驗，不相混用</td></tr>
+</table>
+<table>
+<caption>CBETA 引文一覽</caption>
+<thead><tr><th>標記</th><th>經號</th><th>頁欄行</th><th>標記</th><th>經號</th><th>頁欄行</th></tr></thead>
+<tr><td>石-1</td><td>F03n0100</td><td>0333a04</td><td>石-2</td><td>F28n1071</td><td>0001a03</td></tr>
+<tr><td>石-3</td><td>F28n1072</td><td>0251a04</td><td>金-1</td><td>A110n1490</td><td>0661b03–04</td></tr>
+<tr><td>金-2</td><td>A120n1561</td><td>0175b05</td><td>金-3</td><td>A098n1267</td><td>0059a04</td></tr>
+<tr><td>麗-1</td><td>K38n1402</td><td>0512a05–06</td><td>麗-2</td><td>K35n1259</td><td>0821a02</td></tr>
+<tr><td>麗-3</td><td>K41n1482</td><td>0101c04–05</td><td>遺-1</td><td>S06n0046</td><td>4163a05–06</td></tr>
+<tr><td>南-1</td><td>U205n1368</td><td>0231b07–08</td><td>北-1</td><td>P154n1519</td><td>0463a03</td></tr>
+<tr><td>北-2</td><td>P182n1615</td><td>0001a03–04</td><td>北-3</td><td>P185n1618</td><td>0163a03–04</td></tr>
+<tr><td>興-1</td><td>J36nB348</td><td>0253a02</td><td>興-2</td><td>J32nB271</td><td>0001a08</td></tr>
+<tr><td>興-3</td><td>J34nB311</td><td>0587a02</td><td>興-4</td><td>J21nB109</td><td>0443a01</td></tr>
+<tr><td>乾-1</td><td>L116n1490</td><td>0001a09</td><td>乾-2</td><td>L164n1669</td><td>0327a03–04</td></tr>
+<tr><td>乾-3</td><td>L133n1557</td><td>0016b01</td><td>正-1</td><td>M59n1540</td><td>0789b05</td></tr>
+<tr><td>佛-1</td><td>G121n2316</td><td>0107a02</td><td>佛-2</td><td>G155n2590</td><td>0141a06</td></tr>
+<tr><td>佛-3</td><td>G104n2285</td><td>0589a01</td><td>中-1</td><td>C077n1710</td><td>0615a18</td></tr>
+<tr><td>中-2</td><td>C056n1159</td><td>0116a06–07</td><td>中-3</td><td>C078n1720</td><td>0622b24</td></tr>
+</table>
+<table>
+<caption>藍書對讀引文一覽</caption>
+<thead><tr><th>標記</th><th>章節</th><th>段落序號</th></tr></thead>
+<tr><td>藍-1</td><td>第一章 大藏經／第一節 漢文大藏經／一、內容</td><td>16</td></tr>
+<tr><td>藍-2</td><td>第六章 佛教史料的其他問題／第二節 版本</td><td>1669</td></tr>
+<tr><td>藍-3</td><td>第一章 大藏經／第二節《大正藏》／三、特色及優缺點</td><td>116</td></tr>
+<tr><td>藍-4</td><td>第一章 大藏經／第一節 漢文大藏經／三、史料學意義</td><td>54</td></tr>
+</table>
+<h2 class="sec" id="sec14"><span class="num">附錄二</span>統計口徑與核心數據</h2>
+<table>
+<caption>表 15　核心數據與口徑對照</caption>
+<thead><tr><th>指標</th><th>數值</th><th>說明</th></tr></thead>
+<tr><td>部類</td><td>11 種</td><td>F、A、K、S、U、P、J、L、M、G、C</td></tr>
+<tr><td>本地檔數</td><td>478</td><td>每檔一 txt</td></tr>
+<tr><td>總卷數</td><td>2,859</td><td>catalog 卷數合計</td></tr>
+<tr><td>正文去空白字符</td><td>28,817,148</td><td>本報告統計口徑</td></tr>
+<tr><td>catalog 位元組</td><td>87,434,491</td><td>原始檔案大小，含檔頭與 UTF-8 編碼</td></tr>
+<tr><td>字符／位元組比</td><td>1:3.03</td><td>去空白字符對 catalog 位元組</td></tr>
+<tr><td>官方清單</td><td>433 部、2,773 卷</td><td>CBETA「所收各藏典籍數量列表」</td></tr>
+<tr><td>2023—2025 新增</td><td>48 部、142 卷</td><td>官方歷年成果統計表</td></tr>
+<tr><td>最大部類</td><td>嘉興藏 59.82%</td><td>17,237,115 字符</td></tr>
+<tr><td>最大時代</td><td>明 32.44%</td><td>清 32.32% 緊隨其後</td></tr>
+<tr><td>最大類型</td><td>語錄／偈頌 45.88%</td><td>13,220,799 字符</td></tr>
+<tr><td>最高頻詞</td><td>佛 202,441 次</td><td>法 174,670 次居次</td></tr>
+<tr><td>最大單檔</td><td>天界覺浪盛禪師全錄 424,128</td><td>J34nB311</td></tr>
+<tr><td>引文核驗</td><td>28 段 CBETA＋4 段藍書</td><td>全部命中（bad 0）</td></tr>
+</table>
+<p>本報告以本地 CBETA 十一部類為第一手語料，統計均為正文去空白字符口徑。CBETA 引文依 XML &lt;lb&gt; 行號逐字核驗，給出冊、經號與頁欄行；藍書引文依章節與段落序號定位。研究記錄見 2026-12-18 工作日誌。</p>
+<h2 class="sec" id="yili"><span class="num">義理深讀</span>義理深度解讀：刻藏運動與義理的物質化</h2>
+<h3>一、刻藏：把義理鑿進石頭與紙張</h3>
+<p>《歷代藏經補輯》所涵蓋的十一部類，從房山石經到《嘉興藏》，見證了中國佛教史上長達千年的「刻藏運動」。從義理學角度看，刻藏不是單純的文獻保存行為，而是「義理的物質化」——把無形的教義轉化為有形的石刻與紙本，使之獲得對抗時間的耐久性。房山石經的刻造者 想必 相信，石頭可以讓佛法在「末法時代」繼續存在。這種「以物質承載義理」的信念，本身就是一個重要的義理命題：義理需要載體，載體的選擇影響義理的命運。</p>
+<h3>二、官刻與義理正統的建構</h3>
+<p>《洪武南藏》《永樂北藏》《乾隆藏》等官刻大藏經，體現了政治權力對義理正統的建構。官方刻藏不只是宗教行為，更是文化政策的組成部分——通過選定哪些經典入藏、哪些排除在外，政權實際上參與了義理的篩選與定型。這種「權力與義理」的互動，在中國佛教史上始終存在。《歷代藏經補輯》把這些官刻與民間刻藏並列，使我們得以對比「官方認可的義理」與「民間流傳的義理」之間的張力。</p>
+<h3>三、《嘉興藏》與語錄的義理普及</h3>
+<p>《嘉興藏》作為「方冊藏」，其最大特色是收錄大量明清語錄。從義理角度看，這標誌著佛教義理的一次重大轉向：從「經典的義理」轉向「祖師的義理」。語錄記錄的是禪師在日常生活中的機鋒與開示，其語言是白話的、即興的、情境化的。這種義理型態不同於漢譯佛經的嚴整翻譯文體，它更接近「活的義理」——在具體的師徒互動中，義理不是被陳述，而是被觸發。《嘉興藏》保存的這些語錄，使我們得以看見中國佛教義理最鮮活的一面。</p>
+<h3>四、校勘與義理的回歸</h3>
+<p>《高麗藏》《金藏》等域外或早期刻藏，其義理價值在於「校勘」——通過比對不同版本，回到更接近原典的義理。《歷代藏經補輯》把這些版本與漢地後期刻藏並置，提供了義理「溯源」的可能。義理的歷史不是直線進步，而是不斷地「回歸」與「重新理解」。每一次校勘，都是一次對義理源頭的再出發。</p>
+<h2 class="sec" id="sec15">結語</h2>
+<p>《歷代藏經補輯》在本地 CBETA 語料中不是一部藏經，而是一座由十一種藏經組成的版本博物館：隋代靜琬刻下的石經、金代崔法珍募刻的孤本、高麗守其校勘的別錄、明成祖御製的類書、紫柏與密藏道開倡刻的方冊語錄、乾隆官刻的龍藏、臺灣近代新編的佛教大藏經，以及以金藏為底本的中華藏，都被並置在同一個數位平臺上。</p>
+<p>它以 2,882 萬字符成為本地第三大語料集合，僅次於大正藏與卍續藏；但它最重要的貢獻不在字符量，而在於把「版本」變成可查核的結構：每一檔都有冊次、經號、頁欄行與來源描述，每一藏都有可追溯的編集年代與底本。若說大正藏回答「漢傳佛教有什麼書」，卍續藏回答「中國撰述有什麼書」，則歷代藏經補輯回答的是「這些書以什麼版本、什麼載體、什麼時間流傳到我們手中」。這正是佛教史料學最需要的基礎設施。</p>
+<div class="footer"><p>本報告以本地 CBETA 十一部類為第一手語料，統計均為正文去空白字符口徑。CBETA 引文依 XML &lt;lb&gt; 標準頁欄行核驗，藍書引文依章節與段落序號核驗，兩套定位各自獨立。研究記錄見 2026-12-18 工作日誌。</p></div>
+</main></div></body></html>

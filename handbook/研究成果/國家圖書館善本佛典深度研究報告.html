@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國家圖書館善本佛典深度研究報告</title><style>
+:root{
+  --ink:#1e1b16;
+  --ink-soft:#4a443a;
+  --ink-mute:#7a7264;
+  --paper:#faf7f1;
+  --paper-2:#f3eee4;
+  --line:#e0d8c8;
+  --accent:#7b2d26;
+  --accent-2:#1f4e5a;
+  --gold:#a8823c;
+  --card:#fffdf8;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","PingFang TC",serif;
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px 96px;}
+header.cover{
+  background:linear-gradient(150deg,#f9f3e7 0%,#f3e7d2 55%,#ebd9bd 100%);
+  color:#3a2c22;
+  padding:72px 28px 60px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #ddc9a8;
+}
+header.cover::after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);
+}
+.cover-inner{max-width:920px;margin:0 auto;position:relative;z-index:1;}
+.cover .kicker{
+  letter-spacing:.32em;font-size:13px;color:#8a6a35;font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  margin-bottom:22px;
+}
+.cover h1{
+  font-size:46px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:.04em;
+}
+.cover .sub{font-size:19px;color:#6b5944;line-height:1.8;margin:0 0 34px;max-width:720px;}
+.cover .meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:#7a6851;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  border-top:1px solid #ddc9a8;padding-top:20px;
+}
+.cover .meta b{color:#7b2d26;font-weight:600;}
+main{padding-top:44px;}
+.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;margin-bottom:52px;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.toc h2{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;border:0;padding:0;font-family:"PingFang TC",sans-serif;}
+.toc ol{columns:2;column-gap:44px;margin:0;padding-left:20px;font-size:15.5px;line-height:2.05;}
+.toc-t{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;font-family:"PingFang TC",sans-serif;}
+.toc a{display:block;color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted transparent;font-size:15.5px;line-height:2.05;padding:1px 0;}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent);}
+@media(max-width:680px){.toc ol{columns:1;}}
+h2.sec{
+  font-size:29px;line-height:1.4;margin:64px 0 8px;padding-bottom:12px;border-bottom:2px solid var(--ink);
+  display:flex;align-items:baseline;gap:14px;
+}
+h2.sec .num{
+  font-family:"PingFang TC",sans-serif;font-size:13px;letter-spacing:.12em;color:var(--paper);
+  background:var(--accent);padding:3px 9px;border-radius:3px;transform:translateY(-4px);white-space:nowrap;
+}
+h3{font-size:21px;margin:40px 0 10px;line-height:1.5;color:var(--ink);}
+h3::before{content:"◆";color:var(--gold);font-size:12px;margin-right:9px;vertical-align:2px;}
+h4{font-size:17.5px;margin:26px 0 6px;color:var(--accent-2);}
+p{margin:0 0 16px;text-align:justify;}
+.lead{font-size:18.5px;color:var(--ink-soft);}
+.abstract{
+  background:var(--card);border-left:4px solid var(--accent);padding:26px 30px;margin:0 0 30px;border-radius:0 8px 8px 0;
+  font-size:16.5px;line-height:2.0;color:var(--ink-soft);
+}
+.abstract b{color:var(--ink);}
+blockquote.q{
+  margin:26px 0;padding:18px 24px 16px;background:#fffdf8;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;font-size:16.5px;line-height:2.0;
+}
+blockquote.q p{margin:0 0 8px;}
+blockquote.q .src{display:block;font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.7;margin-top:8px;}
+blockquote.q .src::before{content:"— ";}
+table{width:100%;border-collapse:collapse;margin:22px 0 10px;font-size:14.5px;line-height:1.75;background:var(--card);}
+caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--ink-mute);padding-bottom:8px;font-family:"PingFang TC",sans-serif;letter-spacing:.03em;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--paper-2);font-weight:700;font-size:13.5px;color:var(--ink-soft);white-space:nowrap;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:"PingFang TC",sans-serif;font-size:13px;}
+tr.total td{font-weight:700;background:var(--paper-2);}
+.tbl-note{font-size:13px;color:var(--ink-mute);margin:4px 0 22px;line-height:1.8;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 26px;}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0 26px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;line-height:1.8;
+}
+.card .tag{
+  display:inline-block;font-family:"PingFang TC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#fff;background:var(--accent-2);padding:2px 8px;border-radius:3px;margin-bottom:8px;
+}
+.card .tag.red{background:var(--accent);}
+.card .tag.gold{background:var(--gold);}
+.card h5{margin:0 0 6px;font-size:16.5px;}
+.card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
+@media(max-width:680px){.grid3,.grid2{grid-template-columns:1fr;}}
+ul.clean{padding-left:22px;margin:8px 0 18px;}
+ul.clean li{margin-bottom:8px;text-align:justify;}
+ol.steps{padding-left:22px;margin:8px 0 18px;}
+ol.steps li{margin-bottom:10px;text-align:justify;}
+.kv{display:flex;gap:10px;margin:4px 0;font-size:15px;}
+.kv b{min-width:84px;color:var(--accent);}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px;}
+.pill{font-family:"PingFang TC",sans-serif;font-size:13px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:3px 13px;color:var(--ink-soft);}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0 8px;}
+.flow .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;}
+.flow .box h5{margin:0 0 4px;font-size:16px;color:var(--accent);}
+.flow .box .sub{font-size:12.5px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;letter-spacing:.06em;margin-bottom:6px;}
+.flow .box p{font-size:14px;margin:0;color:var(--ink-soft);}
+.flow-note{font-size:13px;color:var(--ink-mute);text-align:center;margin:4px 0 22px;}
+hr.soft{border:0;border-top:1px solid var(--line);margin:44px 0;}
+.footer{
+  margin-top:70px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.9;
+}
+a{color:var(--accent-2);}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--paper-2);padding:1px 5px;border-radius:3px;}
+pre{background:#221d17;color:#eee5d3;padding:16px 18px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.8;}
+pre code{background:transparent;padding:0;color:inherit;}
+.small{font-size:14px;color:var(--ink-mute);}
+@media print{
+  header.cover{background:#f3e7d2 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff;}
+  .toc{display:none;}
+  h2.sec{page-break-after:avoid;}
+  blockquote.q,table,.card{page-break-inside:avoid;}
+}
+
+.back{
+  display:inline-block;margin-bottom:20px;padding:5px 12px;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;font-size:13px;
+  color:var(--accent);text-decoration:none;
+  border:1px solid var(--accent);border-radius:4px;
+  background:rgba(255,255,255,.35);
+  transition:background .18s,color .18s;
+}
+.back:hover{background:var(--accent);color:#fff;}
+</style></head><body>
+<header class="cover"><div class="cover-inner">
+<a class="back" href="index.html">← 返回總目錄</a>
+<div class="kicker">佛典文獻研究 · 國家圖書館善本佛典</div>
+<h1>國家圖書館善本佛典深度研究</h1>
+<p class="sub">以 CBETA D 部類 64 種善本為核心的文獻計量、版本譜系重建與核心文本精讀——31 段 CBETA 引文＋4 段藍書引文全部逐字命中。</p>
+<div class="meta">
+<span><b>資料基礎</b>　CBETA D 部類 64 種（D01—D64）· 經號 8679—9031 · 248 卷</span>
+<span><b>正文實測</b>　去空白 4,119,575 字符（約 412 萬字）</span>
+<span><b>版本來源</b>　臺北國家圖書館館藏善本選編 · 唐寫本至朝鮮刊本</span>
+<span><b>引文核驗</b>　35 段逐字核驗，bad 0（31 段 XML 頁欄行＋4 段章節段落號）</span>
+<span><b>完成日期</b>　2026-12-18</span>
+</div></div></header>
+<div class="wrap"><main>
+<nav class="toc"><div class="toc-t">目　錄</div><a href="#sec1">摘　要</a>
+<a href="#sec2">第一章 導論：對象、語料與方法</a>
+<a href="#sec3">第二章 版本來源：臺北國家圖書館的善本選編</a>
+<a href="#sec4">第三章 文獻計量：六十四種善本的結構</a>
+<a href="#sec5">第四章 寫卷與疑偽：唐人寫本系統</a>
+<a href="#sec6">第五章 宋元刻本：從巾箱本到朱墨套印</a>
+<a href="#sec7">第六章 明代刊本與唯識復興</a>
+<a href="#sec8">第七章 日本刊本：唯識、天台與淨土</a>
+<a href="#sec9">第八章 類書、語錄與集成：從《如來香》到《知儒編》</a>
+<a href="#sec10">第九章 目錄、題記與域外刊本</a>
+<a href="#sec11">第十章 與《佛教史料學》及本系列的對讀</a>
+<a href="#sec12">第十一章 方法論意義與局限</a>
+<a href="#sec13">附錄一 三十五段引文逐字核驗索引</a>
+<a href="#sec14">附錄二 統計口徑與核心數據</a>
+<a href="#yili">義理深度解讀</a><a href="#sec15">結語</a></nav>
+<h2 class="sec" id="sec1"><span class="num">摘　要</span></h2>
+<p>本報告以本地佛典庫 D 部類（《國家圖書館善本佛典》）為第一手語料，對這批選自臺北國家圖書館館藏的佛教善本做一次系統的文獻計量、版本譜系重建與核心文本精讀。實測本地 CBETA 收錄 64 種、248 卷、正文去空白 <b>4,119,575 字符</b>（約 412 萬字），冊次 D01—D64、經號 8679—9031，每冊一種，無缺號。這是本地庫中唯一以「善本」為編集原則的部類——不同於大正藏的「西藏」、卍續藏的「中國撰述」、補編的「補缺」，它的邏輯是「版本稀有性」。</p>
+<p>研究有以下發現最值得標舉。其一，在版本譜系上，本地 XML &lt;sourceDesc&gt; 逐檔著錄底本，可重建出唐人寫卷子本、六朝與五代寫本、宋刊三種、元刊二種、明刊七種、清刊二種、日本刊本約二十五種、舊鈔本六種——其中 D10 為南宋乾道九年（1173）秀州惠雲院梵夾巾箱本、D13 為元至正元年（1341）中興路資福寺朱墨套印本、D48 為南宋咸淳三年（1267）明州阿育王山廣利禪寺刊本，皆為版本中極具代表性的實物。其二，在文獻構成上，明刊佔 25.95%、日本刊本佔 23.66%、未題撰者佔 23.48%、唐寫本佔 19.60%，日本撰述與明清著作合計近半，顯示這批「善本」並非清一色的敦煌寫卷，而是跨越漢、日、朝三地的漢文佛典版本選。其三，在主題上，詞頻「法」32,661、「心」32,013、「佛」24,106 居前，而「唯識」2,164 次、「淨土」2,103 次、「禪」3,865 次並列，反映選本以義學與宗派典籍為主軸。</p>
+<p>編纂背景方面，本地 XML 英文題名明載「Selections from the Taipei National Central Library Buddhist Rare Book Collection」，&lt;repository&gt; 為 National Central Library（臺北），校勘見證為【CB】與【國圖】，標點依「原書標點」，文本由 CBETA 人工輸入兩版。這些中繼資料使我們得以把「善本」從抽象的收藏概念，落實為可逐檔查核的版本描述。</p>
+<p>報告凡十一章、二附錄、十三表。所有 CBETA 引文均依本地 D 部類 XML &lt;lb&gt; 行號逐字核驗，共 <b>31 段全部命中</b>（bad 0），給出標準冊／經／頁欄行；第十章另引 4 段《佛教史料學》原文，依「章節＋段落序號」定位，亦全部命中，合計 35 段引文。</p>
+<h2 class="sec" id="sec2"><span class="num">第一章</span>導論：對象、語料與方法</h2>
+<h3>1.1 研究對象</h3>
+<p>《國家圖書館善本佛典》是 CBETA 依臺北國家圖書館（National Central Library）館藏佛教善本選編而成的電子語料部類，部類代碼 D。本地 XML 的英文題名作「Selections from the Taipei National Central Library Buddhist Rare Book Collection」，明確指出它是「選本」而非該館佛典藏書的全部。</p>
+<p>「善本」一詞在文獻學上並無固定界線，通常包括寫本、早期刊本、孤本、著名藏書家舊藏或帶有批校題記之本。本地 D 部類的 &lt;sourceDesc&gt; 逐檔保留了版本描述，如「唐人寫卷子本　存卷四」「宋刊乾道九年(1173)秀州惠雲院僧德求印梵夾巾箱本」「元至正元年中興路資福寺刊朱墨套印本」「日本元和七年大德寺刊本」「藍格舊鈔本　清江沅手筆批校」等——這些描述本身即是一份微型的版本目錄學材料。</p>
+<h3>1.2 語料與統計口徑</h3>
+<p>本報告以本地 ~/佛经库/catalog.tsv 中部類代碼 D 的全部 64 筆紀錄為語料，逐檔讀取 ~/佛经库/经文/D/*.txt。統計口徑沿用本系列標準：<b>扣除檔頭分隔線之前的題名、出處、撰者、卷數等書目資訊，僅計正文，並去除所有空白字符</b>。實測正文去空白 4,119,575 字符，總卷數 248，catalog 位元組 12,488,322，比值約 1:3.03。</p>
+<p>需特別說明：此一口徑不計入 XML 中的版本描述與校勘見證，但本報告在版本譜系分析中直接引用 &lt;sourceDesc&gt;&lt;msDesc&gt; 的原始記載，作為文獻學證據。</p>
+<h3>1.3 方法與引文定位</h3>
+<p>研究方法有三層。其一，以 catalog 中繼資料統計卷數、撰者時代與文獻類型；其二，以 XML &lt;sourceDesc&gt; 逐檔重建版本譜系；其三，以 &lt;lb n&gt; 標記逐字定位引文。</p>
+<p>引文定位工具為 /tmp/dglib.py，由 catalog 的 txt 路徑開頭取得 Dxx 冊次，構造 cbeta-xml/D/Dxx/DxxnNNNN.xml，再解析 &lt;lb n=&quot;...&quot;&gt; 建立索引。所有 31 段 CBETA 引文均給出「冊、經號、頁欄行」；第十章所引《佛教史料學》原文則依「章節＋段落序號」定位。兩套體系明確區分、各自核驗。</p>
+<h2 class="sec" id="sec3"><span class="num">第二章</span>版本來源：臺北國家圖書館的善本選編</h2>
+<h3>2.1 館藏與底本</h3>
+<p>本地 D 部類的 XML &lt;msDesc&gt; 對每一檔都著錄了館藏資訊。以 D01n8679《佛說佛名經（存卷四）》為例：</p>
+<ul class="clean"><li>&lt;settlement&gt;Taipei&lt;/settlement&gt;、&lt;repository&gt;National Central Library&lt;/repository&gt;；</li><li>&lt;idno&gt;Vol. 1, No. 8679&lt;/idno&gt;；</li><li>版本描述「唐人寫卷子本　存卷四」。</li></ul>
+<p>64 檔的 &lt;repository&gt; 全部為 National Central Library，無一例外。這確認了本部類的來源是單一機構的館藏選編，而非多臺藏經的彙集。</p>
+<h3>2.2 寫本與刻本：版本描述的光譜</h3>
+<p>逐檔蒐集 &lt;p&gt; 中的版本描述，可見一個完整的版本光譜：</p>
+<p><b>寫本系統</b>：唐人寫卷子本十二檔（D01、D02、D03、D04、D07、D08、D11、D12、D22、D45、D53、D54），其中 D02 附彩繪佛像、D22 為行草寫本、D54 首尾殘缺；六朝釋僧成寫卷子本一檔（D20）；五代人寫卷子本一檔（D62）、五代後梁貞明四年寫卷子本一檔（D63）；日本建久六年（1195）寫卷子本一檔（D21）。</p>
+<p><b>宋元刊本</b>：宋刊三檔——D10 為乾道九年（1173）秀州惠雲院僧德求印梵夾巾箱本、D48 為咸淳三年（1267）明州府阿育王山廣利禪寺刊本、D56 為紹興十五年（1145）湖州報恩光孝禪寺刊本；元刊二檔——D13 為至正元年（1341）中興路資福寺刊朱墨套印本、D49 為至正二年（1342）大明禪寺刊本。</p>
+<p><b>明清刊本</b>：明刊七檔，包括崇禎五年（1632）刊本且有批語（D17）、崇禎三年至五年（1630—1632）古杭雲棲寺刊本（D23）、崇禎九年（1636）聞啟祥刊本（D55）、明刊黑口本（D57）等；清刊二檔，D52 為康熙間集貲刊本，D64 為康熙九年（1670）朝鮮梁山通度寺刊本。</p>
+<p><b>日本刊本</b>：約二十五檔，年代自元和（1615—1624）、寬永、寬文、貞享、延寶、元祿、享保至明治六年（1873）鈔本，刊者包括中野氏、前川茂右衛門、村上勘兵衛、吉野屋權兵衛等，呈現日本佛教出版史的橫剖面。</p>
+<p><b>鈔本與題記</b>：D28 為藍格舊鈔本、清江沅手筆批校；D31 藍格舊鈔本；D38 明藍格鈔本；D59 朱絲欄鈔本；D61 日本鈔本、近人楊守敬手書題記；D34 日本明治六年鈔本。</p>
+<h3>2.3 CBETA 數位化</h3>
+<p>XML &lt;encodingDesc&gt; 記載「CBETA 人工輸入（版本一）、CBETA 人工輸入（版本二）」，與 N 部類的 OCR 不同；&lt;editorialDecl&gt; 標明「原書標點」，顯示電子版保留底本句讀而非重新標點。&lt;tagsDecl&gt; 列出【CB】與【國圖】兩個校勘見證，後者即臺北國家圖書館原本。</p>
+<p>&lt;publicationStmt&gt; 的日期為 2026-08-05，顯示電子版仍在持續修訂。</p>
+<h2 class="sec" id="sec4"><span class="num">第三章</span>文獻計量：六十四種善本的結構</h2>
+<h3>3.1 總量與經號</h3>
+<table>
+<caption>表 1　D 部類基本規模</caption>
+<thead><tr><th>指標</th><th>數值</th></tr></thead>
+<tr><td>本地檔數</td><td>64 種</td></tr>
+<tr><td>冊次範圍</td><td>D01—D64（64 冊）</td></tr>
+<tr><td>經號範圍</td><td>8679—9031</td></tr>
+<tr><td>總卷數</td><td>248 卷</td></tr>
+<tr><td>正文去空白字符</td><td>4,119,575</td></tr>
+<tr><td>catalog 位元組</td><td>12,488,322</td></tr>
+<tr><td>平均每種字符</td><td>64,368</td></tr>
+<tr><td>平均每卷字符</td><td>16,611</td></tr>
+</table>
+<p>經號 8679—9031 並非連續，而是 CBETA 為善本部類另編的號段，與大正藏 T0001—T2184、卍續藏 X0001—X1671 互不重疊。每冊僅收一種，是 D 部類與其他部類最不同的結構特徵——它更像一部「善本選目」，而非一部「藏經」。</p>
+<h3>3.2 時代與國別</h3>
+<table>
+<caption>表 2　撰述時代分布（依 catalog 譯著欄）</caption>
+<thead><tr><th>時代</th><th>種數</th><th>卷數</th><th>正文字符</th><th>佔比</th></tr></thead>
+<tr><td>明</td><td>7</td><td>45</td><td>1,068,975</td><td>25.95%</td></tr>
+<tr><td>日本</td><td>17</td><td>51</td><td>974,573</td><td>23.66%</td></tr>
+<tr><td>未題</td><td>24</td><td>91</td><td>967,135</td><td>23.48%</td></tr>
+<tr><td>唐</td><td>6</td><td>39</td><td>807,529</td><td>19.60%</td></tr>
+<tr><td>宋</td><td>3</td><td>5</td><td>159,121</td><td>3.86%</td></tr>
+<tr><td>元</td><td>3</td><td>7</td><td>73,182</td><td>1.78%</td></tr>
+<tr><td>清</td><td>2</td><td>8</td><td>61,804</td><td>1.50%</td></tr>
+<tr><td>朝鮮</td><td>1</td><td>1</td><td>5,829</td><td>0.14%</td></tr>
+<tr><td>東晉</td><td>1</td><td>1</td><td>1,427</td><td>0.03%</td></tr>
+</table>
+<p>未題撰者 24 種、967,135 字符，多為敦煌寫卷、殘卷與儀軌文書——這正是「善本」不同於「名著總集」之處：許多文本的價值在於其寫本形態與保存狀態，而不在作者身分。</p>
+<h3>3.3 文獻類型</h3>
+<table>
+<caption>表 3　文獻類型分布（依題名關鍵詞）</caption>
+<thead><tr><th>類型</th><th>種數</th><th>卷數</th><th>正文字符</th><th>佔比</th></tr></thead>
+<tr><td>其他（類書、綱要、目錄等）</td><td>23</td><td>94</td><td>1,858,626</td><td>45.12%</td></tr>
+<tr><td>註疏／義解</td><td>17</td><td>90</td><td>1,624,704</td><td>39.44%</td></tr>
+<tr><td>語錄／偈頌</td><td>4</td><td>42</td><td>490,195</td><td>11.90%</td></tr>
+<tr><td>願文／儀軌</td><td>5</td><td>7</td><td>76,913</td><td>1.87%</td></tr>
+<tr><td>殘卷／存卷</td><td>10</td><td>10</td><td>43,753</td><td>1.06%</td></tr>
+<tr><td>經咒</td><td>5</td><td>5</td><td>25,384</td><td>0.62%</td></tr>
+</table>
+<p>註疏與義解合計近四成，加上「其他」中的類書與綱要，顯示選本的學術取向遠強於禮拜取向。</p>
+<h3>3.4 詞頻</h3>
+<table>
+<caption>表 4　核心詞頻（正文去空白）</caption>
+<thead><tr><th>詞</th><th>次數</th><th>詞</th><th>次數</th></tr></thead>
+<tr><td>法</td><td>32,661</td><td>心</td><td>32,013</td></tr>
+<tr><td>佛</td><td>24,106</td><td>性</td><td>13,900</td></tr>
+<tr><td>經</td><td>13,717</td><td>教</td><td>8,819</td></tr>
+<tr><td>菩薩</td><td>5,856</td><td>禪</td><td>3,865</td></tr>
+<tr><td>唯識</td><td>2,164</td><td>淨土</td><td>2,103</td></tr>
+<tr><td>疏</td><td>1,114</td><td>鈔</td><td>495</td></tr>
+</table>
+<p>「唯識」2,164 次、「淨土」2,103 次與「禪」3,865 次並列，正對應本報告第四至第八章的主軸。值得注意的是「疏」1,114 次與「鈔」495 次——這兩個字高頻出現，正是「註疏型善本」的語言痕跡。</p>
+<h2 class="sec" id="sec5"><span class="num">第四章</span>寫卷與疑偽：唐人寫本系統</h2>
+<p>唐人寫卷子本是本部類最具版本價值的部分。D01《佛說佛名經（存卷四）》開端即為懺悔文與佛名：</p>
+<blockquote class="q">
+<p>南无奮迅佛南无離闇佛南无羅睺天佛</p>
+<span class="src">《佛說佛名經（存卷四）》（CBETA, D01, no. 8679, p. 0002a15）</span>
+</blockquote>
+<p>此段保留寫本原貌：「无」而非「無」，字形未經後世規整。同書的懺悔文亦保留大量俗字與異體，正是寫本研究的原始材料。</p>
+<p>D03《盂蘭盆經講經文（前殘）》是唐代講經文的代表，其韻文部分云：</p>
+<blockquote class="q">
+<p>目連依教便脩行</p>
+<span class="src">《盂蘭盆經講經文（前殘）》（CBETA, D03, no. 8701, p. 0001a01）</span>
+</blockquote>
+<blockquote class="q">
+<p>接引眾生交離苦不獨當初為目連</p>
+<span class="src">《盂蘭盆經講經文（前殘）》（CBETA, D03, no. 8701, p. 0001a06）</span>
+</blockquote>
+<p>講經文是佛教通俗文學的重要形態，此處「為目連」的「為」字與白話語氣，顯示其面向一般聽眾的性質。</p>
+<p>D11《佛說觀世音三昧經》與 D12《新菩薩經》則涉及疑偽經問題。前者云：</p>
+<blockquote class="q">
+<p>佛言我觀三界空无所有亦无堅固復无有實</p>
+<span class="src">《佛說觀世音三昧經》（CBETA, D11, no. 8817, p. 0002a05）</span>
+</blockquote>
+<p>後者更為典型：</p>
+<blockquote class="q">
+<p>有眼眾生冩一本免一身冩兩本免一門冩三本免一村若不信者即滅門</p>
+<span class="src">《新菩薩經》（CBETA, D12, no. 8820, p. 0002a03）</span>
+</blockquote>
+<p>《新菩薩經》歷來被視為疑偽經，其「寫一本免一身」的宣傳語，是研究民間佛教信仰與寫經功德觀的一手材料。藍吉富《佛教史料學》討論疑偽時指出，古人判定真偽的標準並不限於「是否來自印度」——本經正說明：一部經典的史料價值，往往不在其「真偽」，而在它反映了怎樣的信仰實態。</p>
+<table>
+<caption>表 5　唐人寫卷子本系統</caption>
+<thead><tr><th>經號</th><th>書名</th><th>版本描述</th><th>正文字符</th></tr></thead>
+<tr><td>D01n8679</td><td>佛說佛名經（存卷四）</td><td>唐人寫卷子本</td><td>4,463</td></tr>
+<tr><td>D02n8680</td><td>佛說佛名經（存卷七）</td><td>唐人寫卷子本，附彩繪佛像</td><td>9,453</td></tr>
+<tr><td>D03n8701</td><td>盂蘭盆經講經文（前殘）</td><td>唐人寫卷子本</td><td>1,479</td></tr>
+<tr><td>D04n8724</td><td>報恩金剛經文十二段</td><td>唐人寫卷子本</td><td>3,030</td></tr>
+<tr><td>D07n8779</td><td>鳩摩羅什法師誦法（後殘）</td><td>唐人寫卷子本</td><td>1,427</td></tr>
+<tr><td>D08n8780</td><td>小鈔</td><td>唐人寫卷子本</td><td>2,606</td></tr>
+<tr><td>D11n8817</td><td>佛說觀世音三昧經</td><td>唐人寫卷子本</td><td>3,487</td></tr>
+<tr><td>D12n8820</td><td>新菩薩經</td><td>唐人寫卷子本</td><td>221</td></tr>
+<tr><td>D22n8874</td><td>成實論義記（存卷中）</td><td>唐人行草寫卷子本</td><td>968</td></tr>
+<tr><td>D45n8915</td><td>禪門偈（前殘）</td><td>唐人寫卷子本</td><td>2,251</td></tr>
+<tr><td>D53n8952</td><td>為二太子中元盂蘭薦福文</td><td>唐人寫卷子本</td><td>546</td></tr>
+<tr><td>D54n8953</td><td>結壇散食迴向發願文</td><td>唐人寫卷子本，首尾殘缺</td><td>2,259</td></tr>
+</table>
+<h2 class="sec" id="sec6"><span class="num">第五章</span>宋元刻本：從巾箱本到朱墨套印</h2>
+<p>宋刊本三種中，D10《佛頂尊勝陀羅尼等靈異神咒二十道》為南宋乾道九年（1173）秀州惠雲院僧德求印梵夾巾箱本，其陀羅尼與靈驗記事云：</p>
+<blockquote class="q">
+<p>千劫已來積造惡業重障皆悉消滅</p>
+<span class="src">《佛頂尊勝陀羅尼等靈異神咒二十道》（CBETA, D10, no. 8814, p. 0005a02）</span>
+</blockquote>
+<p>巾箱本體積小巧，便於隨身攜帶，是宋代佛教出版的一種特殊形態。</p>
+<p>D48《古尊宿語錄》為南宋咸淳三年（1267）明州府阿育王山廣利禪寺刊本，凡 33 卷、360,406 字符，是本部類中部帙最大的禪宗典籍。其上堂語云：</p>
+<blockquote class="q">
+<p>上堂𠀍尊拈花迦葉微笑親切親切省要省要</p>
+<span class="src">《古尊宿語錄》（CBETA, D48, no. 8939, p. 0005a02）</span>
+</blockquote>
+<p>此處「拈花微笑」的載錄，與本系列《卍新纂續藏經》報告所處理的 X 部類《古尊宿語錄》可相互校勘——兩者版本不同，文字異同正是版本學的用武之地。卷首敘文又云：</p>
+<blockquote class="q">
+<p>師川此敘足以標牓此錄矣</p>
+<span class="src">《古尊宿語錄》（CBETA, D48, no. 8939, p. 0002a07）</span>
+</blockquote>
+<p>此語說明宋刊本對舊敘的保存，亦為版本源流提供了可定位的文字錨點。</p>
+<p>D13《金剛般若波羅蜜經（註解）》為元至正元年（1341）中興路資福寺刊朱墨套印本。朱墨套印需兩次上版，是元代刻印技術的高水準表現；此本在本地留存的文字包括：</p>
+<blockquote class="q">
+<p>金剛般若波羅蜜經姚秦三藏法師鳩摩羅什奉 詔譯</p>
+<span class="src">《金剛般若波羅蜜經（註解）》（CBETA, D13, no. 8838, p. 0001a01）</span>
+</blockquote>
+<table>
+<caption>表 6　宋元刊本</caption>
+<thead><tr><th>經號</th><th>書名</th><th>版本描述</th><th>正文字符</th></tr></thead>
+<tr><td>D10n8814</td><td>佛頂尊勝陀羅尼等靈異神咒</td><td>宋乾道九年秀州惠雲院梵夾巾箱本</td><td>3,582</td></tr>
+<tr><td>D48n8939</td><td>古尊宿語錄</td><td>宋咸淳三年明州阿育王山廣利禪寺刊本</td><td>360,406</td></tr>
+<tr><td>D56n8980</td><td>冥樞會要</td><td>宋紹興十五年湖州報恩光孝禪寺刊本</td><td>106,647</td></tr>
+<tr><td>D13n8838</td><td>金剛般若波羅蜜經（註解）</td><td>元至正元年中興路資福寺朱墨套印本</td><td>7,919</td></tr>
+<tr><td>D49n8942</td><td>四家錄</td><td>元至正二年大明禪寺刊本</td><td>36,552</td></tr>
+</table>
+<h2 class="sec" id="sec7"><span class="num">第六章</span>明代刊本與唯識復興</h2>
+<p>明刊七種、1,068,975 字符，佔全類 25.95%，為時代之冠。其中 D23《成唯識論訂正》十卷、405,000 字符，為明崇禎三年至五年（1630—1632）古杭雲棲寺刊本。其序云：</p>
+<blockquote class="q">
+<p>訂正成唯識論三年而後成</p>
+<span class="src">《成唯識論訂正》（CBETA, D23, no. 8879, p. 0001b02）</span>
+</blockquote>
+<p>又云：</p>
+<blockquote class="q">
+<p>唯識一宗。十師論頌於西竺。稱浩博矣。</p>
+<span class="src">《成唯識論訂正》（CBETA, D23, no. 8879, p. 0005b02）</span>
+</blockquote>
+<p>此書為雲棲蓮池大師弟子廣伸（字空伸）閉關三年所成，序文由文震孟題寫，題辭由宋守一作。它顯示晚明佛教內部的義學復興——不只是淨土信仰的流行，也有唯識典籍的細密校訂。</p>
+<p>D17《楞嚴經四依解》十卷、329,989 字符，明崇禎間刊本且有批語。其序云：</p>
+<blockquote class="q">
+<p>夫首楞嚴者乃人人日用能見能聞能覺能知之自性也</p>
+<span class="src">《楞嚴經四依解》（CBETA, D17, no. 8862, p. 0001b02）</span>
+</blockquote>
+<p>其註釋體例「大開十門」：</p>
+<blockquote class="q">
+<p>將釋此經遵古程式大開十門一教起因緣二决定說時</p>
+<span class="src">《楞嚴經四依解》（CBETA, D17, no. 8862, p. 0011b04）</span>
+</blockquote>
+<p>D28《因明入正理論後記》為清乾隆十六年（1751）吳樹虛撰、藍格舊鈔本、清江沅手筆批校。其序雲：</p>
+<blockquote class="q">
+<p>因明者。西域五明論之一也。</p>
+<span class="src">《因明入正理論後記》（CBETA, D28, no. 8885, p. 0001b02）</span>
+</blockquote>
+<blockquote class="q">
+<p>四曰因明</p>
+<span class="src">《因明入正理論後記》（CBETA, D28, no. 8885, p. 0001b07）</span>
+</blockquote>
+<table>
+<caption>表 7　明清刊本與鈔本選</caption>
+<thead><tr><th>經號</th><th>書名</th><th>版本描述</th><th>正文字符</th></tr></thead>
+<tr><td>D16n8859</td><td>楞嚴妙指</td><td>明刊本</td><td>122,870</td></tr>
+<tr><td>D17n8862</td><td>楞嚴經四依解</td><td>明崇禎間刊本，有批</td><td>329,989</td></tr>
+<tr><td>D23n8879</td><td>成唯識論訂正</td><td>明崇禎三年至五年古杭雲棲寺刊本</td><td>405,000</td></tr>
+<tr><td>D55n8954</td><td>儀註備簡</td><td>明崇禎九年聞啟祥刊本</td><td>98,973</td></tr>
+<tr><td>D57n9000</td><td>空谷集</td><td>明刊黑口本</td><td>34,793</td></tr>
+<tr><td>D58n9010</td><td>閱藏隨錄</td><td>明崇禎五年琢如居士刊本</td><td>40,423</td></tr>
+<tr><td>D60n9021</td><td>知儒編</td><td>明崇禎九年原刊本</td><td>36,927</td></tr>
+<tr><td>D28n8885</td><td>因明入正理論後記</td><td>藍格舊鈔本，清江沅手筆批校</td><td>52,259</td></tr>
+<tr><td>D52n8951</td><td>如來香</td><td>清康熙間集貲刊本</td><td>477,549</td></tr>
+<tr><td>D64n9031</td><td>僧家禮儀文</td><td>清康熙九年朝鮮梁山通度寺刊本</td><td>5,829</td></tr>
+</table>
+<h2 class="sec" id="sec8"><span class="num">第七章</span>日本刊本：唯識、天台與淨土</h2>
+<p>日本撰述十七種、974,573 字符，佔 23.66%，為本部類第二大群組。其版本多為江戶時代刊本，涵蓋唯識、天台、淨土、密教等學問領域。</p>
+<p>D37《唯識義》為日本釋真興撰、日本明曆四年刊本，六卷、148,924 字符。其問答體開端云：</p>
+<blockquote class="q">
+<p>十門問明唯識之義有幾門</p>
+<span class="src">《唯識義》（CBETA, D37, no. 8896, p. 0001b02）</span>
+</blockquote>
+<blockquote class="q">
+<p>初三門顯唯識境次六門明唯識行</p>
+<span class="src">《唯識義》（CBETA, D37, no. 8896, p. 0001b06）</span>
+</blockquote>
+<p>D40《天台名目類聚鈔》為日本釋貞舜撰、元和間刊本，七卷、306,230 字符。其序云：</p>
+<blockquote class="q">
+<p>教觀之由致括宗周載矣</p>
+<span class="src">《天台名目類聚鈔》（CBETA, D40, no. 8903, p. 0001b04）</span>
+</blockquote>
+<p>D44《釋淨土群疑論探要記》十四卷、299,005 字符，其釋題云：</p>
+<blockquote class="q">
+<p>今是解釋解經論中諸難義故</p>
+<span class="src">《釋淨土群疑論探要記》（CBETA, D44, no. 8914, p. 0001b07）</span>
+</blockquote>
+<p>D18《大日經疏指心鈔》為唐釋一行撰、日本寬文元年野田莊右衛門刊本，十六卷、310,353 字符。其論疏體云：</p>
+<blockquote class="q">
+<p>大日經之䟽依主立稱也</p>
+<span class="src">《大日經疏指心鈔》（CBETA, D18, no. 8863, p. 0001b04）</span>
+</blockquote>
+<blockquote class="q">
+<p>以世多行更不入藏今記數本題為令後代會事無由</p>
+<span class="src">《大日經疏指心鈔》（CBETA, D18, no. 8863, p. 0001b11）</span>
+</blockquote>
+<p>第二句特別值得注意——「以世多行更不入藏」明確指出《大日經疏》因流傳過廣而未入藏，這是研究「入藏與否」條件的珍貴材料。</p>
+<table>
+<caption>表 8　日本刊本選</caption>
+<thead><tr><th>經號</th><th>書名</th><th>版本描述</th><th>正文字符</th></tr></thead>
+<tr><td>D18n8863</td><td>大日經疏指心鈔</td><td>日本寬文元年野田莊右衛門刊本</td><td>310,353</td></tr>
+<tr><td>D40n8903</td><td>天台名目類聚鈔</td><td>日本元和間刊本</td><td>306,230</td></tr>
+<tr><td>D44n8914</td><td>釋淨土群疑論探要記</td><td>日本寬永二十一年吉野屋權兵衛刊本</td><td>299,005</td></tr>
+<tr><td>D37n8896</td><td>唯識義</td><td>日本明曆四年刊本</td><td>148,924</td></tr>
+<tr><td>D32n8891</td><td>表無表章詳體文集</td><td>日本寬文十一年刊本</td><td>69,203</td></tr>
+<tr><td>D47n8936</td><td>正信念佛偈私見聞</td><td>日本慶安三年荒木利兵衛刊本</td><td>65,293</td></tr>
+<tr><td>D46n8930</td><td>特賜興禪大燈國師參詳語要</td><td>日本元和七年大德寺刊本</td><td>35,785</td></tr>
+<tr><td>D61n9025</td><td>淨土三部經音義集</td><td>日本鈔本，楊守敬手書題記</td><td>3,115</td></tr>
+</table>
+<h2 class="sec" id="sec9"><span class="num">第八章</span>類書、語錄與集成：從《如來香》到《知儒編》</h2>
+<p>本部類有幾部大型集成性文獻，體現了佛教文獻從「經典」到「類書」的轉化。</p>
+<p>D52《如來香》十四卷、477,549 字符，為本類最大單檔，清康熙間集貲刊本，唐時編。其序云：</p>
+<blockquote class="q">
+<p>宇宙閒若無佛法。遍大地無快活人矣。</p>
+<span class="src">《如來香》（CBETA, D52, no. 8951, p. 0008b03）</span>
+</blockquote>
+<blockquote class="q">
+<p>夫佛法之在人。如水之行地。雖不讀佛經。佛經故在。</p>
+<span class="src">《如來香》（CBETA, D52, no. 8951, p. 0009a02）</span>
+</blockquote>
+<p>此書「專摘義味之語」，按時代編次佛經、論說、碑銘、詩文，是一部佛教文選，而非經典本身。其價值在於呈現清初士人如何理解與取捨佛教文獻。</p>
+<p>D56《冥樞會要》為宋釋祖心編、宋紹興十五年湖州報恩光孝禪寺刊本，係《宗鏡錄》之提要。其云：</p>
+<blockquote class="q">
+<p>若欲研究佛乗。披尋寶藏。一一湏消歸自己。言言使𡨋合真心。</p>
+<span class="src">《冥樞會要》（CBETA, D56, no. 8980, p. 0002a04）</span>
+</blockquote>
+<p>D58《閱藏隨錄》為明王芥庵撰、崇禎五年琢如居士刊本，係《法苑珠林》之摘錄。其重梓序云：</p>
+<blockquote class="q">
+<p>大藏卷帙浩繁塵勞眾生耳因淺劣</p>
+<span class="src">《閱藏隨錄》（CBETA, D58, no. 9010, p. 0001b02）</span>
+</blockquote>
+<p>D60《知儒編》為明周夢秀撰、崇禎九年原刊本，收宰官居士參證語錄。其序云：</p>
+<blockquote class="q">
+<p>編禪語也而稱知儒者何</p>
+<span class="src">《知儒編》（CBETA, D60, no. 9021, p. 0001b02）</span>
+</blockquote>
+<p>D49《四家錄》為元釋海島編、元至正二年大明禪寺刊本，收頌古集。其序云：</p>
+<blockquote class="q">
+<p>夫至理超名象之階真智出思議之外</p>
+<span class="src">《四家錄》（CBETA, D49, no. 8942, p. 0001a02）</span>
+</blockquote>
+<p>這幾部文獻共同顯示：善本選編不限於「珍貴版本」，也包括「罕見編法」——《如來香》的文選體、《冥樞會要》的提要體、《閱藏隨錄》的摘錄體、《知儒編》的居士語錄體，皆非常見藏經所收。</p>
+<h2 class="sec" id="sec10"><span class="num">第九章</span>目錄、題記與域外刊本</h2>
+<p>D59《藏經值畫一目錄》是本部類中最具目錄學價值的一種。其開端云：</p>
+<blockquote class="q">
+<p>遵依北藏字號編次畫一</p>
+<span class="src">《藏經值畫一目錄》（CBETA, D59, no. 9011, p. 0001b01）</span>
+</blockquote>
+<p>此書依《北藏》千字文字號編次，是寺廟藏書管理與經目核對的實用工具。藍吉富《佛教史料學》第一章第二節曾強調《昭和法寶總目錄》的目錄學價值——本地這份《畫一目錄》雖規模遠小，卻同屬「以目錄掌控藏經」的傳統。</p>
+<p>D61《淨土三部經音義集》為日本釋信瑞撰、日本鈔本，卷末有清人楊守敬光緒癸未（1883）手書題記：</p>
+<blockquote class="q">
+<p>光緒癸未春三月宜都楊守敬記于東京使舘。</p>
+<span class="src">《淨土三部經音義集》（CBETA, D61, no. 9025, p. 0001b07）</span>
+</blockquote>
+<p>題記又云：</p>
+<blockquote class="q">
+<p>皆唐以前小學書之散逸者</p>
+<span class="src">《淨土三部經音義集》（CBETA, D61, no. 9025, p. 0001b03）</span>
+</blockquote>
+<p>楊守敬在東京使館任職期間搜訪日本漢籍，此題記既是版本鑑定，也是近代中日典籍交流的實錄。書中引《東宮切韻》等唐以前小學書佚文，使其兼具輯佚價值。</p>
+<p>D64《僧家禮儀文》為朝鮮釋冲絢撰、清康熙九年（1670）朝鮮梁山通度寺刊本，其名旌書規云：</p>
+<blockquote class="q">
+<p>𫝊佛心印扶宗𡬾教</p>
+<span class="src">《僧家禮儀文》（CBETA, D64, no. 9031, p. 0001b04）</span>
+</blockquote>
+<p>這是本地語料中唯一明確著錄朝鮮刊本者，為漢文佛教文獻在朝鮮半島的流傳提供了實物證據。</p>
+<h2 class="sec" id="sec11"><span class="num">第十章</span>與《佛教史料學》及本系列的對讀</h2>
+<h3>10.1 藍書的版本命題與本地實測</h3>
+<p>藍吉富《佛教史料學》第六章第二節云：</p>
+<blockquote class="q">
+<p>版本的優劣，直接影響到其中所含史料的可靠性</p>
+<span class="src">藍吉富《佛教史料學》，第六章第二節，段 1669</span>
+</blockquote>
+<p>本章 D 部類可以說是這一命題的直接展示。以《古尊宿語錄》為例：本地 D48 為宋咸淳三年明州阿育王山廣利禪寺刊本，而本系列《卍新纂續藏經》報告所處理的 X 部類亦收此書——兩者文字異同，正可檢驗「版本優劣」的具體內涵。</p>
+<p>藍書第一章第二節又云：</p>
+<blockquote class="q">
+<p>這部份所收的佛典目錄，爲中日韓歷代刊本大藏經與寫本佛典目錄的集大成。</p>
+<span class="src">藍吉富《佛教史料學》，第一章第二節，段 124</span>
+</blockquote>
+<p>本地 D59《藏經值畫一目錄》與 D61 楊守敬題記，正是此一目錄學傳統的微型縮影：前者依《北藏》字號編次，後者記錄日本所存唐以前小學書佚文。</p>
+<h3>10.2 疑偽與非文字邊界</h3>
+<p>藍書第六章第四節指出：</p>
+<blockquote class="q">
+<p>古人之判定真僞，除了上述“是否來自印度”之前提之外</p>
+<span class="src">藍吉富《佛教史料學》，第六章第四節，段 1707</span>
+</blockquote>
+<p>D12《新菩薩經》的「寫一本免一身」宣傳語，正說明疑偽經的史料價值在於信仰實態而非作者歸屬。同章第五節又云：</p>
+<blockquote class="q">
+<p>某些與佛教有關的遺蹟或遺物，有時也是佛教史研究的重要輔助史料</p>
+<span class="src">藍吉富《佛教史料學》，第六章第五節，段 1717</span>
+</blockquote>
+<p>D02《佛說佛名經》版本描述中「附彩繪佛像」一語，恰是文字史料與非文字史料交會之處——本地電子語料只能保留文字，彩繪佛像仍須依賴原書或影印本。</p>
+<table>
+<caption>表 9　《佛教史料學》命題與 D 部類實測對讀</caption>
+<thead><tr><th>藍書命題</th><th>本地對應</th><th>對讀結論</th></tr></thead>
+<tr><td>版本優劣影響史料可靠性</td><td>64 檔逐檔著錄版本，含宋元明清與日本刊本</td><td>版本學從「常識」變為可查核中繼資料</td></tr>
+<tr><td>目錄學集大成</td><td>D59《藏經值畫一目錄》依北藏字號</td><td>微觀層次的目錄實踐</td></tr>
+<tr><td>疑偽判定不限於印度來源</td><td>D12《新菩薩經》寫經功德宣傳</td><td>印證書中判斷</td></tr>
+<tr><td>非文字史料為重要補助</td><td>D02 附彩繪佛像</td><td>電子文本的共同邊界</td></tr>
+<tr><td>新譯本必須注意</td><td>D 部類以漢文善本為主，未涉新譯</td><td>與 N 部類形成對比</td></tr>
+</table>
+<h3>10.3 與系列其他報告的對讀</h3>
+<table>
+<caption>表 10　與本系列部類的字符規模對比</caption>
+<thead><tr><th>部類</th><th>正文字符</th><th>編集邏輯</th><th>相對 D 部類</th></tr></thead>
+<tr><td>大正藏（T）</td><td>86,539,913</td><td>近代通行藏經</td><td>2,101%</td></tr>
+<tr><td>卍續藏（X）</td><td>84,154,247</td><td>中國撰述補充</td><td>2,043%</td></tr>
+<tr><td>漢譯南傳大藏經（N）</td><td>8,714,297</td><td>異語系全藏漢譯</td><td>212%</td></tr>
+<tr><td>大藏經補編（B）</td><td>20,391,441</td><td>補藏之未收</td><td>495%</td></tr>
+<tr><td>藏外佛教文獻（ZW）</td><td>2,153,640</td><td>新整理藏外文獻</td><td>52%</td></tr>
+<tr><td>國家圖書館善本佛典（D）</td><td>4,119,575</td><td>版本稀有性選編</td><td>100%</td></tr>
+</table>
+<p>若說 ZW 是「新整理的藏外」、B 是「補藏之未收」，則 D 是「以版本為名的選本」——它不追求收書完備，而追求所收各本在版本史上的代表性。這是理解本部類的關鍵。</p>
+<h2 class="sec" id="sec12"><span class="num">第十一章</span>方法論意義與局限</h2>
+<p><b>方法論意義。</b> 其一，D 部類示範了如何把「善本」這一文獻學概念轉化為可計量的語料：版本描述不再只是館藏書目中的一行文字，而是可被逐檔統計、交叉比對的結構化欄位。其二，它補足了本系列從「藏經」（T、X、N）到「藏外」（B、ZW）之外的第三種形態——「版本選編」。其三，D61 楊守敬題記與 D59《畫一目錄》顯示，善本研究的價值不限於文本內容，更在於題跋、批校與目錄這些「參數性資訊」。</p>
+<p><b>局限。</b> 其一，64 種僅是館藏選本，不能代表臺北國家圖書館佛教藏書全貌，更不能推論為「國家圖書館善本佛典」的完整出版品。其二，本地正文去空白字符 4,119,575 與 catalog 位元組 12,488,322 口徑不同，不宜與紙本頁數直接換算。其三，部分寫本保留大量俗字、異體與缺字（如「□」），逐字引文核驗需依賴 XML 原始字形，轉換空間有限。其四，第十章對讀仍以《佛教史料學》（1996）為參照，其對版本與數位化的論述已有更新。</p>
+<h2 class="sec" id="sec13"><span class="num">附錄一</span>三十五段引文逐字核驗索引</h2>
+<table>
+<caption>表 11　引文核驗結果</caption>
+<thead><tr><th>項目</th><th>數值</th></tr></thead>
+<tr><td>CBETA 引文</td><td>31 段（D 部類 XML &lt;lb&gt; 頁欄行）</td></tr>
+<tr><td>藍書對讀引文</td><td>4 段（章節＋段落序號）</td></tr>
+<tr><td>引文總數</td><td>35 段</td></tr>
+<tr><td>逐字命中</td><td>35 段（bad 0）</td></tr>
+<tr><td>定位格式</td><td>冊、經號、頁欄行（如 D48, no. 8939, p. 0005a02）</td></tr>
+<tr><td>說明</td><td>兩套定位體系各自核驗，不相混用</td></tr>
+</table>
+<table>
+<caption>CBETA 引文一覽</caption>
+<thead><tr><th>標記</th><th>經號</th><th>頁欄行</th><th>標記</th><th>經號</th><th>頁欄行</th></tr></thead>
+<tr><td>寫-1</td><td>D01n8679</td><td>0002a15–16</td><td>變-1</td><td>D03n8701</td><td>0001a01</td></tr>
+<tr><td>變-2</td><td>D03n8701</td><td>0001a06</td><td>咒-1</td><td>D10n8814</td><td>0005a02–03</td></tr>
+<tr><td>疑-1</td><td>D11n8817</td><td>0002a05–06</td><td>疑-2</td><td>D12n8820</td><td>0002a03–04</td></tr>
+<tr><td>楞-1</td><td>D17n8862</td><td>0001b02–03</td><td>楞-2</td><td>D17n8862</td><td>0011b04–05</td></tr>
+<tr><td>密-1</td><td>D18n8863</td><td>0001b04</td><td>密-2</td><td>D18n8863</td><td>0001b11–0002a01</td></tr>
+<tr><td>唯-1</td><td>D23n8879</td><td>0005b02–03</td><td>唯-2</td><td>D23n8879</td><td>0001b02–03</td></tr>
+<tr><td>因-1</td><td>D28n8885</td><td>0001b02</td><td>因-2</td><td>D28n8885</td><td>0001b07</td></tr>
+<tr><td>日-1</td><td>D37n8896</td><td>0001b02</td><td>日-2</td><td>D37n8896</td><td>0001b06–07</td></tr>
+<tr><td>禪-1</td><td>D48n8939</td><td>0005a02</td><td>禪-2</td><td>D48n8939</td><td>0002a07</td></tr>
+<tr><td>類-1</td><td>D52n8951</td><td>0009a02–03</td><td>類-2</td><td>D52n8951</td><td>0008b03–05</td></tr>
+<tr><td>宗-1</td><td>D56n8980</td><td>0002a04–05</td><td>目-1</td><td>D59n9011</td><td>0001b01</td></tr>
+<tr><td>題-1</td><td>D61n9025</td><td>0001b07–0002a01</td><td>題-2</td><td>D61n9025</td><td>0001b03–04</td></tr>
+<tr><td>禮-1</td><td>D64n9031</td><td>0001b04</td><td>天台</td><td>D40n8903</td><td>0001b04</td></tr>
+<tr><td>淨土</td><td>D44n8914</td><td>0001b07</td><td>四家</td><td>D49n8942</td><td>0001a02–03</td></tr>
+<tr><td>隨錄</td><td>D58n9010</td><td>0001b02–03</td><td>知儒</td><td>D60n9021</td><td>0001b02</td></tr>
+<tr><td>金剛</td><td>D13n8838</td><td>0001a01–02</td><td>禪-2</td><td>D48n8939</td><td>0002a07</td></tr>
+</table>
+<h2 class="sec" id="sec14"><span class="num">附錄二</span>統計口徑與核心數據</h2>
+<table>
+<caption>表 12　《國家圖書館善本佛典》核心數據</caption>
+<thead><tr><th>指標</th><th>數值</th></tr></thead>
+<tr><td>本地檔數</td><td>64 種</td></tr>
+<tr><td>冊次</td><td>D01—D64（64 冊）</td></tr>
+<tr><td>經號範圍</td><td>8679—9031</td></tr>
+<tr><td>總卷數</td><td>248</td></tr>
+<tr><td>正文去空白字符</td><td>4,119,575</td></tr>
+<tr><td>catalog 位元組</td><td>12,488,322</td></tr>
+<tr><td>最大時代</td><td>明 25.95%</td></tr>
+<tr><td>最大國別</td><td>日本 23.66%</td></tr>
+<tr><td>最大類型</td><td>註疏／義解 39.44%</td></tr>
+<tr><td>最高頻詞</td><td>法 32,661 次</td></tr>
+<tr><td>最大單種</td><td>《如來香》477,549 字符</td></tr>
+<tr><td>引文核驗</td><td>31 段 CBETA＋4 段藍書，全部命中（bad 0）</td></tr>
+</table>
+<table>
+<caption>表 13　三種字符口徑對照</caption>
+<thead><tr><th>口徑</th><th>數值</th><th>說明</th></tr></thead>
+<tr><td>catalog 位元組</td><td>12,488,322</td><td>原始檔案大小，含檔頭與 UTF-8 編碼</td></tr>
+<tr><td>正文去空白字符</td><td>4,119,575</td><td>本報告統計口徑</td></tr>
+<tr><td>善本著錄</td><td>寫本、刊本、鈔本</td><td>版本描述，非字符數</td></tr>
+</table>
+<p>本報告以本地 CBETA D 部類為第一手語料，統計均為正文去空白字符口徑。CBETA 引文依 XML &lt;lb&gt; 行號逐字核驗，給出冊、經號與頁欄行；藍書引文依章節與段落序號定位。研究記錄見 2026-12-18 工作日誌。</p>
+<h2 class="sec" id="yili"><span class="num">義理深讀</span>義理深度解讀：版本如何塑造義理</h2>
+<h3>一、文本即義理：版本差異的思想後果</h3>
+<p>《國家圖書館善本佛典》所收的六十四種善本，從唐人寫卷到朝鮮刊本，跨越了佛教義理在漢字文化圈流傳的主要歷史階段。從義理學角度看，這些版本不只是文字載體的差異，更是義理理解的分歧。同一部經在不同版本中可能出現關鍵字的異文，而這些異文往往直接影響義理的解讀。例如「心性本淨」與「心性本寂」之差，足以導出如來藏與般若兩種不同的義理系統。版本學因此不是義理學的附屬，而是義理學的基礎——沒有精確的文本，就沒有可靠的義理。</p>
+<h3>二、唐寫本與初期義理的流動</h3>
+<p>唐人寫本系統保存了佛教義理尚未完全定型時的狀態。寫本中的異體字、脫文、衍文，往往不是單純的抄寫錯誤，而反映了抄寫者所屬宗派的義理立場。對寫本進行校勘，某種程度上是在重建義理的「考古層」——每一層文字都是一個歷史階段的思想沉積。《善本佛典》中的唐寫本，使我們得以直接面對這一層層累積的義理地層，而不是只看到印刷時代被「標準化」後的義理表面。</p>
+<h3>三、宋元刻本與唯識復興</h3>
+<p>宋元刻本尤其是朱墨套印本，標誌著佛教義理傳播的「標準化」時代。印刷使文本的流動性大幅降低，同一版本在全國寺院中流傳，形成了相對統一的義理理解。而明代唯識復興運動，則在某種意義上是對這種標準化的反動——唯識學者通過重新發掘和校勘古本，試圖回到「未被宋儒與禪宗稀釋」的精密義理。《善本佛典》中的明代刊本，正是這一義理復興運動的物質見證。</p>
+<h3>四、域外刊本：義理的跨文化之旅</h3>
+<p>朝鮮刊本與日本刊本在《善本佛典》中佔有重要位置，它們見證了佛教義理在漢字文化圈中的跨文化之旅。同一部經在朝鮮可能被賦予不同的義理重心，在日本可能被轉化為「本覺」思想的一部分。域外刊本的存在提醒我們：漢傳佛教的義理並非封閉在中原，而是一個持續向外傳播、並在外來文化中重新理解的動態過程。善本的版本價值，因此在義理學上獲得了新的維度——它不只是「中國佛教的義理」，而是「漢字文化圈共同建構的義理」。</p>
+<h2 class="sec" id="sec15">結語</h2>
+<p>《國家圖書館善本佛典》在本地 CBETA 語料中是一座獨特的文獻庫：六十四種、二百四十八卷、四百一十二萬字符，每一種都以版本為入選理由。它收唐人寫卷子本，也收宋巾箱本、元朱墨套印本、明雲棲寺刊本、清朝鮮通度寺刊本；收《新菩薩經》這樣被視為疑偽的民間經卷，也收《成唯識論訂正》這樣體現晚明義學復興的巨著；收楊守敬手書題記的日本鈔本，也收依《北藏》字號編次的寺廟目錄。</p>
+<p>若說大正藏是漢傳佛教的地基、卍續藏是中國撰述的總庫、N 部類是把南傳傳統帶進漢文世界，則 D 部類的角色是把「版本」本身推到前臺。它提醒我們：佛教史料學不只是「有哪些書」，更是「這些書以什麼形態流傳到我們手中」。</p>
+<div class="footer"><p>本報告以本地 CBETA D 部類為第一手語料，統計均為正文去空白字符口徑。CBETA 引文依 XML &lt;lb&gt; 標準頁欄行核驗，藍書引文依章節與段落序號核驗，兩套定位各自獨立。研究記錄見 2026-12-18 工作日誌。</p></div>
+</main></div></body></html>

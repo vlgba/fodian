@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>演培法師全集深度研究報告</title>
+<style>
+:root{
+  --ink:#1e1b16;
+  --ink-soft:#4a443a;
+  --ink-mute:#7a7264;
+  --paper:#faf7f1;
+  --paper-2:#f3eee4;
+  --line:#e0d8c8;
+  --accent:#7b2d26;
+  --accent-2:#1f4e5a;
+  --gold:#a8823c;
+  --card:#fffdf8;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","PingFang TC",serif;
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px 96px;}
+header.cover{
+  background:linear-gradient(150deg,#f9f3e7 0%,#f3e7d2 55%,#ebd9bd 100%);
+  color:#3a2c22;
+  padding:72px 28px 60px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #ddc9a8;
+}
+header.cover::after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);
+}
+.cover-inner{max-width:920px;margin:0 auto;position:relative;z-index:1;}
+.cover .kicker{
+  letter-spacing:.32em;font-size:13px;color:#8a6a35;font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  margin-bottom:22px;
+}
+.cover h1{
+  font-size:46px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:.04em;
+}
+.cover .sub{font-size:19px;color:#6b5944;line-height:1.8;margin:0 0 34px;max-width:720px;}
+.cover .meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:#7a6851;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  border-top:1px solid #ddc9a8;padding-top:20px;
+}
+.cover .meta b{color:#7b2d26;font-weight:600;}
+main{padding-top:44px;}
+.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;margin-bottom:52px;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.toc h2{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;border:0;padding:0;font-family:"PingFang TC",sans-serif;}
+.toc ol{columns:2;column-gap:44px;margin:0;padding-left:20px;font-size:15.5px;line-height:2.05;}
+.toc a{color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted transparent;}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent);}
+@media(max-width:680px){.toc ol{columns:1;}}
+h2.sec{
+  font-size:29px;line-height:1.4;margin:64px 0 8px;padding-bottom:12px;border-bottom:2px solid var(--ink);
+  display:flex;align-items:baseline;gap:14px;
+}
+h2.sec .num{
+  font-family:"PingFang TC",sans-serif;font-size:13px;letter-spacing:.12em;color:var(--paper);
+  background:var(--accent);padding:3px 9px;border-radius:3px;transform:translateY(-4px);white-space:nowrap;
+}
+h3{font-size:21px;margin:40px 0 10px;line-height:1.5;color:var(--ink);}
+h3::before{content:"◆";color:var(--gold);font-size:12px;margin-right:9px;vertical-align:2px;}
+h4{font-size:17.5px;margin:26px 0 6px;color:var(--accent-2);}
+p{margin:0 0 16px;text-align:justify;}
+.lead{font-size:18.5px;color:var(--ink-soft);}
+.abstract{
+  background:var(--card);border-left:4px solid var(--accent);padding:26px 30px;margin:0 0 30px;border-radius:0 8px 8px 0;
+  font-size:16.5px;line-height:2.0;color:var(--ink-soft);
+}
+.abstract b{color:var(--ink);}
+blockquote.q{
+  margin:26px 0;padding:18px 24px 16px;background:#fffdf8;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;font-size:16.5px;line-height:2.0;
+}
+blockquote.q p{margin:0 0 8px;}
+blockquote.q .src{display:block;font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.7;margin-top:8px;}
+blockquote.q .src::before{content:"— ";}
+table{width:100%;border-collapse:collapse;margin:22px 0 10px;font-size:14.5px;line-height:1.75;background:var(--card);}
+caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--ink-mute);padding-bottom:8px;font-family:"PingFang TC",sans-serif;letter-spacing:.03em;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--paper-2);font-weight:700;font-size:13.5px;color:var(--ink-soft);white-space:nowrap;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:"PingFang TC",sans-serif;font-size:13px;}
+tr.total td{font-weight:700;background:var(--paper-2);}
+.tbl-note{font-size:13px;color:var(--ink-mute);margin:4px 0 22px;line-height:1.8;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 26px;}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0 26px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;line-height:1.8;
+}
+.card .tag{
+  display:inline-block;font-family:"PingFang TC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#fff;background:var(--accent-2);padding:2px 8px;border-radius:3px;margin-bottom:8px;
+}
+.card .tag.red{background:var(--accent);}
+.card .tag.gold{background:var(--gold);}
+.card h5{margin:0 0 6px;font-size:16.5px;}
+.card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
+@media(max-width:680px){.grid3,.grid2{grid-template-columns:1fr;}}
+ul.clean{padding-left:22px;margin:8px 0 18px;}
+ul.clean li{margin-bottom:8px;text-align:justify;}
+ol.steps{padding-left:22px;margin:8px 0 18px;}
+ol.steps li{margin-bottom:10px;text-align:justify;}
+.kv{display:flex;gap:10px;margin:4px 0;font-size:15px;}
+.kv b{min-width:84px;color:var(--accent);}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px;}
+.pill{font-family:"PingFang TC",sans-serif;font-size:13px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:3px 13px;color:var(--ink-soft);}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0 8px;}
+.flow .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;}
+.flow .box h5{margin:0 0 4px;font-size:16px;color:var(--accent);}
+.flow .box .sub{font-size:12.5px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;letter-spacing:.06em;margin-bottom:6px;}
+.flow .box p{font-size:14px;margin:0;color:var(--ink-soft);}
+.flow-note{font-size:13px;color:var(--ink-mute);text-align:center;margin:4px 0 22px;}
+hr.soft{border:0;border-top:1px solid var(--line);margin:44px 0;}
+.footer{
+  margin-top:70px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.9;
+}
+a{color:var(--accent-2);}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--paper-2);padding:1px 5px;border-radius:3px;}
+pre{background:#221d17;color:#eee5d3;padding:16px 18px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.8;}
+pre code{background:transparent;padding:0;color:inherit;}
+.small{font-size:14px;color:var(--ink-mute);}
+@media print{
+  header.cover{background:#f3e7d2 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff;}
+  .toc{display:none;}
+  h2.sec{page-break-after:avoid;}
+  blockquote.q,table,.card{page-break-inside:avoid;}
+}
+
+.back{
+  display:inline-block;margin-bottom:20px;padding:5px 12px;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;font-size:13px;
+  color:var(--accent);text-decoration:none;
+  border:1px solid var(--accent);border-radius:4px;
+  background:rgba(255,255,255,.35);
+  transition:background .18s,color .18s;
+}
+.back:hover{background:var(--accent);color:#fff;}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-inner">
+    <a class="back" href="index.html">← 返回總目錄</a>
+<div class="kicker">佛典文獻研究 · 近代漢傳佛教</div>
+    <h1>演培法師全集深度研究</h1>
+    <p class="sub">一部「語體化」的法將講記——從《諦觀全集》到 CBETA YP 部類，對 34 冊、42 種著作的結構計量、思想脈絡與弘法實踐的整體考察。</p>
+    <div class="meta">
+      <span><b>研究對象</b>　演培法師（1917–1996）</span>
+      <span><b>第一手資料</b>　本地佛典庫 YP 部類 53 檔</span>
+      <span><b>實測</b>　7,612,023 字符</span>
+      <span><b>引文</b>　逐字核對 · fodian 檢索</span>
+      <span><b>撰於</b>　2026-12-18</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+<div class="toc">
+  <h2>目　錄</h2>
+  <ol>
+    <li><a href="#s1">導論：對象、資料與方法</a></li>
+    <li><a href="#s2">全書結構與文獻計量</a></li>
+    <li><a href="#s3">思想總綱：承虛公之統，秉導師之學</a></li>
+    <li><a href="#s4">印度佛教的歷史重建</a></li>
+    <li><a href="#s5">論典講釋：俱舍、唯識、中觀、成佛之道</a></li>
+    <li><a href="#s6">經釋與信仰實踐：般若、淨土、戒律、懺法</a></li>
+    <li><a href="#s7">譯述與日本佛學：另一種學術視野</a></li>
+    <li><a href="#s8">弘法與制度實踐：從台灣到新加坡</a></li>
+    <li><a href="#s9">總體評價與研究展望</a></li>
+    <li><a href="#yili">義理深度解讀</a></li><li><a href="#sa">附錄一　原文選讀（逐字引錄）</a></li>
+    <li><a href="#sb">附錄二　檢索示例與引用體例</a></li>
+  </ol>
+</div>
+
+<h2 class="sec" id="s0"><span class="num">摘 要</span>一部「講出來的」全集</h2>
+
+<div class="abstract">
+<p><b>研究對象與資料。</b>本報告以本地佛典資料庫所收《演培法師全集》（CBETA <b>YP 部類</b>）為第一手資料。該部類共 53 個文本文件：卷首傳略、出版緣起、序文 3 件，加上 42 種著作（因多卷冊分檔，實為 50 個正文文件），對應 34 冊。去空白實測 <b>7,612,023 字符</b>，其中正文 7,591,886 字符、卷首 20,137 字符。CBETA 2026.R3 更新公告已宣告「《演培法師全集》數位化圓滿，全套 34 冊」。</p>
+<p><b>核心發現。</b>演培法師（1917–1996）是太虛大師與印順導師法脈中的「講說型」學者：全集的主體不是獨創性的體系著作，而是<b>以語體文重新講述經論的講記</b>。經釋（38.31%）與論釋（37.98%）合佔全書 <b>76.29%</b>；其中《成唯識論講記》五冊 1,211,315 字符，一部書即佔全集 15.92%，《俱舍論頌講記》三冊佔 7.98%。若以玄奘譯傳的經論為範圍（解深密、心經、藥師、成唯識、俱舍、異部宗輪、唯識二十頌、八識規矩頌），實測共 <b>2,653,170 字符（34.85%）</b>，與印順序所言「於玄奘之譯……佔全書三分之一」若合符節。</p>
+<p><b>思想與張力。</b>全集的思想骨架是「緣起性空」為佛法特質、以性相（唯識與俱舍）為本、兼攝中觀與如來藏，並在實踐上歸於般若、淨土、戒律與懺法。其最深的張力在於：他自承「沒有獨特思想」「只不過……加以語體化而已」，卻以近八百萬字的講說，完成了二十世紀華人佛教少見的經論普及工程；他尊重天台與真常信仰，又翻譯日本佛教學、主張「義理與歷史應並重不悖」，並批評中國佛教「不尊重歷史的事實」。</p>
+<p><b>方法說明。</b>報告以本地 YP 部類 XML 的行號標記為引文定位依據，轉寫為 CBETA 2026.R3 的冊、經號、頁欄行（如 YP32, no. 0038, p. 0087a13）。經核對，fojin 全庫不支援 YP 行首格式，故 YP 原文以本地 XML 逐字命中為準；凡演培書中所引 CBETA 典籍（如《成唯識論》《成唯識論述記》《攝大乘論》《增壹阿含經》《大般涅槃經》《菩薩瓔珞本業經》《大智度論》），則另以 fodian 的 <code>verify</code> 全庫核驗，並在文中注明。</p>
+</div>
+
+<h2 class="sec" id="s1"><span class="num">第一章</span>導論：對象、資料與方法</h2>
+
+<h3>1.1 研究對象：從《諦觀全集》到《演培法師全集》</h3>
+<p>《演培法師全集》的前身是《諦觀全集》。據卷首〈出版緣起〉與演培〈自序〉：民國六十五年（佛曆二五二〇，1976），值演培法師六秩大壽，印順導師與本道、優曇、超塵、隆根諸長老法師發起編集，法師歷年之著述及講記「都凡七百萬言」，分「經釋」、「律釋」、「論釋」、「譯述」、「雜說」五編，共二十八冊（YP00na002，p. 0026a02）。這是《諦觀全集》的初編本。</p>
+<p>其後二十餘年，演培法師在新加坡繼續講說、寫作，講記續有增加。據晴虛法師〈出版緣起序〉與印海法師〈序三〉：演培在台灣的弟子淨明、淨珠法師發起重版，委請正聞出版社的性瀅法師、善音法師整理印行，「立名《演培法師全集》」（YP00na002，p. 0024a01）；晴虛序作於 2005 年 11 月 1 日，印海序作於 2005 年 7 月 27 日。此一重版即今日 CBETA 所收的 34 冊本，CBETA 2026.R3 已完成數位化。</p>
+<p>值得注意的是，關於冊數與字數，諸家說法並不一致：演培自序與出版緣起說初編「二十八冊、七百餘萬言」；晴虛序稱全集「一千餘萬言之多」（YP00na002，p. 0019a06）；印海序則說「四十四冊」（YP00na003，p. 0040a03）；CBETA 數位化的是 <b>34 冊</b>，實測 761.2 萬字符。這些差異並非單純的誇大或誤記，而反映了不同版次、不同收錄範圍的實況——本報告第二章將以實測數據說明：34 冊本大體對應「七百餘萬言」的口徑，但其收錄範圍已與 1976 年的 28 冊本有相當大的位移。</p>
+
+<h3>1.2 生平與法脈：從邵伯到星洲</h3>
+<p>演培法師（1917–1996），俗姓李，學名寶良，江蘇揚州邵伯鎮管家庄人（〈出版緣起〉作「原籍江蘇江都」，邵伯鎮今屬揚州市江都區，兩說所指實同）。父李國踞（一作國琚），母吳氏，兄弟四人，法師居幼。據〈演培長老傳略〉（YP00na001）：十二歲依高郵臨澤福田庵常善和尚剃度；1935 年（十八歲）於寶應福壽院受具足戒，受戒後即被師父推為住持，因志在參學，乃赴上海、寧波。此後一生的主軸，是「參學—講學—著述—弘化」四事。</p>
+
+<table>
+<caption>表 1　演培法師生平要事（據〈演培長老傳略〉YP00na001，參以〈出版緣起〉YP00na002、〈序文〉YP00na003）</caption>
+<thead><tr><th>時間</th><th>事件</th><th>出處</th></tr></thead>
+<tbody>
+<tr><td>1917</td><td>生於江蘇揚州邵伯鎮管家庄，俗姓李，學名寶良。</td><td>YP00na001, p. 0001a04</td></tr>
+<tr><td>十二歲</td><td>禮高郵臨澤福田庵常善和尚剃度。</td><td>YP00na002, p. 0019a14</td></tr>
+<tr><td>1935（十八歲）</td><td>於寶應福壽院受具足戒；受戒後被推為小寺住持，旋赴寧波觀宗寺，入學戒堂學天台教觀，年半之間升至高級研究社、弘法社。</td><td>YP00na001, p. 0002a05、0003a04</td></tr>
+<tr><td>1936–1937</td><td>入廈門閩南佛學院半年，轉江蘇淮陰覺津寺；抗戰起，隨慈航法師赴香港，再入重慶漢藏教理院旁聽，選法尊《菩提道次第廣論》、法舫《俱舍論》、印順《阿含講要》，並受印順靜室講《攝大乘論》。</td><td>YP00na001, p. 0004a01</td></tr>
+<tr><td>1941（二十五歲）</td><td>奉太虛大師命，赴四川合江籌辦法王學院；自感年輕，恭請印順任最高導師，並記錄印順所講《中觀論頌》，後成《中觀論頌講記》。</td><td>YP00na001, p. 0004a07</td></tr>
+<tr><td>1946</td><td>抗戰勝利後回上海，奉太虛命赴杭州武林佛學院主理教務（會覺法師任院長）。</td><td>YP00na001, p. 0005a12</td></tr>
+<tr><td>1948–1949</td><td>應印順函召赴廈門大覺講舍任教；旋與仁俊法師赴香港，協助印順編校《太虛大師全書》，留港三年。</td><td>YP00na002, p. 0020a05；YP00na001, p. 0005a12</td></tr>
+<tr><td>1952</td><td>應李子寬居士邀請到台灣，接辦大醒法師所創「台灣佛教講習會」，力主男女分班（女眾遷中壢圓光寺，男眾留新竹靈隱寺）。</td><td>YP00na001, p. 0006a01</td></tr>
+<tr><td>1957</td><td>秋，繼印順之後出任台北善導寺住持（三年後辭）；任新竹女眾佛學院副院長；應泰國龍華佛教社之請赴泰弘法三十四天、說法三十次，並轉越南、柬埔寨。</td><td>YP00na001, p. 0006a10</td></tr>
+<tr><td>1963</td><td>五月，應慧圓長老尼之請，出任新加坡靈峰菩提學院住持；1967 年重建完成，易名靈峰般若講堂，1979 年辭任。</td><td>YP00na001, p. 0008a01</td></tr>
+<tr><td>1967–1968</td><td>返台，任日月潭玄奘寺住持（翌年晉山）；應聘為台北慧日講堂與法藏寺合辦之太虛佛學院院長（後遷新竹福嚴精舍，更名福嚴佛學院）。</td><td>YP00na001, p. 0008a01</td></tr>
+<tr><td>1981</td><td>在新加坡榜鵝區購地七萬餘尺，興建福慧講堂，創辦新加坡佛教福利協會。</td><td>YP00na001, p. 0010a09</td></tr>
+<tr><td>1985</td><td>舉辦慈恩林安老院；同年興辦慈恩托兒發展中心。</td><td>YP00na001, p. 0011a05、0011a09</td></tr>
+<tr><td>1986、1991</td><td>獲新加坡共和國總統頒授公共服務勳章、公共服務星章。</td><td>YP00na001, p. 0012a10</td></tr>
+<tr><td>1991</td><td>應光明山普覺寺信托會禮請，任該寺住持；五月九日晉山，約八千人出席。</td><td>YP00na001, p. 0015a01</td></tr>
+<tr><td>1992</td><td>受總統委任為新加坡總統宗教和諧理事會佛教代表；興建洗腎中心。</td><td>YP00na001, p. 0012a12、0013a02</td></tr>
+<tr><td>1994</td><td>興建福樂林（社區老人院）、獲生文化培訓中心、青松安樂之家。</td><td>YP00na001, p. 0014a04</td></tr>
+<tr><td>1996</td><td>十一月十日（農曆丙子九月三十）於新加坡福慧講堂圓寂，世壽八十、僧壽六十八、戒臘六十三。</td><td>YP00na001, p. 0017a14</td></tr>
+</tbody>
+</table>
+
+<p>法脈上，演培兼承太虛與印順兩系：太虛稱許其「萬里求法，心願可嘉」，准其入漢藏教理院自由選課，並以法王學院、武林佛學院相委；印順則在漢藏教理院為其開《攝大乘論》，又為其《異部宗輪論語體釋》批閱指正。印海法師〈序三〉更明言，印順導師門下早期有「四哲」之說，四大弟子即妙欽、演培、續明與仁俊（YP00na003，p. 0037a04）。這層師承關係，是理解全集思想取向的關鍵。</p>
+
+<p class="small">按：傳略與序文於若干年份略有出入。如來台年份，傳略繫於 1952 年，出版緣起則謂「民國 40 年（1951）春」應台灣佛教會聘飛錫來台；台灣佛教講習會，傳略說 1952 年接辦大醒法師所創，印海序則謂 1950 年間創辦。本報告正文以傳略為主，異說並存，不強作統一。</p>
+
+<h3>1.3 資料與方法</h3>
+<ul class="clean">
+<li><b>版本與部類。</b>本地佛典庫將此書編為 <b>YP 部類</b>。須說明的是，本地目錄的部類名欄誤標為「太虛大師全書」，但其經號為 YP、XML 卷首題名為「演培法師全集」（The Complete Collected Works of Venerable Yen Pei），與 CBETA Online 的 YP 部類一致，故本報告一律以《演培法師全集》稱之。</li>
+<li><b>全文計量。</b>以 Python 遍歷 YP 部類 53 個文本，去除卷首題名與分隔線後，去空白統計字符數，按冊、按五篇聚合，得表 2、表 3。統計口徑為「字符數」，含標點與科判字，與傳統「字數」口徑不同。</li>
+<li><b>引文定位。</b>以 CBETA XML 的 <code>&lt;pb&gt;</code>（頁）、<code>&lt;lb&gt;</code>（行）標記，將每條引文定位到頁欄行，轉寫為「CBETA 2026.R3, YP32, no. 0038, p. 0087a13」的格式。這使本報告的 YP 引文不僅可逐字覆核，也可直接對回 CBETA Online 的閱讀位置。</li>
+<li><b>核驗工具。</b>以 fodian 的 <code>verify</code> 核驗演培書中所引的 CBETA 典籍。實測 fojin 的 <code>cite --line</code> 不識別 YP 行首（回報「看不懂的 CBETA 行首」），故 YP 原文不以 fojin 作行級核驗，而以本地 XML 為準；CBETA 典籍引文則全部通過 fojin 全庫核驗（結果見第四章至第六章各節）。</li>
+<li><b>收錄範圍的限制。</b>演培〈自序〉所述的「雜說三」至「雜說六」（《南天遊化》、泰國佛教諸篇、《法雨徧施集》、《獅城演說集》、《慶悼雜說集》等），在本地 YP 部類與 CBETA YP 中均未見單行文本，僅存目於序文。因此本報告的計量與分析，嚴格限定於 34 冊本所收的 42 種著作，不代表《諦觀全集》初編 28 冊「雜說」的全貌。</li>
+</ul>
+
+<h2 class="sec" id="s2"><span class="num">第二章</span>全書結構與文獻計量</h2>
+
+<h3>2.1 五篇與 34 冊：結構與字數</h3>
+<p>表 2 將演培自報的五篇字數（1976 年 28 冊本）與 34 冊本實測字符並列。最醒目的落差有三：其一，經釋實測 291.7 萬字符，遠超自報的「一百四十餘萬言」；其二，雜說實測僅 56.8 萬字符，遠低於自報的「一百四十餘萬言」；其三，論釋 289.1 萬與自報 270 餘萬大體相當。原因在於版次的內容位移：34 冊本大量增收了 1976 年以後的講記（勝鬘、彌勒、藥師、六祖壇經、水懺、勸發菩提心文、成佛之道等，多歸入經釋與論釋），同時未收初編「雜說三」至「雜說六」的遊化、演說、悼念文字。因此，<b>34 冊本是一部「重解門、輕雜說」的學術講記型全集</b>，而非初編的完整重印。</p>
+
+<table>
+<caption>表 2　《演培法師全集》五篇結構與字數（實測字符數，去空白）</caption>
+<thead><tr><th>篇</th><th>冊次</th><th>冊數</th><th class="num">自報字數（28 冊本）</th><th class="num">34 冊本實測字符</th><th class="num">佔比</th></tr></thead>
+<tbody>
+<tr><td>經釋</td><td>1–11、25、26</td><td class="num">13</td><td class="num">140 餘萬言</td><td class="num">2,916,535</td><td class="num">38.31%</td></tr>
+<tr><td>律釋</td><td>12–13</td><td class="num">2</td><td class="num">35 萬言</td><td class="num">486,754</td><td class="num">6.39%</td></tr>
+<tr><td>論釋</td><td>14–24、27–28</td><td class="num">13</td><td class="num">270 餘萬言</td><td class="num">2,891,298</td><td class="num">37.98%</td></tr>
+<tr><td>譯述</td><td>29–31</td><td class="num">3</td><td class="num">80 餘萬言</td><td class="num">729,093</td><td class="num">9.58%</td></tr>
+<tr><td>雜說</td><td>32–34</td><td class="num">3</td><td class="num">140 餘萬言</td><td class="num">568,206</td><td class="num">7.46%</td></tr>
+<tr><td>卷首</td><td>YP00na001–003</td><td class="num">—</td><td class="num">—</td><td class="num">20,137</td><td class="num">0.26%</td></tr>
+<tr class="total"><td>合計</td><td>34 冊</td><td class="num">34</td><td class="num">約 700 餘萬言</td><td class="num">7,612,023</td><td class="num">100%</td></tr>
+</tbody>
+</table>
+<p class="tbl-note">說明：自報字數據演培〈自序〉（YP00na003，p. 0043a13–0046a11）與〈出版緣起〉（YP00na002，p. 0026a02）；五項自報數相加約 665 萬，而總稱「七百餘萬言」，為約舉之辭。實測字符含標點、科判與校注字，與「字數」口徑不同；又《心經十二講》為譯述，依 34 冊本次序歸入第 2 冊「經釋」統計。</p>
+
+<h3>2.2 34 冊一覽</h3>
+<p>表 3 列出 34 冊所收著作與實測字符。為便於觀察，書名後括注卷數（依 CBETA 目錄），多卷冊分檔者合為一冊。</p>
+
+<table>
+<caption>表 3　《演培法師全集》34 冊目錄與字符數（去空白）</caption>
+<thead><tr><th class="num">冊</th><th>所收著作（卷數）</th><th class="num">字符數</th><th class="num">佔比</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>金剛般若波羅密經講記（4卷）、金剛經概要（1卷）、金光明經空品講記（4卷）</td><td class="num">211,010</td><td class="num">2.77%</td></tr>
+<tr><td class="num">2</td><td>般若波羅密多心經講記（3卷）、般若波羅密多心經講記（10卷）、心經十二講（12卷）</td><td class="num">196,878</td><td class="num">2.59%</td></tr>
+<tr><td class="num">3</td><td>佛說十善業道經講記（4卷）、佛說八大人覺經講記（1卷）、大寶積妙慧童女經講記（4卷）</td><td class="num">234,213</td><td class="num">3.08%</td></tr>
+<tr><td class="num">4</td><td>勝鬘師子吼一乘大方便方廣經講記（5卷）</td><td class="num">231,721</td><td class="num">3.04%</td></tr>
+<tr><td class="num">5</td><td>維摩詰所說經講記（上）（6卷）</td><td class="num">260,329</td><td class="num">3.42%</td></tr>
+<tr><td class="num">6</td><td>維摩詰所說經講記（下）（9卷）</td><td class="num">209,988</td><td class="num">2.76%</td></tr>
+<tr><td class="num">7</td><td>解深密經語體釋（9卷）</td><td class="num">292,681</td><td class="num">3.84%</td></tr>
+<tr><td class="num">8</td><td>佛說彌勒大成佛經講記（4卷）</td><td class="num">215,985</td><td class="num">2.84%</td></tr>
+<tr><td class="num">9</td><td>華嚴經普賢行願品講記（5卷）</td><td class="num">185,596</td><td class="num">2.44%</td></tr>
+<tr><td class="num">10</td><td>觀世音菩薩普門品講記（4卷）、藥師經講記（4卷）</td><td class="num">239,713</td><td class="num">3.15%</td></tr>
+<tr><td class="num">11</td><td>六祖壇經講記（11卷）</td><td class="num">226,373</td><td class="num">2.97%</td></tr>
+<tr><td class="num">12</td><td>梵網經菩薩戒本講記（7卷）</td><td class="num">353,952</td><td class="num">4.65%</td></tr>
+<tr><td class="num">13</td><td>毘尼日用切要講記（2卷）、八關齋戒十講（12卷）</td><td class="num">132,802</td><td class="num">1.74%</td></tr>
+<tr><td class="num">14</td><td>異部宗輪論語體釋（3卷）</td><td class="num">93,262</td><td class="num">1.23%</td></tr>
+<tr><td class="num">15</td><td>入中論頌講記（5卷）</td><td class="num">277,108</td><td class="num">3.64%</td></tr>
+<tr><td class="num">16</td><td>俱舍論頌講記（上）（4卷）</td><td class="num">198,342</td><td class="num">2.61%</td></tr>
+<tr><td class="num">17</td><td>俱舍論頌講記（中）（2卷）</td><td class="num">211,288</td><td class="num">2.78%</td></tr>
+<tr><td class="num">18</td><td>俱舍論頌講記（下）（4卷）</td><td class="num">198,061</td><td class="num">2.60%</td></tr>
+<tr><td class="num">19</td><td>唯識二十頌講記（2卷）、八識規矩頌講記（6卷）</td><td class="num">190,307</td><td class="num">2.50%</td></tr>
+<tr><td class="num">20</td><td>成唯識論講記（一）（2卷）</td><td class="num">303,836</td><td class="num">3.99%</td></tr>
+<tr><td class="num">21</td><td>成唯識論講記（二）（2卷）</td><td class="num">244,189</td><td class="num">3.21%</td></tr>
+<tr><td class="num">22</td><td>成唯識論講記（三）（2卷）</td><td class="num">232,771</td><td class="num">3.06%</td></tr>
+<tr><td class="num">23</td><td>成唯識論講記（四）（2卷）</td><td class="num">230,002</td><td class="num">3.02%</td></tr>
+<tr><td class="num">24</td><td>成唯識論講記（五）（2卷）</td><td class="num">200,517</td><td class="num">2.63%</td></tr>
+<tr><td class="num">25</td><td>慈悲三昧水懺講記（3卷）</td><td class="num">290,350</td><td class="num">3.81%</td></tr>
+<tr><td class="num">26</td><td>勸發菩提心文講記（4卷）</td><td class="num">121,698</td><td class="num">1.60%</td></tr>
+<tr><td class="num">27</td><td>成佛之道偈頌講記（上）（5卷）</td><td class="num">248,006</td><td class="num">3.26%</td></tr>
+<tr><td class="num">28</td><td>成佛之道偈頌講記（下）（5卷）</td><td class="num">263,609</td><td class="num">3.46%</td></tr>
+<tr><td class="num">29</td><td>大乘佛教思想論（3卷）</td><td class="num">243,546</td><td class="num">3.20%</td></tr>
+<tr><td class="num">30</td><td>小乘佛教思想論（7卷）</td><td class="num">299,467</td><td class="num">3.93%</td></tr>
+<tr><td class="num">31</td><td>天臺性具思想論（3卷）、瑜伽師地論解題（1卷）、攝大乘論解題（1卷）、阿利安文化與佛教的成立（1卷）、中論相關性的論理（1卷）</td><td class="num">186,080</td><td class="num">2.44%</td></tr>
+<tr><td class="num">32</td><td>三寶歌解說（1卷）、佛教的緣起觀（18卷）</td><td class="num">168,092</td><td class="num">2.21%</td></tr>
+<tr><td class="num">33</td><td>印度部派佛教思想觀（12卷）、人間佛陀（4卷）</td><td class="num">220,886</td><td class="num">2.90%</td></tr>
+<tr><td class="num">34</td><td>識法相及其思想演變（13卷）、業及依業而有的輪迴（4卷）</td><td class="num">179,228</td><td class="num">2.35%</td></tr>
+</tbody>
+</table>
+
+<h3>2.3 結構的五個觀察</h3>
+<p><b>觀察一：經釋與論釋雙峰並峙。</b>經釋 38.31%、論釋 37.98%，兩者合計 76.29%；若加上譯述 9.58%，解門著述佔全書 85.87%。相對地，律釋僅 6.39%、雜說僅 7.46%。這說明全集的重心在「解」——講經與講論，而非制度設計、僧制改革或時事評論。演培不是太虛式的「佛教革命家」，而是「經論講說者」。</p>
+<p><b>觀察二：一部《成唯識論講記》佔全集六分之一。</b>第 20–24 冊《成唯識論講記》五冊合計 1,211,315 字符，佔全集 15.92%，是全集最大的一部書；若以單冊計，第 12 冊《梵網經菩薩戒本講記》353,952 字符（4.65%）為單冊之冠。其次為《俱舍論頌講記》三冊 607,691 字符（7.98%）、維摩詰經講記兩冊 470,317 字符（6.18%）、成佛之道偈頌講記兩冊 511,615 字符（6.72%）、解深密經語體釋 292,681 字符（3.84%）、入中論頌講記 277,108 字符（3.64%）。這幾部大書，構成全集的「重鎮」。</p>
+<p><b>觀察三：玄奘譯系佔全書三分之一強。</b>印順序說演培「於善巧化俗外，尤致力於玄奘之譯。《解深密經》、《俱舍論》、《成唯識論》、《異部宗輪論》等諸大部，並精研而廣釋之（佔全書三分之一）」（YP00na003，p. 0027a04）。以 34 冊本實測，若將玄奘譯傳及玄奘系論典相關的講釋合計（表 4），得 2,653,170 字符，佔 34.85%；若併入屬於譯述的《心經十二講》，則為 2,727,543 字符，佔 35.83%。這是一項可以用數字驗證的判斷。</p>
+
+<table>
+<caption>表 4　玄奘譯系相關講釋的字符統計（34 冊本）</caption>
+<thead><tr><th>著作</th><th>冊</th><th class="num">字符數</th><th class="num">佔全集</th></tr></thead>
+<tbody>
+<tr><td>《解深密經語體釋》</td><td>7</td><td class="num">292,681</td><td class="num">3.84%</td></tr>
+<tr><td>《般若波羅蜜多心經講記》（兩種）</td><td>2</td><td class="num">122,505</td><td class="num">1.61%</td></tr>
+<tr><td>《藥師經講記》</td><td>10</td><td class="num">135,409</td><td class="num">1.78%</td></tr>
+<tr><td>《成唯識論講記》</td><td>20–24</td><td class="num">1,211,315</td><td class="num">15.92%</td></tr>
+<tr><td>《俱舍論頌講記》</td><td>16–18</td><td class="num">607,691</td><td class="num">7.98%</td></tr>
+<tr><td>《異部宗輪論語體釋》</td><td>14</td><td class="num">93,262</td><td class="num">1.23%</td></tr>
+<tr><td>《唯識二十頌講記》</td><td>19</td><td class="num">40,982</td><td class="num">0.54%</td></tr>
+<tr><td>《八識規矩頌講記》</td><td>19</td><td class="num">149,325</td><td class="num">1.96%</td></tr>
+<tr class="total"><td>合計（不含《心經十二講》）</td><td>—</td><td class="num">2,653,170</td><td class="num">34.85%</td></tr>
+<tr><td>另加《心經十二講》（譯述）</td><td>2</td><td class="num">74,373</td><td class="num">0.98%</td></tr>
+<tr class="total"><td>合計（含《心經十二講》）</td><td>—</td><td class="num">2,727,543</td><td class="num">35.83%</td></tr>
+</tbody>
+</table>
+<p class="tbl-note">說明：玄奘譯《心經》兩種講記（YP02n0004、YP02n0005）與《藥師經講記》皆以玄奘譯本為底本；《八識規矩頌》為玄奘所作頌；《異部宗輪論》為玄奘譯。本表僅計「講釋」類，不含譯述中的《心經十二講》時為 34.85%。</p>
+
+<p><b>觀察四：講記體的文字特徵。</b>除《解深密經語體釋》與《異部宗輪論語體釋》為演培親筆（自序：「除《解深密經語體釋》，是自己親筆寫的，其他都是在港、越、星、馬各地弘法說法時，由諸聞法弟子之所記錄的」），其餘大多為講說筆錄。因此文本中保留了大量「題前概說」「懸論」「科判（甲一、乙一、丙一……）」「結說」的結構，以及「諸位法師！諸位居士！」的現場口吻。這使全集兼具兩重性質：既是義理講釋，也是二十世紀中後期華人佛教講經活動的實錄。</p>
+<p><b>觀察五：譯述是「一個人的日文佛學時代」。</b>譯述 9.58% 集中於第 29–31 冊及第 2 冊《心經十二講》，主體是木村泰賢《大乘佛教思想論》《小乘佛教思想論》與安藤俊雄《天臺性具思想論》。這批譯稿成於 1950 年代演培初到台灣、主持台灣佛教講習會時期（自序：「這是我初到臺灣時，主持臺灣佛教講習會教務之餘，學習日文所試譯的」）。其篇幅雖不及經釋、論釋，卻是理解他「義理與歷史並重」治學轉向的鑰匙。</p>
+
+<h3>2.4 主題詞頻：全集的「關鍵詞地圖」</h3>
+<p>表 5 為全文本（含卷首）去空白後的詞頻統計。需強調：詞頻只是「話題分佈」的粗線索，受所講經論的題材影響極大——例如「戒」字高頻主要來自《梵網經菩薩戒本講記》與《八關齋戒十講》，「禪」字主要來自《六祖壇經講記》，不能直接當作思想重要性的排序。但從中仍可看出：菩薩（20.6 次／萬字）、空（17.8）、戒（13.7）三者遙遙領先，般若（5.6）、唯識（5.4）、禪（4.4）、緣起（4.2）緊隨其後，而「天臺」（1.3）、「如來藏」（1.1）、「中觀」（0.9）、「部派」（0.7）相對低頻。這與「以性相為本、兼攝空有、歸於行持」的整體印象相符。</p>
+
+<table>
+<caption>表 5　《演培法師全集》主題詞頻（去空白全文本 7,612,023 字符）</caption>
+<thead><tr><th>詞</th><th class="num">次數</th><th class="num">每萬字</th><th>詞</th><th class="num">次數</th><th class="num">每萬字</th></tr></thead>
+<tbody>
+<tr><td>菩薩</td><td class="num">15,646</td><td class="num">20.6</td><td>淨土</td><td class="num">1,998</td><td class="num">2.6</td></tr>
+<tr><td>空</td><td class="num">13,562</td><td class="num">17.8</td><td>菩提心</td><td class="num">1,751</td><td class="num">2.3</td></tr>
+<tr><td>戒</td><td class="num">10,415</td><td class="num">13.7</td><td>人間</td><td class="num">1,471</td><td class="num">1.9</td></tr>
+<tr><td>般若</td><td class="num">4,235</td><td class="num">5.6</td><td>天臺</td><td class="num">961</td><td class="num">1.3</td></tr>
+<tr><td>唯識</td><td class="num">4,138</td><td class="num">5.4</td><td>如來藏</td><td class="num">840</td><td class="num">1.1</td></tr>
+<tr><td>禪</td><td class="num">3,369</td><td class="num">4.4</td><td>阿賴耶</td><td class="num">1,279</td><td class="num">1.7</td></tr>
+<tr><td>緣起</td><td class="num">3,175</td><td class="num">4.2</td><td>俱舍</td><td class="num">1,170</td><td class="num">1.5</td></tr>
+<tr><td>成佛</td><td class="num">2,710</td><td class="num">3.6</td><td>彌勒</td><td class="num">1,103</td><td class="num">1.4</td></tr>
+<tr><td>懺</td><td class="num">2,178</td><td class="num">2.9</td><td>中觀</td><td class="num">719</td><td class="num">0.9</td></tr>
+<tr><td>性空</td><td class="num">1,278</td><td class="num">1.7</td><td>部派</td><td class="num">531</td><td class="num">0.7</td></tr>
+</tbody>
+</table>
+<p class="tbl-note">說明：統計以本地 YP 部類純文本為底，去空白後計數，未作同義詞合併（如「天臺」不計入「天台」，「空」包含「空性」「二空」等詞中的「空」字）。</p>
+
+<h2 class="sec" id="s3"><span class="num">第三章</span>思想總綱：承虛公之統，秉導師之學</h2>
+
+<h3>3.1 三條思想血脈</h3>
+<p>演培的學思來路，可從三條線索理解。第一是<b>觀宗天臺</b>：他十八歲受具後入寧波觀宗寺弘法社，年半之間由初級學戒堂升至高級研究社、弘法社，這是他「講說」能力的養成階段；印順序即點出：「法師長於講說，其受觀宗之影響歟！」（YP00na003，p. 0028a03）。第二是<b>漢藏教理院的性空與唯識</b>：他在此旁聽法尊、法舫、印順的課程，並在靜室受印順講《攝大乘論》，自此確立以「性相」為本的學術方向。第三是<b>日本佛學</b>：1950 年代在台灣自學日文，譯出木村泰賢、安藤俊雄等人著作，補上「歷史演化」的視角。</p>
+<p>印順在序中對其學術性格的概括最為精要：「法師之學，蓋重於化導；以性相為本，前承天臺而略及近代之學者也！」（YP00na003，p. 0028a10）「重於化導」是目的，「性相為本」是根柢，「前承天臺」是出身，「略及近代之學」是譯述所帶來的歷史意識。這四句話，幾乎可以作為全集的閱讀綱領。</p>
+
+<h3>3.2 太虛與印順之間：三大體系的同異</h3>
+<p>《解深密經語體釋》自序是全集少見的「思想自述」文字。演培在此比較太虛與印順對大乘三大體系的判分：</p>
+<blockquote class="q">
+<p>「虛公大師從馬鳴、龍樹、無著的一貫大乘中，將大乘佛法，分為法性空慧、法相唯識、法界圓覺的三大宗，而以真常先於性空的流出。印公導師從印度佛教思想流變的進展中，將大乘佛法，分為性空唯名、虛妄唯識、真常唯心的三大系，而以性空先於真常的流出。」</p>
+<span class="src">〈自序〉，《解深密經語體釋》，YP07n0012（CBETA 2026.R3, YP07, no. 0012, p. a009a07–a009a09）</span>
+</blockquote>
+<p>他隨即指出：「二公對於性空、真常兩大思想的誰先誰後，雖曾一度展開爭辯，但三大思想體系的劃分，大體是相同的」（p. a009a10）。這段話表明，演培對師門內部的分歧有清楚自覺，但他選擇「和會」而非「站隊」。他對真常唯心的態度尤其值得注意：</p>
+<blockquote class="q">
+<p>「說真常唯心的思想，多少有點離開佛法的正宗，不是佛法正常的開展，固然是可以的；但若根本否認這一思想的存在，那實在是不可以的。」</p>
+<span class="src">〈自序〉，《解深密經語體釋》，YP07n0012（p. a009a14）</span>
+</blockquote>
+<p>這是一種「承認其存在、但加以抉擇」的立場：真常唯心在思想史上是實際存在的系絡，不能像某些學者那樣一筆抹殺；但它「多少有點離開正宗」，則是可以批評、洗煉的。這種分寸感，使他在講《勝鬘》《維摩》《六祖壇經》等真常系典籍時，既能同情地講出其中義理，又不至於將之等同於「了義」的全部。這也解釋了為何他的講述對象橫跨性空、唯識、真常三系，而思想重心仍落在玄奘系。</p>
+
+<h3>3.3 語體化作為方法論</h3>
+<p>全集最自覺的方法論口號，是「語體」。印順序說：「其平生著述，適應時會，以語體為文，實便初學。」（YP00na003，p. 0028a04）出版緣起說得更清楚：「法師以經論之文字艱深，初學為難，故所有著述，及弟子筆錄，概以語體文出之。文既淺暢，義復顯了，讀者稱之。」（YP00na002，p. 0025a11）傳略則歸結其目的：「長者為利導有情，隨機設教，應病與藥，一律用語體文述說，使讀者能即讀、即知、即行、即修是度生之良法，救眾生之寶鑒。」（YP00na001，p. 0008a12）</p>
+<p>「語體化」在演培這裡不是修辭偏好，而是面對「古譯經論與現代讀者斷裂」的時代診斷。他講《成唯識論》《俱舍論》《解深密經》，對象往往不是專業學者，而是佛學院學生與一般信眾；因此他大量使用「題前概說」交代作者、譯者、版本、經題、宗要，再以科判分層、逐句解釋。這種「學術導讀＋通俗講解」的雙層結構，是全集最基本的文體單元。</p>
+
+<h3>3.4 「述而不作」的自我定位</h3>
+<p>然而，演培對「語體化」的評價極低，甚至近乎自我否定。自序說：</p>
+<blockquote class="q">
+<p>「集中所有的思想理論，都不是從自己心靈中流露出來的，只不過對佛所說經典及大小乘賢聖所造論典，加以語體化而已。」</p>
+<span class="src">演培〈自序〉，YP00na003（p. 0047a01）</span>
+</blockquote>
+<blockquote class="q">
+<p>「我深知自己的智力太差，學力有限，當然不能寫出有思想有理論有體系的論書，只好就自己能力所能做得到的，寫些通俗的經論註釋，以方便接引初心學佛者。」</p>
+<span class="src">演培〈自序〉，YP00na003（p. 0047a09）</span>
+</blockquote>
+<p>但這種自謙不能簡單讀作「沒有思想」。他緊接著交代了自己的詮釋立場：「我所講記的各個經論，雖說亦有依於古德註疏，但大多數還是依於太虛大師及印順導師這條思想路線的」（p. 0047a12）。換言之，他的「述」是有選擇、有判準的「述」：以性相為本，以導師的思想路線為軸，對古德註疏與日本學說進行取捨。他的原創性不在於提出新宗義，而在於<b>選擇講什麼、如何分層、如何把學術史知識帶進講記</b>。全集之所以能成為二十世紀華人佛教最重要的「經論普及工程」之一，正得力於這種「述而不作」的自覺。</p>
+
+<h2 class="sec" id="s4"><span class="num">第四章</span>印度佛教的歷史重建：從部派到唯識</h2>
+
+<p>全集最具「學術史」性格的，是第 32–34 冊的幾部專論，以及第 14 冊《異部宗輪論語體釋》。它們不是經論註釋，而是演培自己組織的印度佛教史講稿，構成他講經的「歷史底座」。</p>
+
+<h3>4.1 《異部宗輪論語體釋》：第一部論釋</h3>
+<p>這是演培最早出版的論書註釋。據其自序：民國三十七年（1948）春，他在上海玉佛寺為佛學院學生講《異部宗輪論》，「至諸部宗義時，屢見有其宗義，為後代大乘思想之先河，乃深感於欲知大乘各系思想之淵源，須於小乘各部宗義中以求之！」（YP14n0021，p. a005a11）隨講隨寫，至有部系宗義而止；殘稿存篋年餘，到香港後續成，1950 年印行，是他「出版佛教論書註釋的第一次嘗試」。</p>
+<p>此書的體例已具後來講記的雛形：先「開題」，比較《十八部論》（鳩摩羅什譯）、《部執異論》（真諦譯）、《異部宗輪論》（玄奘譯）三種譯本，考作者世友、論題、論文組織、學派分化動因；再逐章「論釋」，分「頌明造論之因緣」「文敘分部及宗義」等。全書的核心關懷，見於自序開端：</p>
+<blockquote class="q">
+<p>「原小乘為佛法之根本，大乘為佛法之發皇；不究小乘，則不知佛法之源遠流長，不讀大乘，則不審佛法之宏偉廣大；必大小兼習，二利並行，方得窺見佛法之全貌也！」</p>
+<span class="src">演培〈自序〉，《異部宗輪論語體釋》，YP14n0021（p. a005a07）</span>
+</blockquote>
+<p>這一段話，可視為他全部「小乘—大乘」講釋的總綱。他既不輕小乘，也不以大乘壓小乘，而是主張「大小兼習」。這與印順「以佛法研究佛法」的史學態度一脈相承。</p>
+
+<h3>4.2 《印度部派佛教思想觀》：三種分期與分裂動因</h3>
+<p>《印度部派佛教思想觀》共十二講，是演培在海外講學的講稿。開篇即提出「印度佛教的分期觀」，並列舉三種分期法：一般學者的「原始—部派—大乘」三期；太虛的「小行大隱—大主小從—密主顯從」三期；印順的五期說。三者的對照，見表 6。</p>
+
+<table>
+<caption>表 6　印度佛教的三種分期（據《印度部派佛教思想觀》第一講，YP33n0039，p. 0001a03–0011a13）</caption>
+<thead><tr><th>分期者</th><th>期數</th><th>內容</th></tr></thead>
+<tbody>
+<tr><td>一般學者</td><td class="num">3</td><td>原始佛教 → 部派佛教 → 大乘佛教</td></tr>
+<tr><td>太虛大師</td><td class="num">3</td><td>小行大隱（初五百年）→ 大主小從（第二期）→ 密主顯從（第三期）</td></tr>
+<tr><td>印順導師</td><td class="num">5</td><td>聲聞為本之解脫同歸 → 傾向菩薩之聲聞分流 → 菩薩為本之大小綜合 → 傾向如來之菩薩分流 → 如來為本之梵佛一體</td></tr>
+</tbody>
+</table>
+
+<p>演培在書中先引太虛「一、小行大隱的時期；二、大主小從的時期；三、密主顯從的時期」（p. 0004a03），再詳述印順五期：「一、聲聞為本之解脫同歸；二、傾向菩薩之聲聞分流；三、菩薩為本之大小綜合；四、傾向如來之菩薩分流；五、如來為本之梵佛一體」（p. 0007a01）。他對三說不偏取一家，而是把它們當作「分期模型」並置，讓讀者看出：同一段印度佛教史，可以按「思想主流」分，也可以按「聲聞與菩薩的張力」分。這種「模型意識」，正是他從日本佛教學與印順史學中獲得的訓練。</p>
+<p>他更列舉部派分裂的十項動因：僧制的民主自由、師承的各自有異、語文的運用不同、時代的趨勢所使、區域的文化熏染、觀點的不盡相同、傳說的紛歧複雜、彼此的習性懸殊、尊古出新的有異、聖典的存有異說。全書後半則逐一處理部派時代的具體論題：佛陀觀（佛身有漏無漏、佛語了不了義、佛意遍不遍知）、菩薩觀（修學中的菩薩、正覺前的菩薩）、聖果觀（羅漢資格、聖果有退無退）、時間觀（有部系與大眾系）、假實觀（有部系、經部系、說假部）等。這些論題，後來都成為他講《俱舍》《成唯識》《入中論》時的思想背景。</p>
+
+<h3>4.3 《佛教的緣起觀》：以緣起統攝全體佛法</h3>
+<p>《佛教的緣起觀》十八卷，是全集「雜說」類中篇幅最大的一部（127,401 字符）。其開篇即點明綱領：</p>
+<blockquote class="q">
+<p>「緣起，可說是佛法的核心，是佛法不共其他思想的唯一特質！」</p>
+<span class="src">《佛教的緣起觀》，YP32n0038（CBETA 2026.R3, YP32, no. 0038, p. 0087a13）</span>
+</blockquote>
+<blockquote class="q">
+<p>佛法不共一般宗教以及世間學說的，其根本特質在「緣起性空」。</p>
+<span class="src">〈佛教的根本特質是什麼〉，《佛教的緣起觀》，YP32n0038（p. 0168a01）</span>
+</blockquote>
+<p>全書前三分之一，依「緣起的重要—定義—內容—二律—時觀—分位—遮計—種類—緣起與緣生—緣起無自性」逐層展開。他對緣起的定義，取《雜阿含》「此有故彼有，此生故彼生；此無故彼無，此滅故彼滅」（p. 0091a03）；對十二緣起，則強調其「螺旋形」的時間觀，反對把十二支機械地分配為三世或胎生階段。後三分之二，則將緣起觀鋪展為一部「緣起思想史」：根本及部派佛教的緣起觀、性空及唯識佛教的緣起觀、真常佛教（天台、華嚴）的緣起觀，最後收於「空義的開展」「空有二宗的有無自性觀」「我法二空觀」及佛護、清辨關於論理法運用的論爭。這實際上是用「緣起」這一條線，把全體印度佛教與中國佛教串聯起來。</p>
+<p>值得注意的是，他對「空」的界定十分強調「不破壞一切」：</p>
+<blockquote class="q">
+<p>「空是緣起的空，不但不破壞一切，而且要成立一切。」</p>
+<span class="src">〈自序〉，《入中論頌講記》，YP15n0022（p. a003a08）</span>
+</blockquote>
+<p>這句話雖出自《入中論頌講記》自序，卻可與《緣起觀》對讀：他的「空」不是虛無，而是「緣起故空、空故緣起」的中道。這也是他反覆講《金剛經》《心經》《中論》《入中論》的共同基調。</p>
+
+<h3>4.4 《識法相及其思想演變》：一部唯識學史</h3>
+<p>《識法相及其思想演變》十三卷（129,526 字符），是全集第 34 冊的開卷之作。它從「原始佛教唯心說的探究」開始，追問「小乘教中有沒有唯心思想」，再依部派的「六識一體別體論」、佛教心理分析（心識體用、情態）、「唯識宗名的安立」（法相宗、唯識宗、普為乘教、應理圓實）、「識變觀」、「賴耶論」、《密嚴經》五法觀、受想別立為蘊、五蘊次第、六根觀等，層層推進。開篇的提問方式很能說明其方法：</p>
+<blockquote class="q">
+<p>「佛法是否唯心論，在佛教的學者間，不能說沒有諍論」</p>
+<span class="src">《識法相及其思想演變》，YP34n0041（CBETA 2026.R3, YP34, no. 0041, p. 0001a04）</span>
+</blockquote>
+<p>他沒有直接宣稱「佛法是唯心論」，而是先承認爭議，再從原始經典與部派思想中尋找「阿賴耶識」的前驅。這種「先溯源、再立宗」的寫法，與他譯介木村泰賢《小乘佛教思想論》的動機一致：要理解大乘唯識，必須先理解部派與阿含的根。</p>
+
+<h3>4.5 《人間佛陀》與《業及依業而有的輪迴》</h3>
+<p>《人間佛陀》四卷（77,391 字符）以傳記體敘述釋尊「成正覺前—成正覺後—入滅」的一生，末尾的結說最具思想史意義。他先強調佛陀的歷史性：「人間佛陀不但是歷史上的偉大聖者」（p. 0485a12）；接著批評將佛陀神化的傾向：「如有以為佛是非人間的，而想像為神乎其神的什麼神，那無疑不是我佛的嫡骨兒孫！」（p. 0485a14）最後引印順〈佛在人間〉的末段作結：</p>
+<blockquote class="q">
+<p>「佛陀是人間的，我們要遠離擬想，理解佛在人間的確實性，確立起人間正見的佛陀觀。」</p>
+<span class="src">《人間佛陀》，YP33n0040（引印順〈佛在人間〉，CBETA 2026.R3, YP33, no. 0040, p. 0486a03）</span>
+</blockquote>
+<p>而印順該文所引的「諸佛世尊皆出人間，不在天上成佛也」（p. 0486a09），原出《增壹阿含經》卷二十六，經文作「佛世尊皆出人間，非由天而得也」（CBETA 2026.R3, T02, no. 0125, p. 0694a04；fojin 全庫逐字命中）。演培在《梵網經菩薩戒本講記》中亦引作「諸佛世尊皆出人間，終不在天上成佛也」，可見此句是他反覆用以說明「人間佛陀」的核心證據。</p>
+<p>《業及依業而有的輪迴》四卷（49,702 字符）則從「業力說」（業的定義、體用、十四種分類、潛力所在）講到「輪迴說」（各宗教、各哲學、佛教依業輪迴、輪迴說的特色與事實證明）。其結論把輪迴從「消極的宿命」轉為「積極的自由」：</p>
+<blockquote class="q">
+<p>「佛法的輪迴說，是以人為升沉的樞紐，一個取決於各人本身的行為，因而啓示人們要自己掌握自己的命運，並且要人知道輪迴是不理想的。」</p>
+<span class="src">《業及依業而有的輪迴》，YP34n0042（CBETA 2026.R3, YP34, no. 0042, p. 0391a13）</span>
+</blockquote>
+<blockquote class="q">
+<p>「不但不是消極忍受，而是積極的爭取身心自由！」</p>
+<span class="src">同上（p. 0392a02）</span>
+</blockquote>
+<p>這兩段與《人間佛陀》合觀，可見其「人間佛教」的理論基礎：佛陀是歷史中的人，輪迴是個人行為的因果，解脫是現世可以爭取的自由。這不是將佛法世俗化，而是將佛法從「天化」「鬼化」拉回「人間」——與太虛、印順的「人生佛教／人間佛教」一脈相承。</p>
+
+<h3>4.6 小結：歷史縱軸與講經的底座</h3>
+<p>如果說《異部宗輪論語體釋》《印度部派佛教思想觀》《佛教的緣起觀》《識法相及其思想演變》《人間佛陀》《業及依業而有的輪迴》這六部書構成全集的「印度佛教史組曲」，那麼它們的功能，是為第 5、6 章的經論講釋提供「歷史定位」：講《俱舍》時，他知道那是部派佛教「說一切有部」的集大成；講《成唯識》時，他知道那是「虛妄唯識」系在部派阿賴耶思想上的完成；講《入中論》時，他知道那是中觀應成派對瑜伽行派的回應；講《勝鬘》《維摩》《壇經》時，他知道那是「真常唯心」系在中國的展開。這種「以史帶論、以論證史」的講法，使他的講記不同於傳統註疏的「依文解義」，而帶有近代佛學的「思想史」性格。</p>
+
+<h2 class="sec" id="s5"><span class="num">第五章</span>論典講釋：俱舍、唯識、中觀、成佛之道</h2>
+
+<h3>5.1 《俱舍論頌講記》：從有部到經部的「革新」</h3>
+<p>《俱舍論頌講記》三冊（607,691 字符，佔全集 7.98%）是演培在台灣佛教講習會、善導寺等地講《俱舍論頌》的記錄。卷首「懸論」先考作者世親的生年、出家、思想，再論《俱舍》與《大毘婆沙論》的關係、與《雜心論》的組織對照、思想淵源與組織次第。他對《俱舍》的定位，有兩段關鍵判斷：</p>
+<blockquote class="q">
+<p>「《俱舍》在大小二乘的中間，似謀有空二說的調和折衷。」</p>
+<span class="src">演培〈自序〉，《俱舍論頌講記》，YP16n0023（p. a016a08）</span>
+</blockquote>
+<blockquote class="q">
+<p>「《俱舍論》的思想，是小乘教中最發達者，因而可說他居於將欲步入大乘之域的最重要的地位。」</p>
+<span class="src">同上（p. a016a13）</span>
+</blockquote>
+<p>在「思想的革新」一節，他特別表彰世親「站在本宗的立場上，批評本宗的學術思想」：</p>
+<blockquote class="q">
+<p>「作者作論的態度，是取不偏不黨的主義，所以他雖出家於有部，為有部宗的學者，卻站在本宗的立場上，批評本宗的學術思想……不能不說是思想上的一個偉大革新！」</p>
+<span class="src">《俱舍論頌講記》，YP16n0023（p. 0024a07–0025a02）</span>
+</blockquote>
+<p>這種對「思想革新」的敏感，與他講《成唯識論》時對護法、安慧之爭的處理，以及講《入中論》時對清辨、月稱之爭的處理，是同一種史學眼光：他不是把論典當作靜態的教義，而是當作學派對話中的「動態文本」。</p>
+
+<h3>5.2 《成唯識論講記》：全集的重心</h3>
+<p>《成唯識論講記》五冊 1,211,315 字符，佔全集 15.92%，是演培用力最深、篇幅最大的著作。卷首「題前概說」多達十四節：本論偈頌的作者、弘傳緣起、產生經過、譯出年時、內容略說、所依經論、主要章疏、譯者簡史、傳弘法將、唯識的意義、崇高的地位、佛說唯心的特徵、唯識思想的萌芽、唯識思想的系統。這種「概說」的規模，在近代講記中少見，實際等於一部「成唯識論導讀」。</p>
+<p>他解「唯識」二字，先舉《成唯識論述記》序的遮表義：</p>
+<blockquote class="q">
+<p>「唯謂簡別，遮無外境；識謂能了，詮有內心」</p>
+<span class="src">《成唯識論講記（一）》，YP20n0026（CBETA 2026.R3, YP20, no. 0026, p. 0105a09；引《成唯識論述記》卷1，CBETA, T43, no. 1830, p. 0229b23；fojin 全庫逐字命中）</span>
+</blockquote>
+<p>再分「約遮表」「約破執」「約教觀」三義，最後歸結為：</p>
+<blockquote class="q">
+<p>「這就是以唯遮偏有，以識遮偏空，標誌非有非空的中道。」</p>
+<span class="src">同上（p. 0106a05）</span>
+</blockquote>
+<p>這一解釋緊扣《成唯識論》的「中道」性格：唯識不是「唯心」的獨斷論，而是遮遣外境實有、內心空無二執的中道。他又以「總門唯識」（萬有皆不離識）與「別門唯識」（識自相、識相應、識所變、識分位、識實性）解析五位百法，並詳引《成唯識論》卷七「識言總顯一切有情各有八識」一段（CBETA, T31, no. 1585, p. 0039c20；fojin 全庫逐字命中）。這些講解，把窺基一系繁複的名相之學，轉譯為現代讀者可以逐步跟進的論證。</p>
+
+<h3>5.3 《入中論頌講記》：應成中觀的判教座標</h3>
+<p>《入中論頌講記》一冊 277,108 字符（3.64%），是全集唯一以中觀論典為對象的長篇講記。卷首「懸論」先介紹月稱生平、論題、內容，再「略談中觀的學派」，把印度中觀分成四類（表 7）：</p>
+
+<table>
+<caption>表 7　演培所分的中觀學派（據《入中論頌講記》懸論，YP15n0022，p. 0013a05–0020a02）</caption>
+<thead><tr><th>分類依據</th><th>學派</th><th>代表人物</th><th>主張</th></tr></thead>
+<tbody>
+<tr><td rowspan="2">就立名言邊</td><td>許有外境之經部行中觀師</td><td>清辨</td><td>世俗名言中承認外境實有，隨經部師。</td></tr>
+<tr><td>不許外境之瑜伽行中觀師</td><td>靜命、蓮花戒</td><td>世俗名言中不承認外境，隨瑜伽師。</td></tr>
+<tr><td rowspan="2">就立勝義邊</td><td>現空交融之如幻派</td><td>靜命等</td><td>即有而空，空有不二，如幻如化。</td></tr>
+<tr><td>泯絕戲論之無住派</td><td>月稱等</td><td>一切法不可得，不可得亦不可得，畢竟空寂。</td></tr>
+</tbody>
+</table>
+
+<p>他並以天台「圓空／但空」比附「如幻派／無住派」，顯示其解釋視野仍帶有天台學的底色。自序則把全書的義理主軸說得極清楚：</p>
+<blockquote class="q">
+<p>「空是佛法的特質，亦是佛法與世法不同的根本所在。」</p>
+<span class="src">演培〈自序〉，《入中論頌講記》，YP15n0022（p. a002a02）</span>
+</blockquote>
+<blockquote class="q">
+<p>「所以空宗說空的特點，在於說明性空即緣起，緣起即性空，空有是相互交融的。」</p>
+<span class="src">同上（p. a002a09）</span>
+</blockquote>
+<p>這段自序同時批評了兩種偏差：一是把空理解為「什麼都沒有」，二是把緣起與空割裂。他的「空有交融」說，既是《入中論》的義理核心，也是他貫穿《緣起觀》《金剛經》《心經》講記的統一線索。</p>
+
+<h3>5.4 《解深密經語體釋》：親筆撰述的唯識綱領</h3>
+<p>《解深密經語體釋》九卷 292,681 字符（3.84%），是演培少數親筆撰寫的著作（自序：「除《解深密經語體釋》，是自己親筆寫的」）。全書結構為「總敘全經旨意」（梵本與譯本、本經組織、經題、特勝）—「別釋勝義了義」—「正釋經文」八品。其重要性有三：第一，它是《解深密經》的完整語體釋，把唯識學的根本經典從「三性三無性」「勝義諦相」「心意識相」到「分別瑜伽品」「地波羅蜜多品」「如來成所作事品」逐品講清；第二，它保存了演培對太虛、印順三大系判分的最系統表述（見 3.2）；第三，它是「解深密—成唯識」這一唯識學主線的入口，與《成唯識論講記》五冊形成「經—論」配套。</p>
+
+<h3>5.5 《成佛之道偈頌講記》：講師說法的「道次第」</h3>
+<p>《成佛之道偈頌講記》兩冊 511,615 字符（6.72%），是演培對印順《成佛之道》偈頌的講記。自序說：「印順論師的《成佛之道》，是一部有組織有系統的力著」（p. a001a04），他「在臺在星，曾經多次講說」。此書最特別之處，是他講說的次序：先講〈大乘不共法章〉，再回頭講〈三乘共法章〉、〈五乘共法章〉、〈聞法趣入章〉，最後講〈歸敬三寶章〉。他解釋這個「倒講」的理由：</p>
+<blockquote class="q">
+<p>「如不激發學佛者發菩提心，共本佛陀的慈悲精神，以最極清淨的如來正法，改善凶惡無比的人心，治療人類惡毒的心病，從事紊亂世界的挽救，勢必會有同歸於盡一天，這是多麼令人可怕的一幅畫面！」</p>
+<span class="src">演培〈自序〉，《成佛之道偈頌講記（上）》，YP27n0029（p. a002a10）</span>
+</blockquote>
+<p>又說：「發心嚴土熟生的菩薩，是要『法門無量誓願學』的，不可棄捨小乘而架空的學大乘」（p. a003a03）。這兩段話，把《成佛之道》的「五乘共法—三乘共法—大乘不共法」結構，與他對時代人心的判斷結合起來：先發大心，再補小乘與人天基礎，這正是他「人間佛教」的實踐版本。</p>
+
+<h3>5.6 講釋方法：題前概說、科判、結說</h3>
+<p>綜合上述幾部大書，可歸納出演培講釋的固定程式：</p>
+<ol class="steps">
+<li><b>題前概說（懸論）：</b>交代作者、譯者、版本、經題、宗要、組織次第，有時多達十四節，等於一篇學術導論。</li>
+<li><b>科判：</b>以「甲一、乙一、丙一……」分層，先總後別，使長篇經論的結構一目了然。</li>
+<li><b>逐句／逐頌解釋：</b>先銷文，再釋義，遇名相則引《述記》《光記》《大智度論》等註疏，遇爭議則并列異說。</li>
+<li><b>結說：</b>每品或每章末以「結說」「結論」收束，回到修行或判教的總體意義。</li>
+</ol>
+<p>這種程式看似傳統，實則融合了近代佛學院的「講義體」與傳統註疏的「科判體」。它的優點是清晰、可複製、適合教學；限制則是「述」多於「作」，義理的深度往往取決於所依據的註疏與師說，較少展開獨立論證。</p>
+
+<h2 class="sec" id="s6"><span class="num">第六章</span>經釋與信仰實踐：般若、淨土、戒律、懺法</h2>
+
+<p>如果說論釋是「解門」，經釋與律釋則是「行門」的理論基礎。演培的經釋有一個共同特色：他很少停留在經文的文獻考證，而是把每一部經放回「眾生的實際需要」中講——般若為破執，淨土為安頓生死，戒律為僧團與在家眾的根基，懺法為消業與安心。</p>
+
+<h3>6.1 般若系：從《金剛經》到《心經》</h3>
+<p>般若系講記包括《金剛般若波羅密經講記》（4 卷，125,645 字符）、《金剛經概要》、《般若波羅密多心經講記》兩種（3 卷、10 卷）、《心經十二講》（譯述）、《金光明經空品講記》。其中《金剛經講記》自序說：</p>
+<blockquote class="q">
+<p>「《金剛經》是般若的總綱，般若又為一切佛法的總綱。」</p>
+<span class="src">演培〈自序〉，《金剛般若波羅密經講記》，YP01n0001（CBETA 2026.R3, YP01, no. 0001, p. 0002a01）</span>
+</blockquote>
+<blockquote class="q">
+<p>「此經流傳不絕，就是佛種不斷。」</p>
+<span class="src">同上（p. 0002a03）</span>
+</blockquote>
+<p>他把《金剛經》的「般若道次第」判為「發心菩提—伏心菩提—明心菩提—出到菩提—究竟菩提」等階段，並以「離相」為貫串。這種講法，與他在《緣起觀》《入中論》所說的「空是緣起的空，不但不破壞一切，而且要成立一切」互相呼應：般若的「空」不是否定因果，而是「無住生心」的實踐智慧。</p>
+
+<h3>6.2 淨土系：東方、西方、上方三重地圖</h3>
+<p>演培的淨土講記有三部代表作：《佛說彌勒大成佛經講記》（4 卷）、《藥師經講記》（4 卷）、《觀世音菩薩普門品講記》（4 卷），另有《華嚴經普賢行願品講記》（5 卷）、《勝鬘經講記》、《維摩詰經講記》。他對淨土的整體看法，見於《彌勒大成佛經講記》開篇：</p>
+<blockquote class="q">
+<p>「《藥師經》是講的東方淨土，諸位已經知道，現在講《佛說彌勒大成佛經》，是講的此界上方淨土。」</p>
+<span class="src">《佛說彌勒大成佛經講記》，YP08n0013（CBETA 2026.R3, YP08, no. 0013, p. 0002a09）</span>
+</blockquote>
+<p>他依印順《淨土新論》將淨土分為「五乘共、三乘共、大乘不共」三類，並強調「淨土是貫通整個佛法的」，不是彌陀一家的專利。在《藥師經講記》中，他把東西兩大淨土判為對應兩種眾生需求：</p>
+<blockquote class="q">
+<p>「以東方淨土的藥師法門，適應要求現生樂的眾生；以西方淨土的彌陀法門，適應要求後生樂的眾生」</p>
+<span class="src">《藥師經講記》，YP10n0016（CBETA 2026.R3, YP10, no. 0016, p. 0241a06）</span>
+</blockquote>
+<p>但他同時提醒：「如停滯在現生樂及後生樂，而不向究竟解脫樂邁進，就有負佛陀悲心慈意。」（同書 p. 0241a09）這使他的淨土觀帶有「人間性」與「究竟性」的雙重張力：既肯定現世安樂（藥師法門），也導歸究竟解脫（彌陀、彌勒）。《普門品講記》則處理觀音菩薩的「籍貫」與「性別」問題：</p>
+<blockquote class="q">
+<p>「觀音菩薩究竟是什麼地方人，這是不能用娑婆世界某國某省某鄉某鎮來說明的。」</p>
+<span class="src">《觀世音菩薩普門品講記》，YP10n0015（CBETA 2026.R3, YP10, no. 0015, p. 0007a12）</span>
+</blockquote>
+<p>他認為觀音的「根本道場」在極樂世界，「化現道場」則遍十方，這是把信仰從「地方神格」提升為「法身大悲」的解釋。</p>
+
+<h3>6.3 戒律系：從《梵網經》到《八關齋戒》</h3>
+<p>律釋雖僅兩冊，卻佔全集 6.39%。第 12 冊《梵網經菩薩戒本講記》七卷 353,952 字符，是單冊篇幅之冠；第 13 冊《毘尼日用切要講記》與《八關齋戒十講》則處理日常行持與在家戒。演培對戒學的定位，開宗明義：</p>
+<blockquote class="q">
+<p>「南北傳佛教對戒律學，雖有這樣的不同，但認戒學是佛法的根本，彼此並沒有二致。」</p>
+<span class="src">《梵網經菩薩戒本講記》，YP12n0018（CBETA 2026.R3, YP12, no. 0018, p. 0002a12）</span>
+</blockquote>
+<blockquote class="q">
+<p>「聲聞解脫戒，是七眾各別而受的，菩薩三聚戒，是七眾共受的通戒。」</p>
+<span class="src">同上（p. 0002a11）</span>
+</blockquote>
+<p>他引《瓔珞本業經》「一切眾生，初入三寶海，以信為本；住在佛家，以戒為本」（CBETA, T24, no. 1485, p. 1020b22；fojin 全庫逐字命中），又引《大般涅槃經》「戒是一切善法梯橙」（CBETA, T12, no. 374, p. 0553a05；fojin 全庫逐字命中），說明戒為「由戒生定，從定發慧」的初基。在《八關齋戒十講》中，他甚至以自己十二歲出家時「還未聽過八關齋戒這個名詞」的親身經驗，說明戒法普及之難，語氣平實而懇切。</p>
+
+<h3>6.4 懺法與願文：消業與發心</h3>
+<p>《慈悲三昧水懺講記》三卷 290,350 字符（3.81%）與《勸發菩提心文講記》四卷 121,698 字符（1.60%），是全集「行門」的另外兩根支柱。前者講懺法，後者講發心。演培對水懺的宗要說得明白：</p>
+<blockquote class="q">
+<p>「禮懺可以洗滌罪垢，雖是各個懺法共有功效，但本懺法特以三昧水，洗去宿世怨仇垢心，尤其有它特色。」</p>
+<span class="src">《慈悲三昧水懺講記》，YP25n0027（CBETA 2026.R3, YP25, no. 0027, p. 0018a10）</span>
+</blockquote>
+<p>《勸發菩提心文講記》則以省庵大師〈勸發菩提心文〉為底本，開篇即問：「佛是怎樣成的？是由於行菩薩道成的。菩薩道怎會行的？是由於發菩提心來的。」（p. a001a04）他更引太虛大師〈從巴利語系說到今菩薩行〉的警句「中國佛教教理是大乘，而行為是小乘」（p. a002a06），批評當時佛教「教理大乘、行為小乘」的落差，主張以「發菩提心、行菩薩道」來挽救「暮氣沉沉」的佛教現狀。這一段，是理解他一生弘法動機的關鍵：他的講經、辦學、慈善，都是「發菩提心」的具體實踐。</p>
+
+<h3>6.5 禪與中國佛教：《六祖壇經講記》</h3>
+<p>《六祖壇經講記》十一卷 226,373 字符（2.97%），是全集唯一的中國佛教經典講記。卷首「題前概說」處理了《壇經》的宗要、版本、題釋、品目、真偽、惠能識字嗎、禪義廣狹等七個問題。其中「真偽」一節最具學術史意義：</p>
+<blockquote class="q">
+<p>「《六祖壇經》，是以白話文寫成的一部經典，在中國佛教界，確極受人重視」</p>
+<span class="src">《六祖壇經講記》，YP11n0017（CBETA 2026.R3, YP11, no. 0017, p. 0009a06）</span>
+</blockquote>
+<p>他介紹胡適（文中稱「考據者」）以敦煌寫本論定《壇經》為神會或神會一派所作的說法，並引錢穆〈神會與壇經〉、印順〈神會與壇經〉的批評，結論是「考據者所說，當不能成立」（p. 0010a07）。這一立場，反映他對「歷史考據」的態度：他接受歷史方法，但不允許以文獻考據否定傳統信仰的核心；他要在「學術」與「信仰」之間保持平衡。這與他在《大乘佛教思想論》譯序中批評「不尊重歷史事實」的立場，形成有趣的張力。</p>
+
+<h3>6.6 小結：解門與行門的閉環</h3>
+<p>將第 5、6 章合觀，全集呈現一個「解門—行門」的閉環：以《成唯識》《俱舍》《入中論》《解深密》建立義理骨架，以《金剛》《心經》闡明般若，以《彌勒》《藥師》《普門》安頓信仰，以《梵網》《八關齋戒》規範行為，以《水懺》《菩提心文》淨化身心。這個閉環的中心，是「發菩提心、行菩薩道」——也就是他引太虛語所批評的「教理大乘、行為小乘」的解藥。</p>
+
+<h2 class="sec" id="s7"><span class="num">第七章</span>譯述與日本佛學：另一種學術視野</h2>
+
+<h3>7.1 譯述的緣起：從學日文到譯書</h3>
+<p>演培的譯述，起於 1952 年主持台灣佛教講習會之後。據其〈譯者序〉：「憶於民國四十一年春由港赴臺主持臺灣佛教講習會教務，而於教學之餘，從事日文學習，時經一年有半，開始試習翻譯。初譯《心經十二講》，次譯《大乘佛教思想論》，再譯《小乘佛教思想論》，後譯《天臺性具思想論》。」（YP31n0032，p. a002a01）他自承學日文「只重於文法運用，不重於語言講說」，並與日文文法專家關凱圖居士合作，因而進展迅速。譯述的動機，一方面是「借重此一工具，多得一點佛法認識」，另一方面是回應中國佛學對印度佛教思想演進的忽視。</p>
+
+<h3>7.2 木村泰賢：把「歷史」帶進佛法</h3>
+<p>《大乘佛教思想論》（243,546 字符）與《小乘佛教思想論》（299,467 字符）是日本佛教學者木村泰賢的代表作。演培在《大乘佛教思想論》譯序中，寫下全集最尖銳的一段方法論批評：</p>
+<blockquote class="q">
+<p>「我國一般佛法的研究者，大都側重於義理的探求，不尊重歷史的事實，不省察思想的演化，因而把流變的佛法當作根本的佛法，把根本的佛法當作流變的佛法，籠統真如，黑漆一團，使人認識不到佛法的本來面目是什麼。」</p>
+<span class="src">演培〈譯者序〉，《大乘佛教思想論》，YP29n0030（CBETA 2026.R3, YP29, no. 0030, p. a001a05）</span>
+</blockquote>
+<p>他主張：「實際，義理與歷史，應並重不悖，如各走極端，那就不是佛法之幸了！」（p. a002a01）這段話，可視為他譯介木村泰賢的根本理由：木村從原始佛教、小乘（阿毘達磨）到大乘，循思想發展的線索作一貫論說，正好補中國佛學「重義理、輕歷史」之弊。他譯《小乘佛教思想論》時更明言，此書「亦名《阿毘達磨佛教思想論》」，是理解大乘思想的必經之路。</p>
+
+<h3>7.3 安藤俊雄與天台性具</h3>
+<p>《天臺性具思想論》（143,789 字符）是演培譯述中唯一的「中國佛教」專著。譯者序中，他罕見地流露對天台的感情：</p>
+<blockquote class="q">
+<p>「譯者初學法於寧波觀宗講寺，專研天臺教理，嗣觸及佛法多方面，而於天臺未少弘揚，每歉然於心！」</p>
+<span class="src">演培〈譯者序〉，《天臺性具思想論》，YP31n0032（CBETA 2026.R3, YP31, no. 0032, p. a002a01）</span>
+</blockquote>
+<blockquote class="q">
+<p>「茲得因緣將被稱為天臺教學獨說之天臺性具思想理論譯來我國，使諸習天臺者聊知性具思想之本源，亦稍慰私衷矣。」</p>
+<span class="src">同上（p. a002a02）</span>
+</blockquote>
+<p>這部譯著的位置很微妙：他的學術重心早已轉向唯識與中觀，卻仍以翻譯來「報答」天台初學之恩。這也說明，他對天台並非「批判」而是「感念」；他對真常系的批評，更多是義理層面的「抉擇」，而非宗派層面的否定。</p>
+
+<h3>7.4 短篇譯述與《心經十二講》</h3>
+<p>第 31 冊另收四篇短譯：佐伯定胤《瑜伽師地論解題》、佐伯定胤與保坂玉泉合著《攝大乘論解題》、宮本正尊《阿利安文化與佛教的成立》、安藤俊雄《中論相關性的論理》。這些短篇篇幅雖小（合計約 4.2 萬字符），卻覆蓋了「瑜伽—攝論—中論—印度文化」四個面向，可視為演培為弟子準備的「工具書式」導讀。《心經十二講》則是高神覺昇的通俗講稿，由演培與關凱圖合譯，保留了口語講演的現場感，與他自家的《心經講記》形成「一學術、一通俗」的對照。</p>
+
+<h3>7.5 譯述的意義與限制</h3>
+<p>譯述佔全集 9.58%，數量不算大，卻有三重意義：其一，它是 1950 年代台灣佛教界吸收日本佛學的早期案例，與印順、楊白衣等人的譯介工作相呼應；其二，它為演培的講記提供了「思想史」的框架，使他不至於停留在傳統註疏的義理內部；其三，它保存了他對「義理與歷史」關係的反思，是研究其治學方法的第一手材料。限制則在於：譯文多為教學之餘的試譯，自承「錯誤在所不免」；且所譯多為 1960 年代以前的日本成果，未能涵蓋後來更細緻的印度佛教研究。</p>
+
+<h2 class="sec" id="s8"><span class="num">第八章</span>弘法與制度實踐：從台灣到新加坡</h2>
+
+<p>演培一生的活動，可以「講說」與「制度」兩條線概括：前半生在台灣辦學、傳戒、講經；後半生在新加坡建講堂、辦福利、行慈善。他的「人間佛教」不是口號，而是以僧教育、傳戒、慈善、醫療、文化等具體制度落實的。</p>
+
+<h3>8.1 僧教育：從講習會到佛學院</h3>
+<p>1952 年，演培接辦大醒法師所創的「台灣佛教講習會」。據傳略，他接辦後力主男女分班，將女眾遷往中壢圓光寺，男眾留新竹靈隱寺；並嚴格要求學僧依制著服、嚴守戒法，畢業時僅剩十二名，後來「均已成法將」。這批學生中，有被印海序稱為「門下四哲」的修嚴（晴虛）、聖印、通妙（吳老擇）、修和。此後，他先後擔任新竹女眾佛學院副院長（1957）、台北善導寺住持（1957–1960）、日月潭玄奘寺住持（1968）、太虛佛學院院長（1968，後遷福嚴精舍更名福嚴佛學院）、華文佛學院院長（1977，轉介道安長老）、元亨佛學院首任院長（1990）等職。可以說，台灣戰後僧教育的幾個關鍵節點，都有他的身影。</p>
+
+<h3>8.2 傳戒：三師和尚的角色</h3>
+<p>傳略列出他參與的十五次戒會，從 1955 年台中寶覺寺戒會任教授和尚，到 1995 年馬來西亞檳城極樂寺戒會任教授阿闍黎，遍及台灣、馬來西亞、新加坡、菲律賓。他多次擔任得戒和尚（1974 霧峰萬佛寺、1986 台中乾靈寺、1987 霧峰佛寺、1987 基隆靈泉寺、1987 王田善光寺）、羯磨和尚（1978 台北松山寺、1984 台中慈善寺、1986 高雄元亨寺）與教授和尚。每次戒會，他均為新戒講《梵網戒經》《沙彌律儀要略》《毘尼日用》《比丘戒本》等，這正是他律釋著作的實踐來源。</p>
+
+<h3>8.3 新加坡：從靈峰般若講堂到福慧講堂</h3>
+<p>1963 年，演培應慧圓長老尼之請，出任新加坡靈峰菩提學院住持；1967 年重建完成，易名靈峰般若講堂，成為當時新加坡唯一專門說法的講堂（1979 年辭任）。1981 年，他在榜鵝區購地七萬餘尺，興建福慧講堂，並創辦新加坡佛教福利協會。此後陸續開辦：</p>
+<ul class="clean">
+<li><b>慈恩林安老院（1985）</b>：收容無依老人近百人，多為體弱多病、癱瘓臥病者。</li>
+<li><b>慈恩托兒發展中心（1985）</b>：全日制托兒，提供素食，是新加坡少見的佛教托兒機構。</li>
+<li><b>洗腎中心（1992）</b>：為中下層腎病患者提供經濟援助與醫療輔助。</li>
+<li><b>福樂林（社區老人院）、獲生文化培訓中心、青松安樂之家（1994）</b>：分別提供老人照護、文化培訓與戒毒者輔導。</li>
+<li><b>青少年與文化活動</b>：佛學班、佛理研討會、圖書館、福慧童軍、兒童及青少年合唱團、舞蹈團、衛塞節佛教文化藝術展等。</li>
+</ul>
+<p>這些事業使他於 1986 年、1991 年獲新加坡總統頒授公共服務勳章與公共服務星章；1992 年受委為總統宗教和諧理事會佛教代表；1991 年出任光明山普覺寺住持。傳略評其「提倡人間佛教，常以佛法帶到實際生活中去」（YP00na001，p. 0011a01），可謂確評。</p>
+
+<h3>8.4 「人間佛教」的實踐形態</h3>
+<p>演培的「人間佛教」有三個層次：<b>理論層</b>——《人間佛陀》《業及依業而有的輪迴》《佛教的緣起觀》確立「佛在人間、業由人造、解脫可求」的基礎；<b>教育層</b>——僧教育、佛學班、文化藝術；<b>社會層</b>——安老、托兒、洗腎、戒毒、捐血捐腎等。這三層與太虛「人生佛教」的「人乘行果」、印順「人間佛教」的「此時此地此人」相互呼應，但演培更強調「行門」與「制度」：他不只講「人間佛教」，而是把講堂變成一個集「講說、教育、慈善、醫療」於一體的社區中心。這是東南亞人間佛教的一個重要範例，也是他區別於純學術型法師的地方。</p>
+
+<h3>8.5 小結：講說者與建設者</h3>
+<p>若只看全集，容易把演培誤認為「書齋型」的講經法師；但從傳略與序文看，他同時是僧教育者、傳戒者、道場建設者與慈善事業推動者。他的著述與事業之間，存在一種「同構」關係：講《梵網經》所以傳戒，講《藥師經》所以辦洗腎中心，講《菩提心文》所以辦安老院，講《成佛之道》所以辦佛學院。這種「所講即所行」的一致性，是全集最動人的地方。</p>
+
+<h2 class="sec" id="s9"><span class="num">第九章</span>總體評價與研究展望</h2>
+
+<h3>9.1 三重貢獻</h3>
+<div class="grid3">
+  <div class="card"><span class="tag red">普及</span><h5>經論語體化的基礎工程</h5><p>以近八百萬字的講記，把《成唯識論》《俱舍論》《解深密經》《入中論》等艱深經論轉譯為現代語體，並以「題前概說＋科判＋逐句釋」的程式，為初學者提供可跟讀的入口。</p></div>
+  <div class="card"><span class="tag">史觀</span><h5>玄奘系經論的系統講釋</h5><p>玄奘譯系講釋佔全集 34.85%，與印順「佔全書三分之一」的判斷相合；《異部宗輪論》《印度部派佛教思想觀》《識法相及其思想演變》等，則提供了從部派到唯識的歷史縱深。</p></div>
+  <div class="card"><span class="tag gold">實踐</span><h5>台灣與東南亞的僧教育與慈善</h5><p>從台灣佛教講習會、善導寺、福嚴佛學院，到新加坡靈峰般若講堂、福慧講堂、佛教福利協會，把「人間佛教」落實為教育、傳戒、安老、洗腎等制度。</p></div>
+</div>
+
+<h3>9.2 內在張力與限制</h3>
+<ul class="clean">
+<li><b>「述而不作」與「思想體系」的張力。</b>演培自承「沒有獨特思想」「只不過加以語體化」，其貢獻在講說與組織，而非新宗義的創立。這使全集在思想史上屬於「傳承型」而非「開創型」；但其「選擇講什麼、如何講」本身，仍構成一種詮釋立場。</li>
+<li><b>通俗與精嚴的張力。</b>語體講記以「使人看得懂」為首要，難免在名相精確性、論證細節上有所簡化；部分講記由弟子筆錄，文字風格不一，自序亦自承「文字必然是不一律的，詳略自亦是不一致的」。</li>
+<li><b>信仰與歷史的張力。</b>他尊重天台與真常信仰，譯《天台性具思想論》以報初學之恩；但在《大乘佛教思想論》譯序中又批評中國佛教「不尊重歷史的事實」。在《壇經》真偽問題上，他選擇維護傳統而質疑考據。這種「歷史意識」與「信仰立場」的並存，是他思想中最值得深入分析的張力。</li>
+<li><b>文本與版本的局限。</b>34 冊本不含初編「雜說三」至「雜說六」的遊化、演說、悼念文字；部分講記的頁碼、卷次與初編本不同；CBETA 版雖已數位化，仍有 OCR 校注、異體字等問題。研究時須以紙本初編本與 CBETA 本對校。</li>
+</ul>
+
+<h3>9.3 對後世的影響</h3>
+<p>其影響可從三條線索觀察：其一，<b>僧教育</b>——台灣佛教講習會與其後的福嚴佛學院，培育了晴虛、聖印、吳老擇、修和等一批台灣佛教中堅；其二，<b>新加坡佛教</b>——靈峰般若講堂、福慧講堂與佛教福利協會，樹立了「講堂＋福利」的東南亞人間佛教模式；其三，<b>著作流傳</b>——從天華出版社的 34 冊《諦觀全集》，到 2005–2006 年正聞出版社重版的《演培法師全集》，再到 CBETA 2026.R3 的數位化，其講記持續流通，成為漢傳佛教經論教學的重要參考。</p>
+
+<h3>9.4 研究展望</h3>
+<ul class="clean">
+<li><b>數位人文</b>：以 YP 全文本建立「講記引用網絡」（所引經論、註疏、師說的分佈），比較其與印順、太虛著作的互文關係；以風格計量區分親筆著作與弟子筆錄。</li>
+<li><b>與印順著作對讀</b>：將《成佛之道偈頌講記》與印順《成佛之道》頌文對讀，考察演培如何「以講代註」；將《人間佛陀》與印順《佛在人間》對讀，分析其「人間佛教」的詮釋差異。</li>
+<li><b>與日本佛學的關係</b>：比對木村泰賢、安藤俊雄原著與演培譯文，評估其譯述的取捨與誤讀；考察 1950 年代台灣佛教界吸收日本佛教學的整體脈絡。</li>
+<li><b>東南亞佛教社會史</b>：以新加坡福慧講堂、佛教福利協會為個案，研究冷戰時期華人佛教在東南亞的「慈善轉向」與國家—宗教關係。</li>
+<li><b>版本校勘</b>：以 1976 年《諦觀全集》28 冊本、34 冊本（天華／正聞）、CBETA 數位本三種對校，釐清篇目增刪、文字異同與頁碼對照，建立可引用的版本譜系。</li>
+</ul>
+
+<h2 class="sec" id="yili"><span class="num">義理深讀</span>義理深度解讀：講記體中的義理轉譯與實踐</h2>
+<h3>一、講記：義理的口語化重生</h3>
+<p>《演培法師全集》的主體是「講記」——把經典的義理以口語、面向聽眾的方式重新講述。這種形式在義理史上具有特殊地位：它是義理從「文本」走向「事件」的轉化。在講記中，義理不再是封閉在經論中的抽象命題，而是在講者與聽眾的互動中即興生成的活潑開示。演培的講記保留了這種「現場感」——其中有問答、有比喻、有對當代社會的回應。從義理學角度看，講記不是經典的「次級產品」，而是義理在特定時空中被重新激活的記錄。</p>
+<h3>二、承虛公之統，秉導師之學</h3>
+<p>演培的義理立場可以概括為「承虛公之統，秉導師之學」——繼承太虛的事業，遵循印順的學問。這一雙重傳承在義理上形成了一種獨特的綜合：從太虛那裡，他繼承了「人生佛教」的現世關懷與判教的宏觀視野；從印順那裡，他接受了「緣起性空」的核心義理與「人間佛教」的方向。演培的講記因此呈現出一種「調和」的特質：既有太虛的圓融，又有印順的精密；既照顧信眾的信仰需求，又不放棄義理的嚴格性。</p>
+<h3>三、唯識與中觀：講記中的義理雙軌</h3>
+<p>演培的講記涵蓋唯識與中觀兩大義理系統。《成唯識論講記》以八識、三性、轉識成智為核心，提供心靈分析的精密圖景；《中觀論頌講記》則以「八不中道」破除一切執著。兩種義理系統在講記中並列，反映了演培對佛教義理的完整理解：唯識說明「世界如何建構」，中觀說明「如何超越建構」。這種「先建立、後超越」的教學次第，正是印度佛教「瑜伽行」與「中觀」兩大傳統在漢傳講記中的創造性綜合。</p>
+<h3>四、成佛之道：義理的實踐歸趣</h3>
+<p>《成佛之道》是演培最具代表性的弘法著作，也是他將義理轉化為實踐指南的典範。該書以「聞、思、修」為次第，把佛教義理組織為一條清晰的修行道路：從皈依、發心，到戒定慧、六度、四攝，最終歸於成佛。這種「道次第」式的編排，展現了演培對義理的實踐性理解——義理不是用來辯論的，而是用來「走」的。在當代漢傳佛教中，這類通俗而嚴謹的義理著作，承擔著把深奧佛理傳遞給普通信眾的重要功能。</p>
+<h2 class="sec" id="sa"><span class="num">附錄一</span>原文選讀（逐字引錄）</h2>
+<p class="small">以下引文均逐字錄自本地 YP 文本，保留繁體原貌與原標點；每則注明篇名、經號與 CBETA 頁欄行。</p>
+
+<blockquote class="q"><p>「法師之學，蓋重於化導；以性相為本，前承天臺而略及近代之學者也！」</p><span class="src">印順〈序一〉，YP00na003（p. 0028a10）</span></blockquote>
+
+<blockquote class="q"><p>「集中所有的思想理論，都不是從自己心靈中流露出來的，只不過對佛所說經典及大小乘賢聖所造論典，加以語體化而已。」</p><span class="src">演培〈自序〉，YP00na003（p. 0047a01）</span></blockquote>
+
+<blockquote class="q"><p>佛法不共一般宗教以及世間學說的，其根本特質在「緣起性空」。</p><span class="src">〈佛教的根本特質是什麼〉，YP32n0038（p. 0168a01）</span></blockquote>
+
+<blockquote class="q"><p>「原小乘為佛法之根本，大乘為佛法之發皇；不究小乘，則不知佛法之源遠流長，不讀大乘，則不審佛法之宏偉廣大；必大小兼習，二利並行，方得窺見佛法之全貌也！」</p><span class="src">演培〈自序〉，《異部宗輪論語體釋》，YP14n0021（p. a005a07）</span></blockquote>
+
+<blockquote class="q"><p>「作者作論的態度，是取不偏不黨的主義，所以他雖出家於有部，為有部宗的學者，卻站在本宗的立場上，批評本宗的學術思想……不能不說是思想上的一個偉大革新！」</p><span class="src">《俱舍論頌講記》，YP16n0023（p. 0024a07–0025a02）</span></blockquote>
+
+<blockquote class="q"><p>「這就是以唯遮偏有，以識遮偏空，標誌非有非空的中道。」</p><span class="src">《成唯識論講記（一）》，YP20n0026（p. 0106a05）</span></blockquote>
+
+<blockquote class="q"><p>「空是緣起的空，不但不破壞一切，而且要成立一切。」</p><span class="src">演培〈自序〉，《入中論頌講記》，YP15n0022（p. a003a08）</span></blockquote>
+
+<blockquote class="q"><p>「人間佛陀不但是歷史上的偉大聖者……如有以為佛是非人間的，而想像為神乎其神的什麼神，那無疑不是我佛的嫡骨兒孫！」</p><span class="src">《人間佛陀》，YP33n0040（p. 0485a12–0485a14）</span></blockquote>
+
+<blockquote class="q"><p>「佛法的輪迴說，是以人為升沉的樞紐，一個取決於各人本身的行為，因而啓示人們要自己掌握自己的命運，並且要人知道輪迴是不理想的。」</p><span class="src">《業及依業而有的輪迴》，YP34n0042（p. 0391a13）</span></blockquote>
+
+<blockquote class="q"><p>「佛是怎樣成的？是由於行菩薩道成的。菩薩道怎會行的？是由於發菩提心來的。」</p><span class="src">演培〈自序〉，《勸發菩提心文講記》，YP26n0028（p. a001a04）</span></blockquote>
+
+<blockquote class="q"><p>「我國一般佛法的研究者，大都側重於義理的探求，不尊重歷史的事實，不省察思想的演化，因而把流變的佛法當作根本的佛法，把根本的佛法當作流變的佛法，籠統真如，黑漆一團，使人認識不到佛法的本來面目是什麼。」</p><span class="src">演培〈譯者序〉，《大乘佛教思想論》，YP29n0030（p. a001a05）</span></blockquote>
+
+<blockquote class="q"><p>「實際，義理與歷史，應並重不悖，如各走極端，那就不是佛法之幸了！」</p><span class="src">同上（p. a002a01）</span></blockquote>
+
+<h2 class="sec" id="sb"><span class="num">附錄二</span>檢索示例與引用體例</h2>
+
+<h3>B.1 用 fodian 檢索《演培法師全集》</h3>
+<pre><code># 1. 主題檢索（本地 YP 部類逐字命中）
+python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py search "緣起性空" --limit 8
+
+# 2. 取得標準引用（YP 經號）
+python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py cite YP32n0038
+
+# 3. 閱讀某一部（YP 經號）
+python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py read YP32n0038 --max-chars 8000
+
+# 4. 核驗演培所引的 CBETA 典籍（YP 行首 fojin 不支援，
+#    故 YP 原文以本地 XML 行號為準；CBETA 典籍才用 verify）
+python3 ~/.workbuddy-ai/skills/fodian/scripts/fodian.py verify "唯謂簡別，遮無外境；識謂能了，詮有內心"
+
+# 5. 直接全文檢索本地 YP 文本
+grep -n "緣起性空" ~/佛经库/经文/YP/*.txt</code></pre>
+
+<h3>B.2 引用體例</h3>
+<ul class="clean">
+<li>本報告所引演培原文，均據本地佛典庫 YP 部類（CBETA 2026.R3 數位版），逐字核對，保留繁體與原標點。</li>
+<li>篇名以〈〉標示；專書以《》標示；經號以 YP 編號標示，如《佛教的緣起觀》（YP32n0038）。</li>
+<li>CBETA 頁欄行格式：<code>CBETA 2026.R3, YP32, no. 0038, p. 0087a13</code>。其中頁碼與行號取自 CBETA XML 的 <code>&lt;pb&gt;</code>、<code>&lt;lb&gt;</code> 標記，可對回 CBETA Online 的 <code>https://cbetaonline.dila.edu.tw/zh/YP32n0038</code>。</li>
+<li>演培書中所引 CBETA 典籍，另注原書出處，如《成唯識論述記》卷 1（CBETA, T43, no. 1830, p. 0229b23）；此類引文均經 fojin 全庫逐字核驗。</li>
+<li>卷首〈序文〉包含印順、仁俊、印海、演培諸篇，引用時分別標明作者，不統稱「演培」。</li>
+</ul>
+
+<h3>B.3 資料出處一覽</h3>
+<table>
+<caption>表 8　本報告主要引用篇目與 YP 經號</caption>
+<thead><tr><th>篇名</th><th>經號</th><th>所屬冊</th></tr></thead>
+<tbody>
+<tr><td>〈演培長老傳略〉</td><td>YP00na001</td><td>卷首</td></tr>
+<tr><td>〈出版緣起〉（晴虛、印順等）</td><td>YP00na002</td><td>卷首</td></tr>
+<tr><td>〈序文〉（印順、仁俊、印海、自序）</td><td>YP00na003</td><td>卷首</td></tr>
+<tr><td>《金剛般若波羅密經講記》</td><td>YP01n0001</td><td>1</td></tr>
+<tr><td>《勝鬘師子吼一乘大方便方廣經講記》</td><td>YP04n0010</td><td>4</td></tr>
+<tr><td>《維摩詰所說經講記》</td><td>YP05n0011、YP06n0011</td><td>5–6</td></tr>
+<tr><td>《解深密經語體釋》</td><td>YP07n0012</td><td>7</td></tr>
+<tr><td>《佛說彌勒大成佛經講記》</td><td>YP08n0013</td><td>8</td></tr>
+<tr><td>《華嚴經普賢行願品講記》</td><td>YP09n0014</td><td>9</td></tr>
+<tr><td>《觀世音菩薩普門品講記》、《藥師經講記》</td><td>YP10n0015、YP10n0016</td><td>10</td></tr>
+<tr><td>《六祖壇經講記》</td><td>YP11n0017</td><td>11</td></tr>
+<tr><td>《梵網經菩薩戒本講記》</td><td>YP12n0018</td><td>12</td></tr>
+<tr><td>《八關齋戒十講》</td><td>YP13n0020</td><td>13</td></tr>
+<tr><td>《異部宗輪論語體釋》</td><td>YP14n0021</td><td>14</td></tr>
+<tr><td>《入中論頌講記》</td><td>YP15n0022</td><td>15</td></tr>
+<tr><td>《俱舍論頌講記》</td><td>YP16n0023、YP17n0023、YP18n0023</td><td>16–18</td></tr>
+<tr><td>《唯識二十頌講記》、《八識規矩頌講記》</td><td>YP19n0024、YP19n0025</td><td>19</td></tr>
+<tr><td>《成唯識論講記》</td><td>YP20n0026–YP24n0026</td><td>20–24</td></tr>
+<tr><td>《慈悲三昧水懺講記》</td><td>YP25n0027</td><td>25</td></tr>
+<tr><td>《勸發菩提心文講記》</td><td>YP26n0028</td><td>26</td></tr>
+<tr><td>《成佛之道偈頌講記》</td><td>YP27n0029、YP28n0029</td><td>27–28</td></tr>
+<tr><td>《大乘佛教思想論》</td><td>YP29n0030</td><td>29</td></tr>
+<tr><td>《小乘佛教思想論》</td><td>YP30n0031</td><td>30</td></tr>
+<tr><td>《天臺性具思想論》等五種</td><td>YP31n0032–YP31n0036</td><td>31</td></tr>
+<tr><td>《三寶歌解說》、《佛教的緣起觀》</td><td>YP32n0037、YP32n0038</td><td>32</td></tr>
+<tr><td>《印度部派佛教思想觀》、《人間佛陀》</td><td>YP33n0039、YP33n0040</td><td>33</td></tr>
+<tr><td>《識法相及其思想演變》、《業及依業而有的輪迴》</td><td>YP34n0041、YP34n0042</td><td>34</td></tr>
+</tbody>
+</table>
+
+<div class="footer">
+<p><b>資料來源</b>：本地佛典庫 YP 部類《演培法師全集》（CBETA 2026.R3 數位版，34 冊 42 種，53 個文本）；CBETA Online（<code>https://cbetaonline.dila.edu.tw/zh/YP32n0038</code>）；fodian 佛典統一檢索工具（本地經庫 + CBETA API + fojin MCP）。</p>
+<p><b>說明</b>：本報告為文獻研究，所引原文均逐字核對；YP 原文以本地 XML 行號定位，CBETA 典籍引文以 fojin 全庫核驗。報告中「字符數」為去空白後之實測值，含標點與科判字，與傳統「字數」口徑不同。本地目錄將 YP 部類名誤標為「太虛大師全書」，特此說明。</p>
+<p>© 2026 演培法師全集深度研究報告 · 以繁體中文撰寫</p>
+</div>
+
+</main>
+</div>
+</body>
+</html>

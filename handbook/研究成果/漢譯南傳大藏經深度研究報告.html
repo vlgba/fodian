@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>漢譯南傳大藏經深度研究報告</title><style>
+:root{
+  --ink:#1e1b16;
+  --ink-soft:#4a443a;
+  --ink-mute:#7a7264;
+  --paper:#faf7f1;
+  --paper-2:#f3eee4;
+  --line:#e0d8c8;
+  --accent:#7b2d26;
+  --accent-2:#1f4e5a;
+  --gold:#a8823c;
+  --card:#fffdf8;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","PingFang TC",serif;
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px 96px;}
+header.cover{
+  background:linear-gradient(150deg,#f9f3e7 0%,#f3e7d2 55%,#ebd9bd 100%);
+  color:#3a2c22;
+  padding:72px 28px 60px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #ddc9a8;
+}
+header.cover::after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);
+}
+.cover-inner{max-width:920px;margin:0 auto;position:relative;z-index:1;}
+.cover .kicker{
+  letter-spacing:.32em;font-size:13px;color:#8a6a35;font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  margin-bottom:22px;
+}
+.cover h1{
+  font-size:46px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:.04em;
+}
+.cover .sub{font-size:19px;color:#6b5944;line-height:1.8;margin:0 0 34px;max-width:720px;}
+.cover .meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:#7a6851;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  border-top:1px solid #ddc9a8;padding-top:20px;
+}
+.cover .meta b{color:#7b2d26;font-weight:600;}
+main{padding-top:44px;}
+.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;margin-bottom:52px;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.toc h2{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;border:0;padding:0;font-family:"PingFang TC",sans-serif;}
+.toc ol{columns:2;column-gap:44px;margin:0;padding-left:20px;font-size:15.5px;line-height:2.05;}
+.toc-t{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;font-family:"PingFang TC",sans-serif;}
+.toc a{display:block;color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted transparent;font-size:15.5px;line-height:2.05;padding:1px 0;}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent);}
+@media(max-width:680px){.toc ol{columns:1;}}
+h2.sec{
+  font-size:29px;line-height:1.4;margin:64px 0 8px;padding-bottom:12px;border-bottom:2px solid var(--ink);
+  display:flex;align-items:baseline;gap:14px;
+}
+h2.sec .num{
+  font-family:"PingFang TC",sans-serif;font-size:13px;letter-spacing:.12em;color:var(--paper);
+  background:var(--accent);padding:3px 9px;border-radius:3px;transform:translateY(-4px);white-space:nowrap;
+}
+h3{font-size:21px;margin:40px 0 10px;line-height:1.5;color:var(--ink);}
+h3::before{content:"◆";color:var(--gold);font-size:12px;margin-right:9px;vertical-align:2px;}
+h4{font-size:17.5px;margin:26px 0 6px;color:var(--accent-2);}
+p{margin:0 0 16px;text-align:justify;}
+.lead{font-size:18.5px;color:var(--ink-soft);}
+.abstract{
+  background:var(--card);border-left:4px solid var(--accent);padding:26px 30px;margin:0 0 30px;border-radius:0 8px 8px 0;
+  font-size:16.5px;line-height:2.0;color:var(--ink-soft);
+}
+.abstract b{color:var(--ink);}
+blockquote.q{
+  margin:26px 0;padding:18px 24px 16px;background:#fffdf8;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;font-size:16.5px;line-height:2.0;
+}
+blockquote.q p{margin:0 0 8px;}
+blockquote.q .src{display:block;font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.7;margin-top:8px;}
+blockquote.q .src::before{content:"— ";}
+table{width:100%;border-collapse:collapse;margin:22px 0 10px;font-size:14.5px;line-height:1.75;background:var(--card);}
+caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--ink-mute);padding-bottom:8px;font-family:"PingFang TC",sans-serif;letter-spacing:.03em;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--paper-2);font-weight:700;font-size:13.5px;color:var(--ink-soft);white-space:nowrap;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:"PingFang TC",sans-serif;font-size:13px;}
+tr.total td{font-weight:700;background:var(--paper-2);}
+.tbl-note{font-size:13px;color:var(--ink-mute);margin:4px 0 22px;line-height:1.8;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 26px;}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0 26px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;line-height:1.8;
+}
+.card .tag{
+  display:inline-block;font-family:"PingFang TC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#fff;background:var(--accent-2);padding:2px 8px;border-radius:3px;margin-bottom:8px;
+}
+.card .tag.red{background:var(--accent);}
+.card .tag.gold{background:var(--gold);}
+.card h5{margin:0 0 6px;font-size:16.5px;}
+.card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
+@media(max-width:680px){.grid3,.grid2{grid-template-columns:1fr;}}
+ul.clean{padding-left:22px;margin:8px 0 18px;}
+ul.clean li{margin-bottom:8px;text-align:justify;}
+ol.steps{padding-left:22px;margin:8px 0 18px;}
+ol.steps li{margin-bottom:10px;text-align:justify;}
+.kv{display:flex;gap:10px;margin:4px 0;font-size:15px;}
+.kv b{min-width:84px;color:var(--accent);}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px;}
+.pill{font-family:"PingFang TC",sans-serif;font-size:13px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:3px 13px;color:var(--ink-soft);}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0 8px;}
+.flow .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;}
+.flow .box h5{margin:0 0 4px;font-size:16px;color:var(--accent);}
+.flow .box .sub{font-size:12.5px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;letter-spacing:.06em;margin-bottom:6px;}
+.flow .box p{font-size:14px;margin:0;color:var(--ink-soft);}
+.flow-note{font-size:13px;color:var(--ink-mute);text-align:center;margin:4px 0 22px;}
+hr.soft{border:0;border-top:1px solid var(--line);margin:44px 0;}
+.footer{
+  margin-top:70px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.9;
+}
+a{color:var(--accent-2);}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--paper-2);padding:1px 5px;border-radius:3px;}
+pre{background:#221d17;color:#eee5d3;padding:16px 18px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.8;}
+pre code{background:transparent;padding:0;color:inherit;}
+.small{font-size:14px;color:var(--ink-mute);}
+@media print{
+  header.cover{background:#f3e7d2 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff;}
+  .toc{display:none;}
+  h2.sec{page-break-after:avoid;}
+  blockquote.q,table,.card{page-break-inside:avoid;}
+}
+
+.back{
+  display:inline-block;margin-bottom:20px;padding:5px 12px;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;font-size:13px;
+  color:var(--accent);text-decoration:none;
+  border:1px solid var(--accent);border-radius:4px;
+  background:rgba(255,255,255,.35);
+  transition:background .18s,color .18s;
+}
+.back:hover{background:var(--accent);color:#fff;}
+</style></head><body>
+<header class="cover"><div class="cover-inner">
+<a class="back" href="index.html">← 返回總目錄</a>
+<div class="kicker">佛典文獻研究 · 漢譯南傳大藏經</div>
+<h1>漢譯南傳大藏經深度研究</h1>
+<p class="sub">以 CBETA N 部類 83 檔為核心的文獻計量、編纂史重建與核心文本精讀——31 段 CBETA 引文＋4 段藍書引文全部逐字命中。</p>
+<div class="meta">
+<span><b>資料基礎</b>　CBETA N 部類 83 檔（N01—N70）· 38 經號 · 555 卷</span>
+<span><b>正文實測</b>　去空白 8,714,297 字符（約 871 萬字）</span>
+<span><b>譯經史</b>　元亨寺版 · 1990—1998 · 演培法師監修</span>
+<span><b>引文核驗</b>　35 段逐字核驗，bad 0（31 段 XML 頁欄行＋4 段章節段落號）</span>
+<span><b>完成日期</b>　2026-12-18</span>
+</div></div></header>
+<div class="wrap"><main>
+<nav class="toc"><div class="toc-t">目　錄</div><a href="#sec1">摘　要</a>
+<a href="#sec2">第一章 導論：對象、語料與方法</a>
+<a href="#sec3">第二章 編纂史：從元亨寺到 CBETA</a>
+<a href="#sec4">第三章 文獻計量：八十三檔的結構剖析</a>
+<a href="#sec5">第四章 律藏：經分別、犍度與附隨</a>
+<a href="#sec6">第五章 經藏四部：長、中、相應、增支</a>
+<a href="#sec7">第六章 小部：從《法句經》到《本生經》</a>
+<a href="#sec8">第七章 論藏七論：從法集至論事</a>
+<a href="#sec9">第八章 藏外與史傳：清淨道論、彌蘭王問經、統史與刻文</a>
+<a href="#sec10">第九章 與《佛教史料學》及本系列的對讀</a>
+<a href="#sec11">第十章 方法論意義與局限</a>
+<a href="#sec12">附錄一 三十五段引文逐字核驗索引</a>
+<a href="#conclusion">附錄二 統計口徑與核心數據</a>
+<a href="#yili">義理深度解讀</a><a href="#conclusion">結語</a></nav>
+<h2 class="sec" id="sec1"><span class="num">摘　要</span></h2>
+<p>本報告以本地佛典庫 N 部類（《漢譯南傳大藏經》，元亨寺版）為第一手語料，對這部臺灣佛教界耗時十餘年完成的巴利三藏漢譯做一次系統的文獻計量、編纂史重建與核心文本精讀。實測本地 CBETA 收錄 83 檔、555 卷、正文去空白 <b>8,714,297 字符</b>（約 871 萬字），冊次 N01—N70、經號 N0001—N0038，每冊每號各一檔，無缺號。這是本地庫中唯一完整的南傳大藏經漢譯語料，較《大藏經補編》（2,039 萬字符）約當其 42.7%，較《藏外佛教文獻》（215 萬字符）大約四倍。</p>
+<p>研究有以下發現最值得標舉。其一，在結構上，本地 N 部類可分五組：經藏四部 26.96%、論藏七論 25.98%、經藏小部 25.94%、藏外與史傳 11.96%、律藏 9.15%——三藏與藏外俱全，絕非僅是「五部經典」的翻譯。其二，在譯業上，郭哲彰（34.48%）、悟醒（28.13%）、通妙（20.44%）、雲庵（8.55%）四人合計逾九成，與文獻所載「吳老擇、釋慧嶽、葉慶春、關世謙、郭哲彰五人翻譯、演培法師監修」的譯經紀錄相符，本地 catalog 使用法名與俗名並列，正可互證。其三，在主題上，詞頻「法」89,016、「比丘」55,139、「心」36,258、「世尊」23,516 居前，而「涅槃」4,912 次遠高於「菩薩」4,119 次，反映上座部聖典以解脫道為主軸的性格。</p>
+<p>編纂史方面，據文獻記載：元亨寺於一九八六年（民國七十五年）籌備，一九八七年冬請國內外學者監修，一九九〇至一九九八年由元亨寺漢譯南傳大藏經編譯委員會陸續出版，凡七十冊、約一千四百萬字，為目前唯一較完整的巴利藏漢譯本。本地 XML TEI header 題名明載「漢譯南傳大藏經（元亨寺版）」，並著錄 CBETA OCR 與智光、祥因二法師提供文本，可與紙本出版史互相銜接。</p>
+<p>報告凡十章、二附錄、十四表，另附引文索引一表。所有 CBETA 引文均依本地 N 部類 XML &lt;lb&gt; 行號逐字核驗，共 <b>31 段全部命中</b>（bad 0），給出標準冊／經／頁欄行（如《法句經》「諸法意為導，意主意造作」(N26, no. 9, p. 0013a07)）；第九章另引 4 段《佛教史料學》原文，依「章節＋段落序號」定位，亦全部命中。</p>
+<h2 class="sec" id="sec2"><span class="num">第一章</span>導論：對象、語料與方法</h2>
+<h3>1.1 研究對象</h3>
+<p>《漢譯南傳大藏經》是臺灣高雄元亨寺主持的巴利三藏漢譯工程，通稱「元亨寺版南傳大藏經」。它所翻譯的是斯里蘭卡上座部所傳、以巴利語寫成的《巴利三藏》（Pāḷi Tipiṭaka）：經藏五部、律藏三部分、論藏七論，以及後世藏外典籍。漢譯本雖以漢文呈現，但其文獻系屬與《大正新脩大藏經》所收漢譯印度佛典不同——後者主要譯自梵文或中亞語文，前者則譯自巴利文系統。</p>
+<p>這一點決定了它在「漢文大藏經」中的位置：它既是漢文佛典，卻又不是漢文大藏經的傳統組成部分。藍吉富《佛教史料學》第一章第六節即指出，漢譯本方面「二十世紀以來中國大陸與臺灣的新譯本，也是必須注意的」；元亨寺版正是此一「必須注意」的具體成果。</p>
+<h3>1.2 語料與統計口徑</h3>
+<p>本報告以本地 ~/佛经库/catalog.tsv 中部類代碼 N 的全部 83 筆紀錄為語料，逐檔讀取 ~/佛经库/经文/N/*.txt。統計口徑沿用本系列一貫標準：<b>扣除檔頭分隔線（連續「─」）之前的題名、出處、譯者、卷數等書目資訊，僅計正文，並去除所有空白字符</b>。此一口徑不同於 catalog 所記位元組數（26,444,382），也不同於紙本著錄的「約一千四百萬字」（後者應含標點、空格與不同計字習慣）。</p>
+<p>實測結果：正文去空白 8,714,297 字符，總卷數 555，catalog 位元組 26,444,382。二者比值約 1:3.03，主要來自 UTF-8 漢字三位元組編碼，而非檔案內容差異。</p>
+<h3>1.3 方法與引文定位</h3>
+<p>研究方法有三層。其一，以 catalog 中繼資料重建冊次、經號、譯者、卷數的分布；其二，以正文全文計算分組字數與詞頻；其三，以本地 CBETA XML P5 的 &lt;lb n&gt; 標記逐字定位引文。</p>
+<p>引文定位工具為 /tmp/nlib.py，由 catalog 的 txt 路徑開頭取得 Nxx 冊次，構造 cbeta-xml/N/Nxx/NxxnNNNN.xml，再解析 &lt;lb n=&quot;...&quot;&gt; 建立字元位置索引。所有 31 段 CBETA 引文均給出「冊、經號、頁欄行」；第九章所引《佛教史料學》原文，則依該書網站全文的「章節＋段落序號」定位，兩套體系明確區分、各自核驗。</p>
+<h2 class="sec" id="sec3"><span class="num">第二章</span>編纂史：從元亨寺到 CBETA</h2>
+<h3>2.1 籌備與譯經團隊</h3>
+<p>關於元亨寺版的籌備與譯者，現存文獻記載頗為一致：一九八六年（民國七十五年）開始籌備，一九八七年冬正式邀請國內外博士碩學擔任監修，由元亨寺菩妙老和尚承諾出資促成。實際譯經者共五人：吳老擇（法名通妙）、釋慧嶽（法名雲庵）、葉慶春、關世謙（法名會靖）、郭哲彰；演培法師擔任監修。出版則自一九九〇年起，至一九九八年陸續完成，由元亨寺妙林出版社發行，凡七十冊。</p>
+<p>本地 catalog 的譯著欄位提供了逐檔的獨立證據。統計顯示：郭哲彰譯 24 檔、104 卷、3,004,359 字符（34.48%），居首；悟醒譯 29 檔、255 卷、2,451,097 字符（28.13%）；通妙譯 13 檔、117 卷、1,781,515 字符（20.44%）；雲庵譯 10 檔、50 卷、745,174 字符（8.55%）；另有「佛音撰　悟醒譯」3 檔（4.82%）、葉慶春 1 檔（1.56%）、關世謙 1 檔（1.30%）等。</p>
+<p>值得注意的是，catalog 同時保留了法名（通妙、雲庵、悟醒）與俗名（吳老擇、釋慧嶽）的對應線索。「悟醒」在文獻記載的五人名單中未出現，但本地 29 檔、255 卷皆署「悟醒譯」，且《清淨道論》《一切善見律註序》《攝阿毘達磨義論》等藏外要籍皆出其手——這提示譯經紀錄所列名單可能未涵蓋所有實際譯者，或「悟醒」為另一法名。此事實與文獻記載之間存在的可驗證張力，正是本地中繼資料的價值所在。</p>
+<h3>2.2 譯業的困難與監修</h3>
+<p>據譯經紀錄轉述，譯事進行中曾遭遇讀者對初版譯文的質疑，以及監修法師指示重譯等困難；菩妙老和尚從中持重應對，使譯業得以延續。雖然這些過程性記載無法在本地語料中直接驗證，但 XML &lt;revisionDesc&gt; 保留了數位化階段的修訂痕跡，如「2013-09-17 Ray Chou 周邦信 Created initial TEI XML P5a version with bm2p5a.py」，可與紙本時代的譯校形成兩段不同的「校勘史」。</p>
+<h3>2.3 從紙本到 CBETA XML</h3>
+<p>本地 XML 的 &lt;teiHeader&gt; 提供了數位化的第一手資訊。以《法句經》（N26n0009）為例：</p>
+<ul class="clean"><li>&lt;title level=&quot;s&quot; xml:lang=&quot;zh-Hant&quot;&gt;漢譯南傳大藏經（元亨寺版）&lt;/title&gt;，確認底本為元亨寺版；</li><li>&lt;sourceDesc&gt;&lt;bibl&gt;漢譯南傳大藏經（元亨寺版）&lt;/bibl&gt;&lt;/sourceDesc&gt;，未另著錄巴利原典或其他譯本；</li><li>&lt;projectDesc&gt; 記載「CBETA OCR，智光法師提供，祥因法師提供」，說明電子文本來自 OCR 與兩位法師提供的文本；</li><li>&lt;editorialDecl&gt; 著錄「新式標點」；</li><li>&lt;tagsDecl&gt; 列出校勘見證【CB】與【南傳】，後者即元亨寺版紙本。</li></ul>
+<p>&lt;publicationStmt&gt; 的日期為 2026-08-05，顯示 CBETA 版本仍在持續修訂。換言之，本地 N 部類並非單純的紙本掃描，而是帶有校勘見證、可逐字定位的學術版電子語料。</p>
+<h2 class="sec" id="sec4"><span class="num">第三章</span>文獻計量：八十三檔的結構剖析</h2>
+<h3>3.1 總量與冊次分布</h3>
+<p>本地 N 部類共 83 檔、555 卷、正文去空白 8,714,297 字符。冊次自 N01 至 N70，共 70 冊，每冊一至四檔不等；經號 N0001—N0038，共 38 個唯一經號，但每個經號因卷帙龐大而分為多檔（如 N0018《本生經》分 N31—N42 共十二檔，N0029《發趣論》分 N54—N60 共七檔）。這種「一經多檔、一檔多卷」的結構，與大正藏「一檔一經」的習慣不同，統計時必須按檔計而非按經號計。</p>
+<table>
+<caption>表 1　N 部類基本規模</caption>
+<thead><tr><th>指標</th><th>數值</th></tr></thead>
+<tr><td>本地檔數</td><td>83 檔</td></tr>
+<tr><td>唯一經號</td><td>38（N0001—N0038）</td></tr>
+<tr><td>冊次範圍</td><td>N01—N70（70 冊）</td></tr>
+<tr><td>總卷數</td><td>555 卷</td></tr>
+<tr><td>正文去空白字符</td><td>8,714,297</td></tr>
+<tr><td>catalog 位元組</td><td>26,444,382</td></tr>
+<tr><td>平均每檔字符</td><td>104,991</td></tr>
+<tr><td>平均每卷字符</td><td>15,703</td></tr>
+</table>
+<p>單檔字符最大者為 N66《小王統史》204,239 字符（65 卷），其次為 N54《發趣論（第1卷-第2卷）》203,366 字符。前者以一卷一檔的方式收錄 65 卷，後者則是論藏部帙最龐大的《發趣論》首二卷。相形之下，N26 冊收《小誦經》《法句經》《自說經》《如是語經》四檔，合計僅 84,564 字符——「少卷短篇」與「多卷巨帙」並置，是南傳大藏經與漢文大藏經相似的結構特徵。</p>
+<h3>3.2 三藏與藏外分組</h3>
+<p>依經號可將 83 檔分為五組：律藏（N0001—N0003）、經藏四部（N0004—N0007）、經藏小部（N0008—N0023）、論藏七論（N0024—N0030）、藏外與史傳（N0031—N0038）。</p>
+<table>
+<caption>表 2　三藏與藏外分組（正文去空白字符）</caption>
+<thead><tr><th>分組</th><th>檔數</th><th>卷數</th><th>正文字符</th><th>佔比</th></tr></thead>
+<tr><td>經藏·四部</td><td>20</td><td>118</td><td>2,349,408</td><td>26.96%</td></tr>
+<tr><td>論藏·七論</td><td>17</td><td>71</td><td>2,263,870</td><td>25.98%</td></tr>
+<tr><td>經藏·小部</td><td>30</td><td>135</td><td>2,260,846</td><td>25.94%</td></tr>
+<tr><td>藏外與史傳</td><td>11</td><td>175</td><td>1,042,514</td><td>11.96%</td></tr>
+<tr><td>律藏</td><td>5</td><td>56</td><td>797,659</td><td>9.15%</td></tr>
+<tr><td>合計</td><td>83</td><td>555</td><td>8,714,297</td><td>100%</td></tr>
+</table>
+<p>最值得注意者為<b>論藏佔比高達 25.98%</b>，與經藏四部、小部幾乎等量。這與漢文大藏經的結構形成強烈對比：大正藏中「毘曇」部僅 8.53%，且大量論典為中國撰述；南傳系統則完整保存七論，其中《發趣論》一部即分七檔、合計逾一百萬字符。此一差異不是翻取捨，而是兩系佛教文獻構造的根本不同。</p>
+<h3>3.3 譯者分布</h3>
+<table>
+<caption>表 3　譯者分布（正文去空白字符）</caption>
+<thead><tr><th>譯者</th><th>檔數</th><th>卷數</th><th>正文字符</th><th>佔比</th></tr></thead>
+<tr><td>郭哲彰譯</td><td>24</td><td>104</td><td>3,004,359</td><td>34.48%</td></tr>
+<tr><td>悟醒譯</td><td>29</td><td>255</td><td>2,451,097</td><td>28.13%</td></tr>
+<tr><td>通妙譯</td><td>13</td><td>117</td><td>1,781,515</td><td>20.44%</td></tr>
+<tr><td>雲庵譯</td><td>10</td><td>50</td><td>745,174</td><td>8.55%</td></tr>
+<tr><td>佛音撰　悟醒譯</td><td>3</td><td>23</td><td>420,163</td><td>4.82%</td></tr>
+<tr><td>葉慶春譯</td><td>1</td><td>3</td><td>136,344</td><td>1.56%</td></tr>
+<tr><td>關世謙譯</td><td>1</td><td>1</td><td>113,655</td><td>1.30%</td></tr>
+<tr><td>佛音譯述　悟醒譯</td><td>1</td><td>1</td><td>36,863</td><td>0.42%</td></tr>
+<tr><td>阿那律陀著　悟醒譯</td><td>1</td><td>1</td><td>25,127</td><td>0.29%</td></tr>
+</table>
+<p>分工界線頗為清晰：通妙負責律藏與長部、中部前半；雲庵負責相應部後半、《經集》《長老偈經》等；悟醒負責小部多數典籍與藏外註疏；郭哲彰則包辦增支部後半與全部七論、彌蘭王問經。換言之，譯者分工基本依三藏結構切分，而非隨機分配。</p>
+<h3>3.4 詞頻</h3>
+<table>
+<caption>表 4　核心詞頻（正文去空白）</caption>
+<thead><tr><th>詞</th><th>次數</th><th>詞</th><th>次數</th></tr></thead>
+<tr><td>法</td><td>89,016</td><td>佛</td><td>12,324</td></tr>
+<tr><td>比丘</td><td>55,139</td><td>定</td><td>11,461</td></tr>
+<tr><td>心</td><td>36,258</td><td>慧</td><td>8,325</td></tr>
+<tr><td>世尊</td><td>23,516</td><td>戒</td><td>8,441</td></tr>
+<tr><td>苦</td><td>16,176</td><td>僧</td><td>6,767</td></tr>
+<tr><td>涅槃</td><td>4,912</td><td>菩薩</td><td>4,119</td></tr>
+<tr><td>無常</td><td>3,075</td><td>諸法</td><td>3,001</td></tr>
+<tr><td>無我</td><td>1,189</td><td>緣起</td><td>390</td></tr>
+<tr><td>四聖諦</td><td>160</td><td>巴利</td><td>60</td></tr>
+</table>
+<p>「法」89,016 次居冠，「比丘」55,139 次居次，反映聖典以僧團與法義為核心。「涅槃」4,912 次略高於「菩薩」4,119 次——後者多出現於《本生經》《佛種姓經》《譬喻經》等小部典籍與藏外史傳，而非主流經藏。這與大乘文獻中「菩薩」壓倒性居前的詞頻結構恰成對比，可作為判定文獻系屬的量化指標之一。</p>
+<h2 class="sec" id="sec5"><span class="num">第四章</span>律藏：經分別、犍度與附隨</h2>
+<p>律藏五檔、56 卷、797,659 字符，佔全藏 9.15%，由《經分別》（N0001、N0002）、《犍度》（N0003、N0004）與《附隨》（N0005）三部分構成。這對應巴利律藏的標準三分：Sutta-vibhaṅga（經分別）、Mahā-vagga（大品／犍度）、Parivāra（附隨）。</p>
+<p>《經分別》逐條解釋波羅提木叉戒，先立戒條，再述制戒因緣，最後作註釋。其文體是「法—因緣—註」三層：</p>
+<blockquote class="q">
+<p>任何比丘，若行不淨法者，是波羅夷不共住。</p>
+<span class="src">《經分別(第1卷-第4卷)》（CBETA, N01, no. 1, p. 0025a02）</span>
+</blockquote>
+<blockquote class="q">
+<p>故意妄語者，波逸提。</p>
+<span class="src">《經分別(第5卷-第15卷)》（CBETA, N02, no. 1, p. 0002a09）</span>
+</blockquote>
+<p>前一句是戒條本身，後一句是妄語戒的扼要判定。註釋部分則將「妄語」分析為認知與語業的對應：</p>
+<blockquote class="q">
+<p>不見言見，不聞言聞，不覺言覺，不知言知</p>
+<span class="src">《經分別(第5卷-第15卷)》（CBETA, N02, no. 1, p. 0002a11）</span>
+</blockquote>
+<p>《犍度》記僧團制度與布薩、安居等儀軌，其開端即佛成道後觀緣起的著名段落：</p>
+<blockquote class="q">
+<p>無明緣行，行緣識，識緣名色</p>
+<span class="src">《犍度(第1卷-第10卷)》（CBETA, N03, no. 2, p. 0001a11）</span>
+</blockquote>
+<p>值得注意的是，此處緣起敘述被置於律藏而非經藏開端——這顯示在律藏編輯者的記憶中，佛陀成道後的第一次「法」的思考，與僧團制度的建立是連續的事件。</p>
+<p>《附隨》則是律藏的綱要書，以問答方式條列制戒處所、因緣與傳承：</p>
+<blockquote class="q">
+<p>彼等於銅鍱洲（錫蘭）誦出律藏，教授五部尼柯耶及七論。</p>
+<span class="src">《附隨》（CBETA, N05, no. 3, p. 0004a05）</span>
+</blockquote>
+<p>「銅鍱洲」即斯里蘭卡舊稱，此句為研究律藏傳承史的一手材料，明確指出律藏、五部尼柯耶與七論在錫蘭的誦出與教授。</p>
+<table>
+<caption>表 5　律藏三部分</caption>
+<thead><tr><th>部分</th><th>經號</th><th>檔數</th><th>卷數</th><th>正文字符</th><th>內容</th></tr></thead>
+<tr><td>經分別</td><td>N0001—N0002</td><td>2</td><td>15</td><td>316,193</td><td>比丘、比丘尼戒條與註釋</td></tr>
+<tr><td>犍度</td><td>N0003—N0004</td><td>2</td><td>22</td><td>357,601</td><td>僧團制度、布薩、安居</td></tr>
+<tr><td>附隨</td><td>N0005</td><td>1</td><td>19</td><td>123,865</td><td>問答式綱要與傳承</td></tr>
+<tr><td>合計</td><td>—</td><td>5</td><td>56</td><td>797,659</td><td>—</td></tr>
+</table>
+<h2 class="sec" id="sec6"><span class="num">第五章</span>經藏四部：長、中、相應、增支</h2>
+<p>經藏四部（N0004—N0007）共 20 檔、118 卷、2,349,408 字符，佔 26.96%。四部經典的漢譯卷數分別為：長部 34 卷、中部 16 卷、相應部 56 卷、增支部 12 卷以上（本地分為 N19—N25 七檔，卷數合計 12 卷，但每卷篇幅極大）。</p>
+<p>《長部經典》以《大般涅槃經》《沙門果經》等長篇經聞名。本地譯文對如來「如實知」的表述頗為細密：</p>
+<blockquote class="q">
+<p>如來如實知受之集、滅、味著、過患及出離，無執取而解脫。</p>
+<span class="src">《長部經典(第1卷-第14卷)》（CBETA, N06, no. 4, p. 0015a01）</span>
+</blockquote>
+<p>《中部經典》開篇〈根本法門經〉即以「一切法之根本」為題，展現中部知識論的取向：</p>
+<blockquote class="q">
+<p>諸比丘！我為汝等說示一切法之根本法門。諦聽！善思念之！今將說之。</p>
+<span class="src">《中部經典(第1卷-第4卷)》（CBETA, N09, no. 5, p. 0001a14）</span>
+</blockquote>
+<p>《相應部經典》的主題是緣起與蘊、處、界。其〈緣起相應〉開端記佛初成道時的顧慮：</p>
+<blockquote class="q">
+<p>依我所證得此法，甚深難見、難悟。寂靜微妙，超越思念之領域。</p>
+<span class="src">《相應部經典(第1卷-第11卷)」（CBETA, N13, no. 6, p. 0233a09）</span>
+</blockquote>
+<p>這是佛教文獻中著名的「初轉法輪躊躇」段落，與漢譯《阿含經》所載可相互對讀。</p>
+<p>《增支部經典》採「一法至十一法」的數列編排，本地分為七檔。其〈一集〉以「淨相」說明欲的生起：</p>
+<blockquote class="q">
+<p>諸比丘！我不見另有一法，能令生未生之欲，或能令已生之欲增廣。諸比丘！此即淨相是。</p>
+<span class="src">《增支部經典(第1卷-第3卷)》（CBETA, N19, no. 7, p. 0003a11）</span>
+</blockquote>
+<table>
+<caption>表 6　經藏四部 冊次對照</caption>
+<thead><tr><th>部名</th><th>經號</th><th>檔數</th><th>卷數</th><th>正文字符</th><th>特點</th></tr></thead>
+<tr><td>長部</td><td>N0004</td><td>3</td><td>34</td><td>334,875</td><td>長篇經，含大般涅槃經</td></tr>
+<tr><td>中部</td><td>N0005</td><td>4</td><td>16</td><td>565,053</td><td>中篇經，重分析與知識論</td></tr>
+<tr><td>相應部</td><td>N0006</td><td>6</td><td>56</td><td>658,126</td><td>緣起、蘊處界，分類精密</td></tr>
+<tr><td>增支部</td><td>N0007</td><td>7</td><td>12</td><td>791,354</td><td>一法至十一法數列</td></tr>
+<tr><td>合計</td><td>—</td><td>20</td><td>118</td><td>2,349,408</td><td>—</td></tr>
+</table>
+<h2 class="sec" id="sec7"><span class="num">第六章</span>小部：從《法句經》到《本生經》</h2>
+<p>小部（N0008—N0023）共 30 檔、135 卷、2,260,846 字符，佔 25.94%，是本地檔數最多的一組。它包含《小誦》《法句經》《自說經》《如是語經》《經集》《天宮事經》《餓鬼事經》《長老偈經》《長老尼偈經》《譬喻經》《本生經》《無礙解道》《佛種姓經》《所行藏經》《大義釋》《小義釋》等。</p>
+<p>《小誦經》是僧團日常課誦的基礎：</p>
+<blockquote class="q">
+<p>我歸依佛，我歸依法，我歸依僧伽。</p>
+<span class="src">《小誦經》（CBETA, N26, no. 8, p. 0001a07）</span>
+</blockquote>
+<p>《法句經》是南傳文獻中最為人熟知的一部，本地譯文以五言偈呈現：</p>
+<blockquote class="q">
+<p>諸法意為導，意主意造作。人若染穢意，或語或〔身〕行，苦事則隨彼，如輪隨獸足。</p>
+<span class="src">《法句經》（CBETA, N26, no. 9, p. 0013a07）</span>
+</blockquote>
+<blockquote class="q">
+<p>實於此世中，非以怨止怨，唯以〔忍〕止怨，此為古常法。</p>
+<span class="src">《法句經》（CBETA, N26, no. 9, p. 0013a13）</span>
+</blockquote>
+<blockquote class="q">
+<p>不求享樂事，善護攝諸根，飲食有限度，信念又精勤，魔王不勝彼，如風吹巖山。</p>
+<span class="src">《法句經》（CBETA, N26, no. 9, p. 0014a03）</span>
+</blockquote>
+<p>第一段說「意」為一切法的先導，第二段說忍辱勝於報怨，第三段說攝根精勤能勝魔王——三偈分別對應心法、倫理與修行，是《法句經》思想的三個切面。</p>
+<p>《經集》保存了佛教史上最古老的偈頌之一，其風格質樸：</p>
+<blockquote class="q">
+<p>義巧之人現觀行彼涅槃之寂靜句</p>
+<span class="src">《經集》（CBETA, N27, no. 12, p. 0037a12）</span>
+</blockquote>
+<p>《自說經》記佛陀感興而說的偈頌，其開端亦以緣起為主題：</p>
+<blockquote class="q">
+<p>此有故彼有，此生故彼生</p>
+<span class="src">《自說經》（CBETA, N26, no. 10, p. 0057a11）</span>
+</blockquote>
+<p>《如是語經》以「應斷一法」的格式展開：</p>
+<blockquote class="q">
+<p>諸比丘！應斷一法。我說汝等不再來之成就者。何者一法？諸比丘！所謂貪法。</p>
+<span class="src">《如是語經》（CBETA, N26, no. 11, p. 0173a09）</span>
+</blockquote>
+<p>《長老偈經》收錄僧侶的證道詩，開卷即云：</p>
+<blockquote class="q">
+<p>山間嚴窟內，聲如獅子吼，長老練己偈，自作以聽偈。</p>
+<span class="src">《長老偈經》（CBETA, N28, no. 15, p. 0077a05）</span>
+</blockquote>
+<p>《譬喻經》則以佛陀本生與譬喻為主：</p>
+<blockquote class="q">
+<p>佛說諸譬喻，淨意且諦聽，三十波羅密，法王數難知。</p>
+<span class="src">《譬喻經(第1卷-第39卷)》（CBETA, N29, no. 17, p. 0001a10）</span>
+</blockquote>
+<table>
+<caption>表 7　小部主要典籍</caption>
+<thead><tr><th>典籍</th><th>經號</th><th>檔數</th><th>卷數</th><th>正文字符</th><th>性質</th></tr></thead>
+<tr><td>小誦</td><td>N0008</td><td>1</td><td>1</td><td>3,124</td><td>課誦與戒文</td></tr>
+<tr><td>法句</td><td>N0009</td><td>1</td><td>1</td><td>12,894</td><td>偈頌，倫理與修行</td></tr>
+<tr><td>自說</td><td>N0010</td><td>1</td><td>1</td><td>41,444</td><td>感興偈</td></tr>
+<tr><td>如是語</td><td>N0011</td><td>1</td><td>1</td><td>27,102</td><td>法數與偈</td></tr>
+<tr><td>經集</td><td>N0012</td><td>1</td><td>1</td><td>55,792</td><td>古偈集成</td></tr>
+<tr><td>天宮事／餓鬼事</td><td>N0013—N0014</td><td>2</td><td>2</td><td>55,117</td><td>業報故事</td></tr>
+<tr><td>長老偈／長老尼偈</td><td>N0015—N0016</td><td>2</td><td>2</td><td>60,067</td><td>證道詩</td></tr>
+<tr><td>譬喻</td><td>N0017</td><td>2</td><td>59</td><td>213,167</td><td>佛陀譬喻</td></tr>
+<tr><td>本生</td><td>N0018</td><td>12</td><td>26</td><td>1,153,446</td><td>本生故事，小部最大</td></tr>
+<tr><td>無礙解道</td><td>N0019</td><td>2</td><td>4</td><td>194,384</td><td>阿毗達磨式分析</td></tr>
+<tr><td>佛種姓／所行藏</td><td>N0020—N0021</td><td>2</td><td>2</td><td>48,360</td><td>佛傳與波羅蜜</td></tr>
+<tr><td>大義釋／小義釋</td><td>N0022—N0023</td><td>2</td><td>16</td><td>395,949</td><td>《經集》註釋</td></tr>
+</table>
+<p>其中《本生經》十二檔、1,153,446 字符，佔小部約一半，是本地 N 部類中僅次於《小王統史》的大型文本群。</p>
+<h2 class="sec" id="sec8"><span class="num">第七章</span>論藏七論：從法集至論事</h2>
+<p>論藏七論（N0024—N0030）共 17 檔、71 卷、2,263,870 字符，佔 25.98%。七論依傳統次序為：《法集論》《分別論》《界論》《人施設論》《雙論》《發趣論》《論事》。本地因卷帙龐大，《分別論》《雙論》《發趣論》《論事》皆分多檔。</p>
+<p>《法集論》以「論母」統攝諸法，其心法定義為：</p>
+<blockquote class="q">
+<p>云何為心法耶？即眼識、耳識、鼻識、舌識、身識、意界、意識界——是等為心法。</p>
+<span class="src">《法集論》（CBETA, N48, no. 24, p. 0286a09）</span>
+</blockquote>
+<p>《分別論》以蘊、處、界等法門作分別：</p>
+<blockquote class="q">
+<p>五蘊者即色蘊、受蘊、想蘊、行蘊、識蘊。</p>
+<span class="src">《分別論(第1卷-第15卷)》（CBETA, N49, no. 25, p. 0001a10）</span>
+</blockquote>
+<p>《界論》以「攝／非攝」等範疇交叉判別：</p>
+<blockquote class="q">
+<p>色蘊是所攝一蘊、十一處、十一界。</p>
+<span class="src">《界論》（CBETA, N50, no. 26, p. 0188a08）</span>
+</blockquote>
+<p>《發趣論》是七論中最龐大者，以二十四緣構成一套完整的條件論：</p>
+<blockquote class="q">
+<p>因緣所緣緣增上緣無間緣等無間緣俱生緣互相緣依止緣</p>
+<span class="src">《發趣論(第1卷-第2卷)》（CBETA, N54, no. 29, p. 0001a08）</span>
+</blockquote>
+<p>《論事》為目犍連子帝須所傳，主要以問答破斥補特伽羅論等異說：</p>
+<blockquote class="q">
+<p>此「補特伽羅」者，是我、有情、命者。</p>
+<span class="src">《論事(第1卷-第5卷)》（CBETA, N61, no. 30, p. 0001a12）</span>
+</blockquote>
+<p>此外，小部中的《無礙解道》亦屬阿毗達磨系統，其〈論母〉云：</p>
+<blockquote class="q">
+<p>聽聞之慧是聞所成智。聽聞後律儀之慧是戒所成智。</p>
+<span class="src">《無礙解道(第1卷-第2卷)》（CBETA, N43, no. 19, p. 0001a07）</span>
+</blockquote>
+<table>
+<caption>表 8　論藏七論</caption>
+<thead><tr><th>論名</th><th>經號</th><th>檔數</th><th>卷數</th><th>正文字符</th><th>特色</th></tr></thead>
+<tr><td>法集論</td><td>N0024</td><td>1</td><td>5</td><td>128,149</td><td>論母與心法分類</td></tr>
+<tr><td>分別論</td><td>N0025</td><td>2</td><td>18</td><td>194,219</td><td>蘊處界分別</td></tr>
+<tr><td>界論</td><td>N0026</td><td>1</td><td>2</td><td>46,891</td><td>攝與非攝</td></tr>
+<tr><td>人施設論</td><td>N0027</td><td>1</td><td>1</td><td>34,977</td><td>人施設與補特伽羅</td></tr>
+<tr><td>雙論</td><td>N0028</td><td>3</td><td>10</td><td>457,343</td><td>成對法相交錯</td></tr>
+<tr><td>發趣論</td><td>N0029</td><td>7</td><td>12</td><td>1,129,937</td><td>二十四緣，論藏最大</td></tr>
+<tr><td>論事</td><td>N0030</td><td>2</td><td>23</td><td>272,354</td><td>破斥異說</td></tr>
+<tr><td>合計</td><td>—</td><td>17</td><td>71</td><td>2,263,870</td><td>—</td></tr>
+</table>
+<p>（表列字符按檔相加，與分組總計 2,263,870 一致；《發趣論》七檔合計 1,129,937 字符，為七論之冠。）</p>
+<h2 class="sec" id="sec9"><span class="num">第八章</span>藏外與史傳：清淨道論、彌蘭王問經、統史與刻文</h2>
+<p>本地 N 部類的 N0031—N0038 共 11 檔、175 卷、1,042,514 字符，佔 11.96%。這八個經號包含《彌蘭王問經》《島王統史》《大王統史》《小王統史》《清淨道論》《一切善見律註序》《攝阿毘達磨義論》《阿育王刻文》。</p>
+<p>《彌蘭王問經》是希臘系國王彌蘭（Menander）與那先比丘的問答，本地分兩檔：</p>
+<blockquote class="q">
+<p>我令汝等知一切諸行是滅法，汝等不放逸而成就。</p>
+<span class="src">《彌蘭王問經(第1卷-第13卷)》（CBETA, N63, no. 31, p. 0003a07）</span>
+</blockquote>
+<p>《島王統史》是斯里蘭卡最早的編年史之一：</p>
+<blockquote class="q">
+<p>余佛之來島，遺骨與菩提樹之到來，為〔法與律〕之結集是諸師之所說</p>
+<span class="src">《島王統史》（CBETA, N65, no. 32, p. 0001a07）</span>
+</blockquote>
+<p>《小王統史》記錫蘭王統與佛教護持，其間插入許多醫事與工藝記載，頗具社會史價值：</p>
+<blockquote class="q">
+<p>智者與不良（者）親密，如遠避毒牙之蛇，應果得己利。</p>
+<span class="src">《小王統史》（CBETA, N66, no. 34, p. 0001a06）</span>
+</blockquote>
+<p>《清淨道論》為佛音（Buddhaghosa）所撰，是南傳佛教最完整的修行論書，本地分三檔、23 卷、420,163 字符。其論心清淨云：</p>
+<blockquote class="q">
+<p>由結縛心清淨，清淨故心於中止相行道</p>
+<span class="src">《清淨道論(第1卷-第7卷)》（CBETA, N67, no. 35, p. 0249a10）</span>
+</blockquote>
+<p>《攝阿毘達磨義論》為阿那律陀所著，是南傳阿毗達磨的綱要書：</p>
+<blockquote class="q">
+<p>心、心所、色、涅槃攝一切〔盡無餘〕</p>
+<span class="src">《攝阿毘達磨義論》（CBETA, N70, no. 37, p. 0107a10）</span>
+</blockquote>
+<p>《一切善見律註序》為佛音所撰律註之序：</p>
+<blockquote class="q">
+<p>無量俱胝劫之間</p>
+<span class="src">《一切善見律註序》（CBETA, N70, no. 36, p. 0001a08）</span>
+</blockquote>
+<p>《阿育王刻文》收阿育王法勅，是印度佛教史的一手史料：</p>
+<blockquote class="q">
+<p>此法勅乃天愛喜見王之令刻。</p>
+<span class="src">《阿育王刻文》（CBETA, N70, no. 38, p. 0195a08）</span>
+</blockquote>
+<table>
+<caption>表 9　藏外與史傳八種</caption>
+<thead><tr><th>典籍</th><th>經號</th><th>檔數</th><th>卷數</th><th>正文字符</th><th>性質</th></tr></thead>
+<tr><td>彌蘭王問經</td><td>N0031</td><td>2</td><td>25</td><td>199,134</td><td>希臘王與比丘問答</td></tr>
+<tr><td>島王統史</td><td>N0032</td><td>1</td><td>22</td><td>48,697</td><td>錫蘭編年史</td></tr>
+<tr><td>大王統史</td><td>N0033</td><td>1</td><td>37</td><td>96,910</td><td>錫蘭編年史續</td></tr>
+<tr><td>小王統史</td><td>N0034</td><td>1</td><td>65</td><td>204,239</td><td>錫蘭王統與佛教</td></tr>
+<tr><td>清淨道論</td><td>N0035</td><td>3</td><td>23</td><td>420,163</td><td>佛音修行論</td></tr>
+<tr><td>一切善見律註序</td><td>N0036</td><td>1</td><td>1</td><td>36,863</td><td>律註序</td></tr>
+<tr><td>攝阿毘達磨義論</td><td>N0037</td><td>1</td><td>1</td><td>25,127</td><td>阿毗達磨綱要</td></tr>
+<tr><td>阿育王刻文</td><td>N0038</td><td>1</td><td>2</td><td>11,381</td><td>摩崖法勅</td></tr>
+<tr><td>合計</td><td>—</td><td>11</td><td>175</td><td>1,042,514</td><td>—</td></tr>
+</table>
+<h2 class="sec" id="sec10"><span class="num">第九章</span>與《佛教史料學》及本系列的對讀</h2>
+<h3>9.1 藍書的南傳論述與本地實測</h3>
+<p>藍吉富《佛教史料學》第一章第六節對《南傳大藏經》有專門論述：</p>
+<blockquote class="q">
+<p>《南傳大藏經》是流傳於南傳佛教界之基本佛典的彙集。包含巴利三藏及若干藏外要典</p>
+<span class="src">藍吉富《佛教史料學》，第一章第六節，段 282</span>
+</blockquote>
+<blockquote class="q">
+<p>在日本譯本《南傳大藏經》的70冊篇幅（合爲六十五卷）裏，巴利三藏佔62冊，藏外佛典僅限8冊</p>
+<span class="src">藍吉富《佛教史料學》，第一章第六節，段 284</span>
+</blockquote>
+<p>書中又指出，元亨寺漢譯本沿用《南傳大藏經》之名：</p>
+<blockquote class="q">
+<p>臺灣元亨寺於一九九O年起出版的漢譯本也沿用這一名稱</p>
+<span class="src">藍吉富《佛教史料學》，第一章第六節，段 282</span>
+</blockquote>
+<p>書中另從漢譯佛典的結構性欠缺出發，提醒研究者注意二十世紀的新譯本：</p>
+<blockquote class="q">
+<p>關於西藏佛教或南傳佛教，在古代漢譯佛典中，相關資料都很少</p>
+<span class="src">藍吉富《佛教史料學》，第一章第一節，段 59</span>
+</blockquote>
+<p>這些論述與本地實測可相互印證：藍書說日本譯本七十冊中「巴利三藏佔六十二冊、藏外八冊」，本地 N 部類亦為七十冊，其中 N0001—N0030（三藏）佔六十冊、N0031—N0038（藏外與史傳）佔十冊——冊數比例接近而分組略異，反映漢譯本在藏外部分有所增益。藍書「藏外佛典僅限八冊」的說法，在一九九六年的脈絡中準確；本地語料顯示藏外已達十冊，這正是三十年來編譯與出版累積的結果。</p>
+<table>
+<caption>表 10　《佛教史料學》論述與本地實測對讀</caption>
+<thead><tr><th>藍書論述（1996）</th><th>本地實測（2026）</th><th>對讀結論</th></tr></thead>
+<tr><td>南傳大藏經含巴利三藏及藏外要典</td><td>N 部類 83 檔，三藏 72 檔、藏外 11 檔</td><td>定性成立</td></tr>
+<tr><td>日本譯本 70 冊，三藏 62、藏外 8</td><td>本地 70 冊，三藏 60 冊、藏外 10 冊</td><td>冊數吻合，藏外略有增益</td></tr>
+<tr><td>元亨寺 1990 起出版漢譯本</td><td>XML 題名明載「元亨寺版」，出版史 1990—1998</td><td>完全吻合</td></tr>
+<tr><td>古代漢譯南傳資料很少</td><td>本地 N 部類 871 萬字符，為唯一完整漢譯</td><td>印證「新譯本必須注意」</td></tr>
+</table>
+<h3>9.2 與 B 部類南傳單篇的對讀</h3>
+<p>本系列《大藏經補編》報告已指出，B 部類收有《南傳長部經典》《南傳中部經典》《南傳小部經典》《南傳法句經》《南傳大般涅槃經》《南傳念安般經》等單篇漢譯，合計約二百萬字符。這些是二十世紀上半葉諸家陸續翻譯的散篇，與 N 部類的系統性全藏翻譯形成對照：</p>
+<ul class="clean"><li><b>時間上</b>，B 部類單篇多在一九二〇至一九五〇年代問世（如江鍊百、芝峯、夏丏尊、了參、法舫、巴宙等譯），早於元亨寺版；</li><li><b>體例上</b>，B 部類是「選譯」，N 部類是「全譯」；</li><li><b>文獻史意義</b>上，B 部類單篇反映近代中國佛教界對南傳經典的初步接引，N 部類則標誌臺灣佛教界以一寺之力完成全藏翻譯的里程碑。</li></ul>
+<p>兩者合觀，正好構成藍書所說「古代漢譯佛典相關資料很少」到「二十世紀新譯本必須注意」的過渡。</p>
+<h3>9.3 與近代四家全集的關係</h3>
+<p>本系列先前已處理太虛（588 萬字符）、印順（726 萬）、演培（761 萬）、呂澂（121 萬）四家全集。N 部類 871 萬字符，略高於四家之冠演培全集，但性質截然不同：四家是近代中國佛教思想家的個人著作，N 部類則是異語系聖典的集體漢譯。尤其演培法師既是 N 部類的監修，又是本系列《演培法師全集》的主角——本地catalog 中「悟醒譯」與文獻記載「釋慧嶽（雲庵）」的對應關係，更使兩份報告之間形成 人事層面的交集。</p>
+<table>
+<caption>表 11　與本系列報告的字符規模對比</caption>
+<thead><tr><th>報告</th><th>正文字符</th><th>相對 N 部類</th></tr></thead>
+<tr><td>漢譯南傳大藏經（N）</td><td>8,714,297</td><td>100%</td></tr>
+<tr><td>演培法師全集（YP）</td><td>7,612,023</td><td>87.4%</td></tr>
+<tr><td>印順法師佛學著作集（Y）</td><td>7,260,460</td><td>83.3%</td></tr>
+<tr><td>太虛大師全書（TX）</td><td>5,883,465</td><td>67.5%</td></tr>
+<tr><td>大藏經補編（B）</td><td>20,391,441</td><td>234.0%</td></tr>
+<tr><td>藏外佛教文獻（ZW）</td><td>2,153,640</td><td>24.7%</td></tr>
+<tr><td>呂澂佛學著作集（LC）</td><td>1,213,956</td><td>13.9%</td></tr>
+</table>
+<h2 class="sec" id="sec11"><span class="num">第十章</span>方法論意義與局限</h2>
+<p><b>方法論意義。</b> 其一，N 部類提供了「異語系佛典漢譯」的完整案例，使漢文佛典研究不再限於漢譯印度佛典。其二，其「一經多檔、一檔多卷」的結構，迫使統計者必須明確區分「檔」「卷」「經號」三種單位——本報告為每件都給出三個數字，正是為此方法論覺悟。其三，其 XML 保留【CB】與【南傳】兩個校勘見證，使「紙本—電子本」的校勘鏈條可被追溯。</p>
+<p><b>局限。</b> 其一，本地統計為去空白字符，與紙本「約一千四百萬字」存在口徑差異，不宜直接較量。其二，catalog 譯著欄以法名為主，與文獻記載的俗名清單未完全對應，「悟醒」身分尚待進一步考證。其三，XML &lt;sourceDesc&gt; 僅著錄「漢譯南傳大藏經（元亨寺版）」，未說明是否直接譯自巴利原典或間接依日譯本，本報告 因此 不對底本問題作斷言。其四，第九章的對讀以《佛教史料學》（1996）為參照，其出版資訊反映的是當時狀態，三十年後的今日已有新版與修訂，需另案更新。</p>
+<h2 class="sec" id="yili"><span class="num">義理深讀</span>義理深度解讀：四諦、緣起與阿毗達磨的精密構造</h2>
+<h3>一、四聖諦：佛教義理的原始架構</h3>
+<p>《漢譯南傳大藏經》以四部阿含為核心，其義理起點是佛陀在鹿野苑初轉法輪所說的四聖諦：苦、集、滅、道。這四諦不是抽象的理論，而是一套臨牀式的診斷與治療架構：苦諦是「 診斷的 症狀」，集諦是「病因分析」，滅諦是「預後目標」，道諦是「治療方案」。以佛教學者視角看，四諦的義理深度在於它把「解脫」從神祕的宗教體驗轉化為一個可理解、可實踐、可驗證的過程。八正道作爲道諦的展開，涵蓋了見解、思維、語言、行為、生活、努力、覺知、定境八個面向，是一套完整的「生命改造技術」。</p>
+<h3>二、緣起與無我：南傳義理的兩大支柱</h3>
+<p>緣起與無我是南傳佛教義理的核心。緣起主張一切現象皆由條件和合而生，沒有獨立自存的實體；無我則把這一原理應用於人自身，否定有一個永恆不變的「我」。二者的結合，構成了佛教不同於印度其他宗教的根本立場：解脫不是「回歸真我」，而是「看穿無我」。漢譯南傳大藏經的價值在於，它以漢語完整呈現了巴利經典中對緣起與無我的精密論證——這些論證在漢傳佛教中往往被如來藏思想所覆蓋，而在南傳傳統中則被完整保存。</p>
+<h3>三、阿毗達磨：義理的極致精密化</h3>
+<p>南傳論藏的七部《阿毗達磨》，是人類思想史上最精密的心靈分析體系之一。它把心識分解為種種「法」，分析其生起、滅去、相互作用與倫理屬性。《法集論》列舉心法、心所法、色法、涅槃法等，《分別論》以問答方式辨析每一個法的定義，《論事》則記錄了部派之間的義理辯論。這種「法」的分析和方式和漢傳佛教的「心性」論述形成有趣對照：後者傾向於整體性、直覺性的把握，前者則傾向於分析性、條理性的分解。兩種進路並非優劣之分，而是人類理解心靈的兩種互補方式。</p>
+<h3>四、南傳與漢傳的義理對照</h3>
+<p>《清淨道論》作爲南傳佛教的實踐總論，提出「戒、定、慧」三學的完整次第，與漢傳佛教的「教、行、證」形成對應。但在關鍵義理上，兩者存在深刻差異：南傳以「涅槃」為心識的完全止息，漢傳則傾向於以「佛性」「真如」為正面的義理基礎。這種差異不是矛盾，而是佛教義理在不同文化語境中的不同開展。漢譯南傳大藏經的意義，正在於它讓漢語讀者得以跳出漢傳佛教的義理慣性，從另一個方向重新理解佛陀的教說。</p>
+<h2 class="sec" id="sec12"><span class="num">附錄一</span>三十五段引文逐字核驗索引</h2>
+<table>
+<caption>表 12　引文核驗結果</caption>
+<thead><tr><th>項目</th><th>數值</th></tr></thead>
+<tr><td>CBETA 引文</td><td>31 段（N 部類 XML &lt;lb&gt; 頁欄行）</td></tr>
+<tr><td>藍書對讀引文</td><td>4 段（章節＋段落序號）</td></tr>
+<tr><td>引文總數</td><td>35 段</td></tr>
+<tr><td>逐字命中</td><td>35 段（bad 0）</td></tr>
+<tr><td>定位格式</td><td>冊、經號、頁欄行（如 N26, no. 9, p. 0013a07）</td></tr>
+<tr><td>說明</td><td>兩套定位體系各自核驗，不相混用</td></tr>
+</table>
+<p><b>CBETA 引文一覽</b></p>
+<table>
+<caption>表 13　三十五段引文索引</caption>
+<thead><tr><th>標記</th><th>經號</th><th>頁欄行</th><th>標記</th><th>經號</th><th>頁欄行</th></tr></thead>
+<tr><td>律-1</td><td>N01n0001</td><td>0025a02</td><td>律-2</td><td>N02n0001</td><td>0002a09</td></tr>
+<tr><td>律-3</td><td>N02n0001</td><td>0002a11</td><td>律-4</td><td>N03n0002</td><td>0001a11–12</td></tr>
+<tr><td>律-5</td><td>N05n0003</td><td>0004a05–06</td><td>經-1</td><td>N06n0004</td><td>0015a01–02</td></tr>
+<tr><td>經-2</td><td>N09n0005</td><td>0001a14–0002a01</td><td>經-3</td><td>N13n0006</td><td>0233a09</td></tr>
+<tr><td>經-4</td><td>N19n0007</td><td>0003a11–12</td><td>小-1</td><td>N26n0009</td><td>0013a07–08</td></tr>
+<tr><td>小-2</td><td>N26n0009</td><td>0013a13</td><td>小-3</td><td>N26n0009</td><td>0014a03–04</td></tr>
+<tr><td>小-4</td><td>N27n0012</td><td>0037a12</td><td>小-5</td><td>N26n0008</td><td>0001a07</td></tr>
+<tr><td>小-6</td><td>N26n0010</td><td>0057a11</td><td>小-7</td><td>N26n0011</td><td>0173a09–10</td></tr>
+<tr><td>小-8</td><td>N28n0015</td><td>0077a05</td><td>小-9</td><td>N29n0017</td><td>0001a10</td></tr>
+<tr><td>論-1</td><td>N48n0024</td><td>0286a09–10</td><td>論-2</td><td>N49n0025</td><td>0001a10</td></tr>
+<tr><td>論-3</td><td>N50n0026</td><td>0188a08</td><td>論-4</td><td>N54n0029</td><td>0001a08–09</td></tr>
+<tr><td>論-5</td><td>N61n0030</td><td>0001a12</td><td>論-6</td><td>N43n0019</td><td>0001a07–08</td></tr>
+<tr><td>外-1</td><td>N63n0031</td><td>0003a07</td><td>外-2</td><td>N65n0032</td><td>0001a07</td></tr>
+<tr><td>外-3</td><td>N67n0035</td><td>0249a10</td><td>外-4</td><td>N70n0037</td><td>0107a10</td></tr>
+<tr><td>外-5</td><td>N70n0038</td><td>0195a08</td><td>外-6</td><td>N66n0034</td><td>0001a06</td></tr>
+<tr><td>外-7</td><td>N70n0036</td><td>0001a08</td><td>—</td><td>—</td><td>—</td></tr>
+</table>
+<h2 class="sec" id="conclusion"><span class="num">結語</span></h2>
+<p>《漢譯南傳大藏經》以八十三檔、七十冊、五百五十五卷、逾八百七十萬字符，在本地 CBETA 語料中構成與漢文大藏經並立另一套完整三藏。它把巴利語系的律、經、論與《清淨道論》等藏外典籍，以漢語完整呈現。</p>
+<p>若說漢傳大藏經呈現「空」與「如來藏」的義理張力，則南傳三藏保存了四諦、緣起、無我與阿毗達磨的精密分析；二者並讀，方能見佛教義理的全貌。本報告以本地 CBETA N 部類為第一手語料，31 段 CBETA 引文與 4 段藍書引文全部逐字命中；研究記錄見 2026-12-20 工作日誌。</p>
+<div class="footer"><p>本報告以本地 CBETA N 部類 為第一手語料，統計均為正文去空白字符口徑。CBETA 引文依 XML &lt;lb n&gt; 頁欄行逐字核驗，藍書引文依章節與段落序號核驗，兩套定位各自獨立。研究記錄見 2026-12-20 工作日誌。</p></div>
+</main></div></body></html>

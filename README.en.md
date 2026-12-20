@@ -169,6 +169,10 @@ fodian/
 ├── install.sh                    Installer
 ├── requirements.txt              Python dependencies (requests, aiohttp)
 ├── CHANGELOG.md                  Version history
+├── handbook/                     Methodology and research outputs (not installed by install.sh)
+│   ├── 佛典深度研究提示詞參考_v4.5.md
+│   └── 研究成果/                  18 research reports + index (self-contained HTML)
+│       └── index.html            Index entry, reports linked via relative URLs
 ├── .github/workflows/selftest.yml  Scheduled regression (offline on push, online every Monday)
 ├── references/
 │   ├── canon_codes.md            Official CBETA canon code table (41 codes, sigla, print sources)
@@ -206,6 +210,19 @@ fodian/
 **Verification wording** is prescribed (complementing the output rules above): a verified quote in the stated source is "matched verbatim in the specified text" — never "therefore certainly authored by X"; a verbatim match elsewhere is "quote attested, stated source incorrect" — never "a fake quote"; no verbatim match is "not matched in the corpus searched this time, pending review" — never "never existed"; semantic matches are "leads for further tracing", not "original text confirmed"; offline results are "local verification only", never "whole-canon verification".
 
 **Minimal reliable loop**: define the object → retrieve the text → separate layers → check evidence → build the argument → state boundaries → publish. It scales from a single famous quote to a whole canon site without changing the evidence standard.
+
+### Research Outputs (worked examples of the methodology)
+
+The handbook supplies the method; [研究成果/](handbook/研究成果/index.html) supplies 18 worked examples. Each report includes a dedicated doctrinal-analysis chapter, reads the core teachings and their place in intellectual history from a Buddhist-studies perspective, and verifies quotations verbatim against the local CBETA library and official sources.
+
+| Group | Topic | Count | Scope |
+|---:|---|---:|---|
+| 01 | Buddhist canons | 7 | Taishō, continued Taishō, Supplement, extra-canonical texts, South Asian translation, national-library rare books, later canon supplements |
+| 02 | New editions and source studies | 4 | Historiography of Buddhist sources, historical-dynasty collections, Northern Wei stone inscriptions, monastery gazetteers |
+| 03 | Modern Buddhist scholarship | 6 | Taixu (with draft comparison), Yinshun, Lü Cheng, Yanpei and Diguan (same author, different editions) |
+| 04 | CBETA selections | 1 | Experimental selections: supplementary, collated, re-translated and compiled texts |
+
+Reports live in the repository only and are **not installed** by `install.sh`. They are self-contained HTML files linked by relative URLs and open offline. A few external URLs in the body are reference links, not runtime dependencies; copyright and usage of quoted CBETA texts follow [CBETA's official terms](https://www.cbeta.org/).
 
 ## Related Skills & MCP
 

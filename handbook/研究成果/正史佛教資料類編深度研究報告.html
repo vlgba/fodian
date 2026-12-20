@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>正史佛教資料類編深度研究報告</title><style>
+:root{
+  --ink:#1e1b16;
+  --ink-soft:#4a443a;
+  --ink-mute:#7a7264;
+  --paper:#faf7f1;
+  --paper-2:#f3eee4;
+  --line:#e0d8c8;
+  --accent:#7b2d26;
+  --accent-2:#1f4e5a;
+  --gold:#a8823c;
+  --card:#fffdf8;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","PingFang TC",serif;
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px 96px;}
+header.cover{
+  background:linear-gradient(150deg,#f9f3e7 0%,#f3e7d2 55%,#ebd9bd 100%);
+  color:#3a2c22;
+  padding:72px 28px 60px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #ddc9a8;
+}
+header.cover::after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);
+}
+.cover-inner{max-width:920px;margin:0 auto;position:relative;z-index:1;}
+.cover .kicker{
+  letter-spacing:.32em;font-size:13px;color:#8a6a35;font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  margin-bottom:22px;
+}
+.cover h1{
+  font-size:46px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:.04em;
+}
+.cover .sub{font-size:19px;color:#6b5944;line-height:1.8;margin:0 0 34px;max-width:720px;}
+.cover .meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:#7a6851;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  border-top:1px solid #ddc9a8;padding-top:20px;
+}
+.cover .meta b{color:#7b2d26;font-weight:600;}
+main{padding-top:44px;}
+.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;margin-bottom:52px;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.toc h2{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;border:0;padding:0;font-family:"PingFang TC",sans-serif;}
+.toc ol{columns:2;column-gap:44px;margin:0;padding-left:20px;font-size:15.5px;line-height:2.05;}
+.toc-t{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;font-family:"PingFang TC",sans-serif;}
+.toc a{display:block;color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted transparent;font-size:15.5px;line-height:2.05;padding:1px 0;}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent);}
+@media(max-width:680px){.toc ol{columns:1;}}
+h2.sec{
+  font-size:29px;line-height:1.4;margin:64px 0 8px;padding-bottom:12px;border-bottom:2px solid var(--ink);
+  display:flex;align-items:baseline;gap:14px;
+}
+h2.sec .num{
+  font-family:"PingFang TC",sans-serif;font-size:13px;letter-spacing:.12em;color:var(--paper);
+  background:var(--accent);padding:3px 9px;border-radius:3px;transform:translateY(-4px);white-space:nowrap;
+}
+h3{font-size:21px;margin:40px 0 10px;line-height:1.5;color:var(--ink);}
+h3::before{content:"◆";color:var(--gold);font-size:12px;margin-right:9px;vertical-align:2px;}
+h4{font-size:17.5px;margin:26px 0 6px;color:var(--accent-2);}
+p{margin:0 0 16px;text-align:justify;}
+.lead{font-size:18.5px;color:var(--ink-soft);}
+.abstract{
+  background:var(--card);border-left:4px solid var(--accent);padding:26px 30px;margin:0 0 30px;border-radius:0 8px 8px 0;
+  font-size:16.5px;line-height:2.0;color:var(--ink-soft);
+}
+.abstract b{color:var(--ink);}
+blockquote.q{
+  margin:26px 0;padding:18px 24px 16px;background:#fffdf8;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;font-size:16.5px;line-height:2.0;
+}
+blockquote.q p{margin:0 0 8px;}
+blockquote.q .src{display:block;font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.7;margin-top:8px;}
+blockquote.q .src::before{content:"— ";}
+table{width:100%;border-collapse:collapse;margin:22px 0 10px;font-size:14.5px;line-height:1.75;background:var(--card);}
+caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--ink-mute);padding-bottom:8px;font-family:"PingFang TC",sans-serif;letter-spacing:.03em;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--paper-2);font-weight:700;font-size:13.5px;color:var(--ink-soft);white-space:nowrap;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:"PingFang TC",sans-serif;font-size:13px;}
+tr.total td{font-weight:700;background:var(--paper-2);}
+.tbl-note{font-size:13px;color:var(--ink-mute);margin:4px 0 22px;line-height:1.8;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 26px;}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0 26px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;line-height:1.8;
+}
+.card .tag{
+  display:inline-block;font-family:"PingFang TC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#fff;background:var(--accent-2);padding:2px 8px;border-radius:3px;margin-bottom:8px;
+}
+.card .tag.red{background:var(--accent);}
+.card .tag.gold{background:var(--gold);}
+.card h5{margin:0 0 6px;font-size:16.5px;}
+.card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
+@media(max-width:680px){.grid3,.grid2{grid-template-columns:1fr;}}
+ul.clean{padding-left:22px;margin:8px 0 18px;}
+ul.clean li{margin-bottom:8px;text-align:justify;}
+ol.steps{padding-left:22px;margin:8px 0 18px;}
+ol.steps li{margin-bottom:10px;text-align:justify;}
+.kv{display:flex;gap:10px;margin:4px 0;font-size:15px;}
+.kv b{min-width:84px;color:var(--accent);}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px;}
+.pill{font-family:"PingFang TC",sans-serif;font-size:13px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:3px 13px;color:var(--ink-soft);}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0 8px;}
+.flow .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;}
+.flow .box h5{margin:0 0 4px;font-size:16px;color:var(--accent);}
+.flow .box .sub{font-size:12.5px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;letter-spacing:.06em;margin-bottom:6px;}
+.flow .box p{font-size:14px;margin:0;color:var(--ink-soft);}
+.flow-note{font-size:13px;color:var(--ink-mute);text-align:center;margin:4px 0 22px;}
+hr.soft{border:0;border-top:1px solid var(--line);margin:44px 0;}
+.footer{
+  margin-top:70px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.9;
+}
+a{color:var(--accent-2);}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--paper-2);padding:1px 5px;border-radius:3px;}
+pre{background:#221d17;color:#eee5d3;padding:16px 18px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.8;}
+pre code{background:transparent;padding:0;color:inherit;}
+.small{font-size:14px;color:var(--ink-mute);}
+@media print{
+  header.cover{background:#f3e7d2 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff;}
+  .toc{display:none;}
+  h2.sec{page-break-after:avoid;}
+  blockquote.q,table,.card{page-break-inside:avoid;}
+}
+
+.back{
+  display:inline-block;margin-bottom:20px;padding:5px 12px;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;font-size:13px;
+  color:var(--accent);text-decoration:none;
+  border:1px solid var(--accent);border-radius:4px;
+  background:rgba(255,255,255,.35);
+  transition:background .18s,color .18s;
+}
+.back:hover{background:var(--accent);color:#fff;}
+</style></head><body>
+<header class="cover"><div class="cover-inner">
+<a class="back" href="index.html">← 返回總目錄</a>
+<div class="kicker">佛典文獻研究 · 正史佛教資料類編</div>
+<h1>正史佛教資料類編深度研究</h1>
+<p class="sub">以 CBETA ZS 部類 1 檔 10 卷為核心的文獻計量、編集史重建、編輯體例分析與核心文本精讀——28 段正史引文＋4 段藍書引文全部逐字命中。</p>
+<div class="meta">
+<span><b>資料基礎</b>　CBETA ZS 部類 · 1 檔 · 10 卷</span>
+<span><b>正文實測</b>　去空白 411,354 字符（純漢字 320,552）</span>
+<span><b>出版與入藏</b>　2006 年甘肅文化出版社出版 · 2009 年 CBETA 新增</span>
+<span><b>引文核驗</b>　32 段逐字核驗，bad 0（28 段 XML 頁欄行＋4 段章節段落號）</span>
+<span><b>完成日期</b>　2026-12-20</span>
+</div></div></header>
+<div class="wrap"><main>
+<nav class="toc"><div class="toc-t">目　錄</div><a href="#sec1">摘　要</a><a href="#sec2">第一章　導論：對象、語料與方法</a><a href="#sec3">第二章　編集史：從蘭州大學到 CBETA 新編部類</a><a href="#sec4">第三章　文獻計量：一卷十類的結構</a><a href="#sec5">第四章　編輯體例：標點本、出處、省略與杜按</a><a href="#sec6">第五章　通論：佛教入華的正史敘事</a><a href="#sec7">第六章　人物：僧傳、名士與政治</a><a href="#sec8">第七章　塔寺、議論與事跡</a><a href="#sec9">第八章　敬佛、教令、經籍、出尼與毀佛</a><a href="#sec10">第九章　與《佛教史料學》及本系列的對讀</a><a href="#sec11">第十章　方法論意義與局限</a><a href="#sec12">附錄一　三十二段引文逐字核驗索引</a><a href="#conclusion">附錄二　統計口徑與核心數據</a><a href="#yili">義理深度解讀</a><a href="#conclusion">結語</a></nav>
+<p># 正史佛教資料類編深度研究</p>
+<h2 class="sec" id="sec1"><span class="num">摘　要</span></h2>
+<p>本報告以本地佛典庫 ZS 部類《正史佛教資料類編》為語料，對 CBETA「新編部類」中唯一以二十四史為範圍的史料輯編，作一次系統的文獻計量、編集史重建、編輯體例分析與核心文本精讀。該書由蘭州大學敦煌學研究所杜斗城教授輯編，2006 年由甘肅文化出版社出版，以中華書局標點本二十四史為底本，分通論、人物、塔寺、議論、事跡、敬佛、教令、經籍、出尼、毀佛十類；CBETA 於 2009 年新增，與《藏外佛教文獻》《北朝佛教石刻拓片百品》同列「新編部類」。</p>
+<p>本地語料僅 <b>1 檔、10 卷</b>，但正文去空白達 <b>411,354 字符</b>，純漢字 <b>320,552</b>，catalog 位元組 1,218,945，比值約 1:2.96。官方著錄 1 部、10 卷、333,000 字；本地純漢字數約當官方的 96.3%，去空白字符數則為官方的 1.24 倍，差異主要來自標點、括號補字與小標題。全書含 1,949 個 <code>&lt;head&gt;</code> 標題，即約兩千條相互獨立的史料條目。</p>
+<p>結構上，卷一收緣起、前言、說明、目錄與通論；卷二至卷十依次對應人物、塔寺、議論、事跡、敬佛、教令、經籍、出尼、毀佛。卷二人物 109,281 字符，佔 26.57%，為最大類；其次為卷四議論 73,451（17.86%）、卷六敬佛 62,073（15.09%）。正史書名提及以《舊唐書》268 次、《元史》243 次、《宋史》216 次、《新唐書》205 次領先，反映唐代與宋元史料在選材中的比重。</p>
+<p>方法上，本報告以 catalog 中繼資料與 XML <code>&lt;lb n&gt;</code> 統計，以本土出版資訊、CBETA 簡史與藍吉富《佛教史料學》重建編集史，再以 XML 標記逐字定位引文。28 段 CBETA 引文與 4 段《佛教史料學》對讀引文合計 32 段，全部逐字命中（bad 0）。報告凡十章、二附錄、十六表。</p>
+<h2 class="sec" id="sec2"><span class="num">第一章</span>導論：對象、語料與方法</h2>
+<h3>1.1 研究對象</h3>
+<p>「正史佛教資料類編」在本地 catalog 中部類代碼為 <b>ZS</b>，僅著錄一筆：ZS01n0001，題名《正史佛教資料類編》，輯編者杜斗城，10 卷，catalog 位元組 1,218,945。它是本系列中<b>單檔體量最大、卻只有一個檔</b>的語料：不同於《大正藏》2,459 檔或《漢譯南傳大藏經》83 檔，ZS 把整部書壓在一個 XML 檔案中，以十個 <code>&lt;milestone unit="juan"&gt;</code> 標記分卷。</p>
+<p>ZS 的性質也不是藏經，而是一部<b>史部資料輯編</b>。它所處理的對象不是佛經譯本，而是二十四史中被正史史官寫下的佛教記載：本紀、列傳、志、載記中的片段。編者把這些散落各書的文字抽出、分類、加標題、註出處，整齊地排成十卷。</p>
+<blockquote class="q">
+<p>佛教史和佛教藝術的研究是蘭州大學敦煌學研究所的重點研究方向</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. a001a05–a06）</span>
+</blockquote>
+<h3>1.2 語料與統計口徑</h3>
+<p>本報告以本地 ~/佛经库/catalog.tsv 中部類代碼 ZS 的全部紀錄為語料，讀取 ~/佛经库/经文/ZS/ZS01n0001_正史佛教資料類編.txt。統計口徑沿用本系列標準：<b>扣除檔頭分隔線之前的題名、出處、輯者、卷數等書目資訊，僅計正文，並去除所有空白字符</b>。</p>
+<p>實測正文去空白 411,354 字符、純漢字 320,552、catalog 位元組 1,218,945。CBETA 官方統計表著錄 333,000 字，介於兩者之間。這提示我們：官方字數既不是純漢字，也不是含標點字符，而可能以紙本字數估算再取整。本報告並列三種口徑，不強行調和。</p>
+<blockquote class="q">
+<p>研究中國佛教史。目前我們使用最為常見的是《大藏經》，經藏之外還有很多重要的資料，如敦煌文獻和正史佛教資料</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. a001a16–a18）</span>
+</blockquote>
+<p>這段緣起把《類編》放在「大藏經—敦煌文獻—正史佛教資料」三足並列的框架中，也說明它誕生的直接動機：正史中的佛教資料「淹沒在浩翰的正史之中，利用起來非常困難」。</p>
+<h3>1.3 方法與引文定位</h3>
+<p>研究方法有三層。其一，以 catalog 與 XML 中繼資料統計卷次、類別、條目數、書名提及與詞頻；其二，以本地《緣起》《前言》《說明》、CBETA 簡史、蘭州大學敦煌學研究所工作簡報及藍吉富《佛教史料學》重建編集史；其三，以 XML <code>&lt;lb n&gt;</code> 標記逐字定位引文。</p>
+<p>ZS 的 <code>&lt;lb&gt;</code> 編號形式為 <code>a001a05</code>、<code>b001a09</code>、<code>0001a13</code> 等：前綴字母表示卷次（a＝卷一，b＝卷二，其後依此類推），其後為頁碼、欄位與行號。因此本報告引文出處寫作「ZS01, no. 1, p. a001a05」，其中 ZS01 是冊次，no. 1 是唯一部號。</p>
+<p>引文定位工具為 /tmp/zslib.py：讀取 ~/佛经库/cbeta-xml/ZS/ZS01/ZS01n0001.xml，剔除 &lt;note&gt; 與 &lt;app&gt; 後建立字元與 <code>&lt;lb&gt;</code> 對照，再將引文正規化為純漢字與英數比對。28 段 CBETA 引文全部給出標準冊／部／頁欄行；第九章所引《佛教史料學》原文則依「章節＋段落序號」定位，兩套體系各自核驗，不相混用。</p>
+<h2 class="sec" id="sec3"><span class="num">第二章</span>編集史：從蘭州大學到 CBETA 新編部類</h2>
+<h3>2.1 杜斗城與蘭州大學敦煌學研究所</h3>
+<p>杜斗城為蘭州大學敦煌學研究所教授、博士生導師，長期從事敦煌佛教史與佛教藝術研究，著有《北涼佛教研究》《敦煌本佛說十王經校錄研究》《敦煌五臺山文獻校錄研究》《炳靈寺石窟研究論文集》等。《緣起》說，他把二十四史中有關佛教的史料「勾出，斷斷續續已經二十年」，原本只供教學與科研參考，後因同事與研究生希望整理出版而同意成書。</p>
+<blockquote class="q">
+<p>一個做資料工作的人，雖然努力想使自己的工作盡善盡美，但實際上沒有一個人能做到這一點</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. b001a09–a10）</span>
+</blockquote>
+<p>《前言》署「杜斗城　草於 2005 年 5 月 15 日」，《緣起》署「鄭炳林　2005 年 11 月 8 日　記於蘭州大學敦煌學研究所」。蘭州大學敦煌學研究所工作簡報記載，該書在教育人文社會科學重點研究基地與研究所資助下，由甘肅文化出版社於 2006 年 6 月出版；另一篇評介則記 2006 年 5 月、16 開、582 頁、61 萬餘字。兩說月份相差一月，本報告並列，不強定。</p>
+<h3>2.2 十類的取捨與編者自剖</h3>
+<p>《前言》對分類並不諱言其困難：</p>
+<blockquote class="q">
+<p>分類（指全編分通論、人物、塔寺、議論、事跡、敬佛、教令、經籍、出尼、毀佛十類）也是一個令人頭疼的問題</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. b001a12–a13）</span>
+</blockquote>
+<p>十類的次序——通論、人物、塔寺、議論、事跡、敬佛、教令、經籍、出尼、毀佛——既反映史料性質，也反映編者對「佛教在中國歷史中如何呈現」的理解：先有佛教義理傳入的總論，再有承載者（人物）、空間（塔寺）、思想回應（議論）、具體事件（事跡）、儀式行為（敬佛）、政權規範（教令）、文獻（經籍）、性別羣體（出尼），最後是反佛教運動（毀佛）。</p>
+<table>
+<caption>表 1　《正史佛教資料類編》基本規模</caption>
+<thead><tr><th>指標</th><th>數值</th><th>說明</th></tr></thead>
+<tr><td>部類代碼</td><td>ZS</td><td>CBETA「新編部類」之一</td></tr>
+<tr><td>本地檔數</td><td>1 檔</td><td>ZS01n0001</td></tr>
+<tr><td>卷數</td><td>10 卷</td><td>與官方一致</td></tr>
+<tr><td>正文去空白字符</td><td>411,354</td><td>本報告標準口徑</td></tr>
+<tr><td>純漢字數</td><td>320,552</td><td>僅 CJK 表意文字</td></tr>
+<tr><td>官方著錄字數</td><td>333,000</td><td>CBETA 統計表</td></tr>
+<tr><td>catalog 位元組</td><td>1,218,945</td><td>UTF-8 檔案大小</td></tr>
+<tr><td>字符／位元組比</td><td>1:2.96</td><td>—</td></tr>
+<tr><td><code>&lt;head&gt;</code> 標題數</td><td>1,949</td><td>約當史料條目數</td></tr>
+<tr><td>輯編者</td><td>杜斗城</td><td>蘭州大學敦煌學研究所</td></tr>
+<tr><td>紙本出版</td><td>2006 年</td><td>甘肅文化出版社</td></tr>
+</table>
+<h3>2.3 CBETA 的授權與入藏</h3>
+<p>CBETA 簡史對此書的入藏有第一手記述：杜斗城教授把《正史佛教資料類編》（蘭州：甘肅文化出版社，2006 年）寄給 CBETA；他表明個人的部分無償授權沒有問題，但出版社的權利部分需要付費，並盡量協調壓低價錢。最後由臺灣林政男居士支持，從其在中國大陸的公司匯款給出版社，作為授權費用。簡史並說 2009 年 CBETA 新增《嘉興藏》選輯、正史佛教資料類編、藏外佛教文獻一至三輯。</p>
+<p>更具目錄學意義的是，CBETA 為了讓《正史佛教資料類編》《藏外佛教文獻》《北朝佛教石刻拓片百品》與歷代大藏經區隔，「將此三部（套）書歸入『新編部類』，也可以保持原書的結構」。因此 ZS 的十卷不是 CBETA 重新切割，而是紙本原書的卷次。</p>
+<h3>2.4 用字修訂的軌跡</h3>
+<p>官方「用字修訂」統計表顯示，ZS 的累積修訂筆數為：2009 年 142、2010 年 145、2011 年 142、2014 年 145、2016 年 145、2018 年 148、2020 年 148、2021 年 172、2022 年 172、2023 年 173、2024 與 2025 年 184。2011 年較 2010 年略降，可能是統計口徑重算；2021 年一次增加 24 筆，則是較明顯的一次修訂。</p>
+<table>
+<caption>表 2　CBETA 用字修訂累積筆數（ZS 部類）</caption>
+<thead><tr><th>統計年</th><th>累積筆數</th><th>變化</th></tr></thead>
+<tr><td>2009</td><td>142</td><td>初入藏</td></tr>
+<tr><td>2010</td><td>145</td><td>+3</td></tr>
+<tr><td>2011</td><td>142</td><td>−3（疑似重算）</td></tr>
+<tr><td>2014—2016</td><td>145</td><td>穩定</td></tr>
+<tr><td>2018—2020</td><td>148</td><td>+3</td></tr>
+<tr><td>2021—2022</td><td>172</td><td>+24</td></tr>
+<tr><td>2023</td><td>173</td><td>+1</td></tr>
+<tr><td>2024—2025</td><td>184</td><td>+11</td></tr>
+</table>
+<p>相較於大正藏每年新增數千筆，ZS 的修訂量極小，說明其底本是現代標點本而非寫本或木刻本，文本本身已由中華書局整理過。</p>
+<h2 class="sec" id="sec4"><span class="num">第三章</span>文獻計量：一卷十類的結構</h2>
+<h3>3.1 卷次與十類的對應</h3>
+<p>卷次的切分與十類高度整齊：卷二至卷十恰好依次是人物至毀佛九類，卷一則容納緣起、前言、說明、目錄與通論。這是理解 ZS 結構的關鍵。</p>
+<table>
+<caption>表 3　卷次與內容對應</caption>
+<thead><tr><th>卷次</th><th>內容</th><th>正文字符</th><th>佔比</th></tr></thead>
+<tr><td>卷一</td><td>緣起、前言、說明、目錄、通論</td><td>43,723</td><td>10.63%</td></tr>
+<tr><td>卷二</td><td>人物</td><td>109,281</td><td>26.57%</td></tr>
+<tr><td>卷三</td><td>塔寺</td><td>30,445</td><td>7.40%</td></tr>
+<tr><td>卷四</td><td>議論</td><td>73,451</td><td>17.86%</td></tr>
+<tr><td>卷五</td><td>事跡</td><td>41,600</td><td>10.11%</td></tr>
+<tr><td>卷六</td><td>敬佛</td><td>62,073</td><td>15.09%</td></tr>
+<tr><td>卷七</td><td>教令</td><td>17,881</td><td>4.35%</td></tr>
+<tr><td>卷八</td><td>經籍</td><td>16,494</td><td>4.01%</td></tr>
+<tr><td>卷九</td><td>出尼</td><td>8,062</td><td>1.96%</td></tr>
+<tr><td>卷十</td><td>毀佛</td><td>8,308</td><td>2.02%</td></tr>
+</table>
+<table>
+<caption>表 4　十類正文字符分布</caption>
+<thead><tr><th>類別</th><th>字符數</th><th>佔比</th></tr></thead>
+<tr><td>人物</td><td>109,278</td><td>26.57%</td></tr>
+<tr><td>議論</td><td>73,448</td><td>17.86%</td></tr>
+<tr><td>敬佛</td><td>62,070</td><td>15.09%</td></tr>
+<tr><td>事跡</td><td>41,597</td><td>10.11%</td></tr>
+<tr><td>塔寺</td><td>30,442</td><td>7.40%</td></tr>
+<tr><td>通論</td><td>17,479</td><td>4.25%</td></tr>
+<tr><td>教令</td><td>17,878</td><td>4.35%</td></tr>
+<tr><td>經籍</td><td>16,491</td><td>4.01%</td></tr>
+<tr><td>毀佛</td><td>8,305</td><td>2.02%</td></tr>
+<tr><td>出尼</td><td>8,059</td><td>1.96%</td></tr>
+</table>
+<p>人物一類獨佔超過四分之一，印證評介所說「人物、議論、事跡資料比較豐富」。相對地，出尼與毀佛各僅約 8,000 字符，顯示正史中關於尼僧與滅佛的直接記載相對稀少，編者只能就現有文字揀選。</p>
+<h3>3.2 正史來源的分布</h3>
+<p>以書名出現次數作為來源比例的代理指標，可得如表 5 的結果。需注意，一個條目可能同時提及多部正史（例如「杜按」比較《南史》與《梁書》），故總和不等於條目數。</p>
+<table>
+<caption>表 5　正史書名提及次數（前十六位）</caption>
+<thead><tr><th>書名</th><th>次數</th><th>書名</th><th>次數</th></tr></thead>
+<tr><td>舊唐書</td><td>268</td><td>元史</td><td>243</td></tr>
+<tr><td>宋史</td><td>216</td><td>新唐書</td><td>205</td></tr>
+<tr><td>南史</td><td>184</td><td>北史</td><td>163</td></tr>
+<tr><td>舊五代史</td><td>125</td><td>隋書</td><td>112</td></tr>
+<tr><td>明史</td><td>112</td><td>魏書</td><td>109</td></tr>
+<tr><td>梁書</td><td>106</td><td>金史</td><td>65</td></tr>
+<tr><td>新五代史</td><td>63</td><td>遼史</td><td>40</td></tr>
+<tr><td>晉書</td><td>29</td><td>北齊書</td><td>27</td></tr>
+</table>
+<p>唐史系統（《舊唐書》《新唐書》）合計 473 次，宋史系統（《宋史》）216 次，元史 243 次，構成三大來源。這與《魏書》《隋書》等六朝隋唐基礎史料相互補充，也說明《類編》的重心並不止於北魏佛教，而是貫穿整個帝制時代。</p>
+<h3>3.3 詞頻與關鍵概念</h3>
+<table>
+<caption>表 6　核心詞頻</caption>
+<thead><tr><th>詞</th><th>次數</th><th>詞</th><th>次數</th></tr></thead>
+<tr><td>寺</td><td>3,252</td><td>僧</td><td>2,394</td></tr>
+<tr><td>佛</td><td>2,243</td><td>道</td><td>1,748</td></tr>
+<tr><td>經</td><td>1,012</td><td>尼</td><td>696</td></tr>
+<tr><td>沙門</td><td>534</td><td>詔</td><td>480</td></tr>
+<tr><td>塔</td><td>247</td><td>僧尼</td><td>186</td></tr>
+<tr><td>毀</td><td>185</td><td>佛教</td><td>157</td></tr>
+<tr><td>佛像</td><td>110</td><td>出家</td><td>101</td></tr>
+<tr><td>譯</td><td>99</td><td>菩薩</td><td>68</td></tr>
+<tr><td>功德</td><td>44</td><td>石窟</td><td>35</td></tr>
+<tr><td>供養</td><td>28</td><td>三寶</td><td>22</td></tr>
+<tr><td>眾生</td><td>16</td><td>譯經</td><td>11</td></tr>
+</table>
+<p>「寺」3,252 次居首，高於「佛」2,243 次，顯示正史記錄佛教時最常觸及的是<b>寺院作為社會與經濟實體</b>，而非義理。其次「僧」2,394 次，加上「尼」696、「沙門」534、「僧尼」186，可見僧團人口與身分管理是史官最關心的課題。「詔」480 次更印證教令一類雖僅 17,881 字符，卻貫穿全書：佛教在正史中常以政權命令的形式出現。</p>
+<p>相較之下，「供養」28、「功德」44、「眾生」16、「譯經」11 次偏低，正史並不擅長記錄信仰內涵。這是史料性格的差異，而非佛教實踐的匱乏。</p>
+<h2 class="sec" id="sec5"><span class="num">第四章</span>編輯體例：標點本、出處、省略與杜按</h2>
+<h3>4.1 八條說明</h3>
+<p>《說明》列出八條體例，是使用者必須先讀的凡例：</p>
+<blockquote class="q">
+<p>一、《正史佛教資料類編》所據「正史」為中華書局（北京）標點本。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. c001a06–a07）</span>
+</blockquote>
+<blockquote class="q">
+<p>每條資料皆於後註明出處，並註明中華書局標點本頁碼，以便查尋。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. c001a08–a09）</span>
+</blockquote>
+<table>
+<caption>表 7　《說明》八條體例</caption>
+<thead><tr><th>條次</th><th>內容</th><th>方法論意義</th></tr></thead>
+<tr><td>一</td><td>所據正史為中華書局標點本</td><td>底本單一、可回溯</td></tr>
+<tr><td>二</td><td>每條註明出處與標點本頁碼</td><td>便於覆核原書</td></tr>
+<tr><td>三</td><td>小標題為編者所加</td><td>標題是編者詮釋，非原文</td></tr>
+<tr><td>四</td><td>括號內年月人名為編者補入</td><td>補字與原文需區辨</td></tr>
+<tr><td>五</td><td>重複記載只錄一處，並註未錄出處</td><td>去重但有跡可循</td></tr>
+<tr><td>六</td><td>佛教名詞人名視情況取捨</td><td>排除「張菩薩」之類同名</td></tr>
+<tr><td>七</td><td>省略無關文字並加省略號</td><td>明確標示刪節</td></tr>
+<tr><td>八</td><td>「杜按」為編者按語</td><td>編者聲音與史料分開</td></tr>
+</table>
+<h3>4.2 去重與並置</h3>
+<blockquote class="q">
+<p>五、同一人物或同一事件有兩處以上記載而文意基本相同者（如某一人物在南、北史中均立傳）一般只錄一處，並註明未錄者的出處和中華書局本頁碼。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. c001a13–a15）</span>
+</blockquote>
+<p>這條體例讓《類編》不只是選本，而帶有<b>目錄學的備註功能</b>：讀者知道同一事件在他史亦有記載，且能按頁碼追索。第二卷人物中屢見「杜按：《南史》本傳文稍異，意同，故不錄」之類的按語，正是這條原則的實踐。</p>
+<h3>4.3 刪節與省略號</h3>
+<blockquote class="q">
+<p>七、為了節省篇幅，在一篇較長的資料中，省略其中與佛教無關的文字並加省略號。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. c001a19–a20）</span>
+</blockquote>
+<p>刪節在正史長篇列傳中尤其常見，例如《舊唐書·高駢傳》記尼奉仙事，編者只取與佛教相關的段落，前後以省略號標示。這種做法提高了可讀性，但研究者引用時必須回到原書，不能把《類編》的省略號當作史書原文的停頓。</p>
+<h3>4.4 杜按：編者的在場</h3>
+<blockquote class="q">
+<p>八、某些資料後的「杜按」為編者杜斗城所加的按語。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. c001a21）</span>
+</blockquote>
+<p>「杜按」是全書最值得注意的編輯裝置。它讓編者從隱形的剪刀變成可見的註釋者：何處異文、何處去重、何處需要判斷，都以「杜按」標明。這既提高了透明度，也提醒讀者：即使是史料彙編，仍然經過一次詮釋。</p>
+<h2 class="sec" id="sec6"><span class="num">第五章</span>通論：佛教入華的正史敘事</h2>
+<h3>5.1 明帝夢金人</h3>
+<p>《後漢書·西域傳》是《類編》通論首條。其著名的感應敘事如下：</p>
+<blockquote class="q">
+<p>世傳明帝夢見金人，長大，頂有光明，以問群臣。或曰：「西方有神，名曰佛，其形長丈六尺而黃金色。」</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0001a13–a14）</span>
+</blockquote>
+<blockquote class="q">
+<p>帝於是遣使天竺問佛道法，遂於中國圖畫形像焉。楚王英始信其術，中國因此頗有奉其道者。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0001a14–a15）</span>
+</blockquote>
+<p>這兩段把「夢境—問臣—遣使—圖形—楚王英奉佛—桓帝祀浮圖老子」串成一條最早的佛教入華鏈。值得注意的是，它出自正史而非佛傳，因此是研究佛教如何在中國官方記憶中被建構的第一手材料。</p>
+<h3>5.2 魏書釋老志的佛教起源論</h3>
+<p>《魏書·釋老志》被編者全文收入通論。其開頭從霍去病獲金人說起：</p>
+<blockquote class="q">
+<p>帝以為大神，列於甘泉宮。金人率長丈餘，不祭祀，但燒香禮拜而已。此則佛道流通之漸也。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0002a07–a08）</span>
+</blockquote>
+<blockquote class="q">
+<p>帝遣郎中蔡愔、博士弟子秦景等使於天竺，寫浮屠遺范。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0002a12–a13）</span>
+</blockquote>
+<p>「金人—祭天—燒香禮拜—佛道流通之漸」的敘事，把佛教溯源到漢武帝時代的西域戰利品，再接到哀帝元壽元年伊存授經、明帝遣蔡愔等取經。這套說法後來成為中國佛教史書的標準起點，而《類編》將它置於卷一，等於承認其綱領地位。</p>
+<table>
+<caption>表 8　通論類代表條目</caption>
+<thead><tr><th>條目</th><th>來源</th><th>核心內容</th></tr></thead>
+<tr><td>天竺國佛教</td><td>《後漢書·西域傳》</td><td>明帝夢金人、桓帝祀浮圖老子</td></tr>
+<tr><td>臨兒國佛教</td><td>《三國志》注引</td><td>伊存口授《浮屠經》</td></tr>
+<tr><td>魏書·釋老志</td><td>《魏書》</td><td>佛教起源、僧尼管理、寺塔建造</td></tr>
+<tr><td>佛道自後漢明帝法始東流</td><td>綜合正史</td><td>佛道並稱的史敘</td></tr>
+<tr><td>元史·釋老傳</td><td>《元史》</td><td>元代僧道與國家制度</td></tr>
+</table>
+<h2 class="sec" id="sec7"><span class="num">第六章</span>人物：僧傳、名士與政治</h2>
+<h3>6.1 佛圖澄：神異與政治</h3>
+<p>《晉書·佛圖澄傳》的條目長達數頁。《類編》所錄開篇如下：</p>
+<blockquote class="q">
+<p>佛圖澄，天竺人也。本姓帛氏。少學道，妙通玄術。永嘉四年，來適洛陽，自云百有餘歲</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0023a30–a01）</span>
+</blockquote>
+<p>其後記石勒屯兵葛陂時沙門遇害，佛圖澄以道術取得石勒信任：</p>
+<blockquote class="q">
+<p>石勒屯兵葛陂，專行殺戮，沙門遇害者甚眾。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0024a05–a06）</span>
+</blockquote>
+<p>這則材料同時展示了三件事：西域僧人的神異形象、十六國君主對佛教的利用、以及戰亂中僧團的脆弱處境。正史的側重在「術」與「驗」，與《高僧傳》的宗教記述形成互補。</p>
+<h3>6.2 道安與習鑿齒</h3>
+<blockquote class="q">
+<p>時有桑門釋道安，俊辯有高才，自北至荊州，與鑿齒初相見。道安曰：「彌天釋道安。」鑿齒曰：「四海習鑿齒。」</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0033a18–a19）</span>
+</blockquote>
+<p>「彌天釋道安」對「四海習鑿齒」，是六朝清談與佛學交會的著名場景。《類編》又從《魏書·釋老志》選出道安與羅什的關聯：</p>
+<blockquote class="q">
+<p>道安所正經義，與羅什譯出，符會如一，初無乖舛。於是法旨大著中原。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0004a24–a25）</span>
+</blockquote>
+<p>這段話把道安的「正經義」與羅什的譯業視為同一條義理線索，對東晉佛教思想史的意義頗大。</p>
+<table>
+<caption>表 9　人物類代表條目（選）</caption>
+<thead><tr><th>條目</th><th>來源</th><th>類型</th></tr></thead>
+<tr><td>楚王英</td><td>《後漢書》</td><td>貴族奉佛</td></tr>
+<tr><td>佛圖澄</td><td>《晉書》</td><td>神異僧與君主</td></tr>
+<tr><td>單道開、僧涉</td><td>《晉書》</td><td>西域僧人</td></tr>
+<tr><td>鳩摩羅什</td><td>《晉書》《魏書》</td><td>譯經僧</td></tr>
+<tr><td>道安與習鑿齒</td><td>《晉書》</td><td>僧俗清談</td></tr>
+<tr><td>慧琳、寶誌</td><td>《宋書》《梁書》</td><td>南朝僧人</td></tr>
+<tr><td>趙鳳、李景</td><td>《舊五代史》</td><td>亂世削髮</td></tr>
+</table>
+<p>人物類 109,281 字符中，既包括高僧，也包括信佛的帝王、士人、后妃與武人；正史的「人物」實際上是<b>佛教與權力、家族、戰爭交會的索引</b>。</p>
+<h2 class="sec" id="sec8"><span class="num">第七章</span>塔寺、議論與事跡</h2>
+<h3>7.1 塔寺：北魏的寺塔統計</h3>
+<p>《魏書·釋老志》記北魏永寧寺：</p>
+<blockquote class="q">
+<p>於時起永寧寺，構七級佛圖，高三百餘尺，基架博敞，為天下第一。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0009a10–a11）</span>
+</blockquote>
+<p>又記興光至太和年間的寺塔與僧尼數字：</p>
+<blockquote class="q">
+<p>自興光至此，京城內寺新舊且百所，僧尼二千餘人，四方諸寺六千四百七十八，僧尼七萬七千二百五十八人。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0010a06–a07）</span>
+</blockquote>
+<p>這兩段是佛教經濟史與制度史的核心數據：京師僧尼兩千餘人、地方僧尼七萬七千二百五十八人，配合「寺新舊且百所」與「四方諸寺六千四百七十八」，可粗略重建北魏佛教的組織規模。</p>
+<blockquote class="q">
+<p>四月八日、七月十五日，聽大州度一百人為僧尼，中州五十人，下州二十人，以為常准，著於令。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0010a13–a14）</span>
+</blockquote>
+<p>「大州度一百人、中州五十人、下州二十人」把度僧名額寫入常制，是政權管理僧團的直接證據。</p>
+<h3>7.2 議論：史臣與士大夫的反佛聲音</h3>
+<p>《舊唐書·武宗紀》史臣論滅佛：</p>
+<blockquote class="q">
+<p>徒見蕭衍、姚興之謬學，不悟秦王、漢武之非求，盡惑於左道之言，偏斥異方之說。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0272a03–a04）</span>
+</blockquote>
+<p>《宋史·王禹偁傳》記其上疏：</p>
+<blockquote class="q">
+<p>漢明之後，佛法流入中國，度人修寺，歷代增加。不蠶而衣，不耕而食，是五民之外，又益一而為六矣。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0309a08–a09）</span>
+</blockquote>
+<p>王禹偁把僧尼視為「五民之外，又益一而為六」，以經濟負擔論沙汰僧尼。這類議論在正史中遠多於佛教內部的義理辯護，構成中國佛教史的「外部視角」。</p>
+<h3>7.3 事跡：捨身與奉贖</h3>
+<p>《梁書·武帝紀》記梁武帝同泰寺捨身：</p>
+<blockquote class="q">
+<p>因捨身，公卿以下，以錢一億萬奉贖。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0389a18–a19）</span>
+</blockquote>
+<p>「公卿以下，以錢一億萬奉贖」把宗教儀式與財政流動同時呈現。此事在《南史》中亦見，編者依體例第五條只錄一處並加按語，正可與第四章所述體例互證。</p>
+<table>
+<caption>表 10　塔寺、議論、事跡代表條目</caption>
+<thead><tr><th>類別</th><th>條目</th><th>來源</th></tr></thead>
+<tr><td>塔寺</td><td>永寧寺七級佛圖</td><td>《魏書·釋老志》</td></tr>
+<tr><td>塔寺</td><td>白馬寺、五臺山、龍花寺</td><td>多部正史</td></tr>
+<tr><td>議論</td><td>史臣論唐武宗削浮圖之法</td><td>《舊唐書》</td></tr>
+<tr><td>議論</td><td>姚崇論佛教、狄仁傑諫造大像</td><td>《舊唐書》《新唐書》</td></tr>
+<tr><td>事跡</td><td>梁武帝幸同泰寺捨身</td><td>《梁書》</td></tr>
+<tr><td>事跡</td><td>百濟求《涅槃經》</td><td>《梁書》</td></tr>
+</table>
+<h2 class="sec" id="sec9"><span class="num">第八章</span>敬佛、教令、經籍、出尼與毀佛</h2>
+<h3>8.1 敬佛：儀式中的皇帝</h3>
+<p>《梁書》記中大通元年同泰寺無遮大會：</p>
+<blockquote class="q">
+<p>上釋御服，披法衣，行清淨大捨，以便省為房，素床瓦器，乘小車，私人執役。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0389a25–a26）</span>
+</blockquote>
+<p>「釋御服，披法衣，行清淨大捨」是皇帝以身體演出的宗教政治；「素床瓦器，乘小車，私人執役」則把捨身的苦行細節寫得極具體。敬佛類 62,073 字符中，這類帝王禮佛記事佔相當比重。</p>
+<h3>8.2 教令：斷屠與制度</h3>
+<p>《舊唐書·武宗紀》會昌四年敕：</p>
+<blockquote class="q">
+<p>齋月斷屠，出於釋氏，國家創業，猶近梁、隋，卿相大臣，或沿茲弊。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0271a24–a25）</span>
+</blockquote>
+<p>值得注意的是，此敕以「出於釋氏」為理由調整齋月斷屠，說明佛教風俗已進入國家法令；而同一卷又有武宗滅佛的史臣論，形成信仰與政治的張力。</p>
+<h3>8.3 經籍：新譯經與目錄</h3>
+<p>《宋史·真宗紀》記景德二年幸興國寺傳法院：</p>
+<blockquote class="q">
+<p>庚午，幸興國寺傳法院觀新譯經。辛未，命近臣慮開封府繫囚。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0442a11–a12）</span>
+</blockquote>
+<p>經籍類共 16,494 字符，收錄範圍從鳩摩羅什注《老子》、蕭子良撰《淨住子》，到《弘明集》《冥報記》《三教珠英》等，實際上是<b>佛教文獻在正史目錄學中的足跡</b>。</p>
+<h3>8.4 出尼：尼僧在政治事件中</h3>
+<p>《舊唐書·高駢傳》記尼奉仙：</p>
+<blockquote class="q">
+<p>又有尼奉仙，自言通神，謂師鐸曰：「揚府災，當有大人死應之，自此善也。」</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0349a06–a07）</span>
+</blockquote>
+<p>《新唐書》作「女巫王奉仙」，編者以杜按指出異文。尼僧在正史中往往不是以修行聞名，而是以預言、巫術或宮廷活動被記錄，這與《比丘尼統慈慶墓誌銘》所見的尼官制度形成有趣對照。</p>
+<h3>8.5 毀佛：滅法的地方效應</h3>
+<p>《北齊書》記後周滅佛時荊州寺廟的命運：</p>
+<blockquote class="q">
+<p>後周氏滅佛法，此寺隔在陳境，故不及難。</p>
+<span class="src">—《正史佛教資料類編》（CBETA, ZS01, no. 1, p. 0099a23–a24）</span>
+</blockquote>
+<p>「此寺隔在陳境，故不及難」一句，把北周滅法與南北政權邊界連在一起：滅佛不是均質的全國事件，而受戰爭與疆界制約。毀佛類僅 8,305 字符，卻收錄了孫綝壞浮屠祠、北魏坑沙門、周氏滅佛、會昌滅佛、顯德毀佛等關鍵事件，密度極高。</p>
+<table>
+<caption>表 11　後五類代表條目</caption>
+<thead><tr><th>類別</th><th>條目</th><th>來源</th></tr></thead>
+<tr><td>敬佛</td><td>梁武帝幸同泰寺捨身、設無遮大會</td><td>《梁書》</td></tr>
+<tr><td>教令</td><td>會昌四年敕、貞觀詔書</td><td>《舊唐書》</td></tr>
+<tr><td>經籍</td><td>幸傳法院觀新譯經</td><td>《宋史》</td></tr>
+<tr><td>經籍</td><td>蕭子良撰《淨住子》等</td><td>《南齊書》</td></tr>
+<tr><td>出尼</td><td>尼奉仙自言通神</td><td>《舊唐書》《新唐書》</td></tr>
+<tr><td>毀佛</td><td>周氏滅佛法</td><td>《北齊書》</td></tr>
+<tr><td>毀佛</td><td>史臣論唐武宗削浮圖之法</td><td>《舊唐書》</td></tr>
+</table>
+<h2 class="sec" id="sec10"><span class="num">第九章</span>與《佛教史料學》及本系列的對讀</h2>
+<h3>9.1 外典中的佛教史料</h3>
+<p>藍吉富《佛教史料學》先定義內典與外典：</p>
+<blockquote class="q">
+<p>中國人習稱佛書爲“內典”，而稱佛書以外的典籍爲“外典”。研究中國佛教，對於散佈在外典中的佛教史料也應稍加註意。</p>
+<span class="src">—藍吉富《佛教史料學》，第四章　中國佛教史料 / 第一節　傳統中國佛教：漢族佛教 / 二、日本佛學界，段落 1280</span>
+</blockquote>
+<p>《類編》正是從外典中摘出的佛教史料總集，與《大藏經補編》所收「外典中之佛教資料的選輯」屬同一學術脈絡。</p>
+<h3>9.2 正史的定義與局限</h3>
+<blockquote class="q">
+<p>1.正史：所謂“正史”即二十五史。這是經過歷朝統治者所認定的史籍。其中，有些朝代的正史包含與佛教相關的篇章，有些則是零星散佈在其他篇章之內。比較具體的如《魏書》的〈釋老志〉、《元史》的〈釋老傳〉皆是。</p>
+<span class="src">—藍吉富《佛教史料學》，第四章　中國佛教史料 / 第一節　傳統中國佛教：漢族佛教 / 二、日本佛學界，段落 1281</span>
+</blockquote>
+<p>這段話與《類編》的選材完全對應：《魏書·釋老志》與《元史·釋老傳》正是全書通論的兩大支柱。藍書又提醒，正史中佛教資料「有些則是零星散佈在其他篇章之內」，這正是杜斗城必須逐一爬梳二十四史的原因。</p>
+<h3>9.3 與《大藏經補編》的源頭對讀</h3>
+<blockquote class="q">
+<p>如《古今圖書集成》〈神異典〉《太平廣記》、《酉陽雜俎》、《冊府元龜》、《宣和畫譜》、《歷代名畫記》、及《二十四史》、《唐會要》等書中的佛教資料。</p>
+<span class="src">—藍吉富《佛教史料學》，第二章　叢書與工具書 / 第一節　現代佛教叢書 / 二、《大藏經補編》，段落 371</span>
+</blockquote>
+<p>藍書在此把《二十四史》與《唐會要》《冊府元龜》等並列為外典佛教資料。《大藏經補編》是選輯，ZS 是類編；前者保留原書篇章，後者拆散重組。兩者共同回答同一問題：如何把外典史料轉化為可用的佛教文獻。</p>
+<h3>9.4 彙集的價值</h3>
+<blockquote class="q">
+<p>因此，如果能將上述內外典的藏外佛教文獻大規模地彙集於一處，這對於佛教史研究者當有甚大助益。</p>
+<span class="src">—藍吉富《佛教史料學》，第六章　佛教史料的其他問題 / 第三節　藏外文獻 / 四、餘論，段落 1634</span>
+</blockquote>
+<p>《類編》正是這種「大規模彙集」的實踐：它把散在二十四史中的兩千餘條史料集中到一處，使研究者得以按類檢索。</p>
+<h3>9.5 與本系列其他報告的對讀</h3>
+<table>
+<caption>表 12　ZS 與本系列語料的對讀座標</caption>
+<thead><tr><th>報告</th><th>語料型態</th><th>與 ZS 的關係</th></tr></thead>
+<tr><td>大正新脩大藏經</td><td>譯經與註疏</td><td>ZS 提供僧尼、寺塔、詔令等外部脈絡</td></tr>
+<tr><td>大藏經補編</td><td>藏外與外典選輯</td><td>同屬外典史料，一選一編</td></tr>
+<tr><td>藏外佛教文獻</td><td>敦煌寫本</td><td>寫本與正史，同為藏外材料</td></tr>
+<tr><td>北朝佛教石刻拓片百品</td><td>造像題記</td><td>石刻與史書可互校人名、紀年</td></tr>
+<tr><td>中國佛寺志</td><td>寺院志書</td><td>ZS 塔寺類提供寺院的正史記載</td></tr>
+<tr><td>佛教史料學</td><td>方法論</td><td>提供內典／外典、正史史料框架</td></tr>
+</table>
+<p>其中與《北朝佛教石刻拓片百品》的對讀最具體：I01n0001《宕昌公暉福寺碑》所述王慶時造三級佛圖，可在 ZS 的塔寺類找到北魏貴族造寺的正史記載；I01n0022《比丘尼統慈慶墓誌》所見尼官制度，也可與 ZS 出尼類及《魏書·釋老志》的僧尼管理條目對照。一者為石刻上的自我陳述，一者為史官的官方記錄，兩者正好互補。</p>
+<table>
+<caption>表 13　與《佛教史料學》的命題對照</caption>
+<thead><tr><th>藍書命題</th><th>ZS 的印證</th></tr></thead>
+<tr><td>佛書為內典，佛書外為外典</td><td>全書即外典佛教資料的類編</td></tr>
+<tr><td>正史即二十五史</td><td>所據為中華書局標點本二十四史</td></tr>
+<tr><td>《魏書》〈釋老志〉為具體例</td><td>全文收入通論</td></tr>
+<tr><td>《元史》〈釋老傳〉為具體例</td><td>全文收入通論</td></tr>
+<tr><td>外典史料零星分散</td><td>編者耗二十年逐一勾稽</td></tr>
+<tr><td>彙集於一處有助治史</td><td>1,949 條標題可分類檢索</td></tr>
+</table>
+<h2 class="sec" id="sec11"><span class="num">第十章</span>方法論意義與局限</h2>
+<h3>10.1 從「經藏」到「史部」</h3>
+<p>《類編》的意義不在於發現新史料，而在於把既有史料重新編排，使本來「淹沒在浩翰的正史之中」的佛教記載變成可查、可分類、可引用的文獻集合。對佛教史研究而言，它補上了經藏所缺的<b>國家視角</b>：僧尼戶口、度僧名額、寺廟經濟、詔令與滅佛，這些都不在經卷中。</p>
+<h3>10.2 體例帶來的限制</h3>
+<p>三項限制必須牢記。其一，小標題為編者所加，不是史書原文；其二，省略號表示刪節，引用時須回查中華書局本；其三，去重僅錄一處，若研究者只讀《類編》，可能誤以為某事件只有一次記載。</p>
+<h3>10.3 數位化的加值</h3>
+<p>CBETA 把《類編》數位化，保留了出處、頁碼、杜按與 <code>&lt;lb&gt;</code> 行號，使他可以逐條回溯紙本。與紙本相比，數位版的優勢不在於校勘，而在於<b>可全文檢索與可與其他部類交叉檢索</b>。若與 I、B、ZW、GA 等部類合觀，ZS 就從一部資料書變成佛教史料網絡中的一個節點。</p>
+<table>
+<caption>表 14　ZS 的優勢與限制</caption>
+<thead><tr><th>面向</th><th>優勢</th><th>限制</th></tr></thead>
+<tr><td>來源</td><td>中華書局標點本，權威且可回溯</td><td>受限於二十四史本身的書寫立場</td></tr>
+<tr><td>體例</td><td>十類分明、附頁碼與杜按</td><td>標題為編者所加，省略號需回查</td></tr>
+<tr><td>覆蓋</td><td>1,949 條，跨十二朝</td><td>未收的正史外史料仍多</td></tr>
+<tr><td>數位</td><td>單檔全文可檢索</td><td>單檔結構不利於逐篇引用</td></tr>
+<tr><td>對讀</td><td>可與石刻、寺志、藏外文獻互校</td><td>需另建跨部類對應表</td></tr>
+</table>
+<h2 class="sec" id="sec12"><span class="num">附錄一</span>三十二段引文逐字核驗索引</h2>
+<table>
+<caption>表 15　CBETA 引文索引（28 段）</caption>
+<thead><tr><th>標籤</th><th>所在的類</th><th>出處</th><th>頁欄行</th></tr></thead>
+<tr><td>緣-1</td><td>緣起</td><td>ZS01, no. 1</td><td>a001a05–a06</td></tr>
+<tr><td>緣-2</td><td>緣起</td><td>ZS01, no. 1</td><td>a001a16–a18</td></tr>
+<tr><td>前-1</td><td>前言</td><td>ZS01, no. 1</td><td>b001a09–a10</td></tr>
+<tr><td>前-2</td><td>前言</td><td>ZS01, no. 1</td><td>b001a12–a13</td></tr>
+<tr><td>說-1</td><td>說明</td><td>ZS01, no. 1</td><td>c001a06–c07</td></tr>
+<tr><td>說-2</td><td>說明</td><td>ZS01, no. 1</td><td>c001a08–c09</td></tr>
+<tr><td>說-3</td><td>說明</td><td>ZS01, no. 1</td><td>c001a13–c15</td></tr>
+<tr><td>說-4</td><td>說明</td><td>ZS01, no. 1</td><td>c001a19–c20</td></tr>
+<tr><td>說-5</td><td>說明</td><td>ZS01, no. 1</td><td>c001a21</td></tr>
+<tr><td>通-1</td><td>通論</td><td>ZS01, no. 1</td><td>0001a13–a14</td></tr>
+<tr><td>通-2</td><td>通論</td><td>ZS01, no. 1</td><td>0001a14–a15</td></tr>
+<tr><td>通-3</td><td>通論</td><td>ZS01, no. 1</td><td>0002a07–a08</td></tr>
+<tr><td>通-4</td><td>通論</td><td>ZS01, no. 1</td><td>0002a12–a13</td></tr>
+<tr><td>人-1</td><td>人物</td><td>ZS01, no. 1</td><td>0023a30–0024a01</td></tr>
+<tr><td>人-2</td><td>人物</td><td>ZS01, no. 1</td><td>0033a18–a19</td></tr>
+<tr><td>人-3</td><td>人物</td><td>ZS01, no. 1</td><td>0004a24–a25</td></tr>
+<tr><td>塔-1</td><td>塔寺</td><td>ZS01, no. 1</td><td>0009a10–a11</td></tr>
+<tr><td>塔-2</td><td>塔寺</td><td>ZS01, no. 1</td><td>0010a06–a07</td></tr>
+<tr><td>塔-3</td><td>塔寺</td><td>ZS01, no. 1</td><td>0010a13–a14</td></tr>
+<tr><td>議-1</td><td>議論</td><td>ZS01, no. 1</td><td>0272a03–a04</td></tr>
+<tr><td>議-2</td><td>議論</td><td>ZS01, no. 1</td><td>0309a08–a09</td></tr>
+<tr><td>事-1</td><td>事跡</td><td>ZS01, no. 1</td><td>0389a18–a19</td></tr>
+<tr><td>敬-1</td><td>敬佛</td><td>ZS01, no. 1</td><td>0389a25–a26</td></tr>
+<tr><td>教-1</td><td>教令</td><td>ZS01, no. 1</td><td>0271a24–a25</td></tr>
+<tr><td>經-1</td><td>經籍</td><td>ZS01, no. 1</td><td>0442a11–a12</td></tr>
+<tr><td>尼-1</td><td>出尼</td><td>ZS01, no. 1</td><td>0349a06–a07</td></tr>
+<tr><td>毀-1</td><td>毀佛</td><td>ZS01, no. 1</td><td>0099a23–a24</td></tr>
+<tr><td>毀-2</td><td>人物</td><td>ZS01, no. 1</td><td>0024a05–a06</td></tr>
+</table>
+<table>
+<caption>表 16　《佛教史料學》對讀引文索引（4 段）</caption>
+<thead><tr><th>標籤</th><th>章節</th><th>段落序號</th><th>主題</th></tr></thead>
+<tr><td>F-1</td><td>第四章／第一節／二、日本佛學界</td><td>1280</td><td>內典與外典</td></tr>
+<tr><td>F-2</td><td>第四章／第一節／二、日本佛學界</td><td>1281</td><td>正史定義</td></tr>
+<tr><td>F-3</td><td>第二章／第一節／二、《大藏經補編》</td><td>371</td><td>外典佛教資料</td></tr>
+<tr><td>F-4</td><td>第六章／第三節／四、餘論</td><td>1634</td><td>彙集的價值</td></tr>
+</table>
+<h2 class="sec" id="sec13"><span class="num">附錄二</span>統計口徑與核心數據</h2>
+<table>
+<caption>表 17　統計口徑與核心數據一覽</caption>
+<thead><tr><th>項目</th><th>數值</th><th>說明</th></tr></thead>
+<tr><td>部類代碼</td><td>ZS</td><td>CBETA 新編部類</td></tr>
+<tr><td>本地檔數</td><td>1</td><td>ZS01n0001</td></tr>
+<tr><td>卷數</td><td>10</td><td>與官方一致</td></tr>
+<tr><td>正文去空白字符</td><td>411,354</td><td>本報告標準口徑</td></tr>
+<tr><td>純漢字</td><td>320,552</td><td>僅 CJK 表意文字</td></tr>
+<tr><td>官方字數</td><td>333,000</td><td>CBETA 統計表</td></tr>
+<tr><td>catalog 位元組</td><td>1,218,945</td><td>UTF-8 檔案大小</td></tr>
+<tr><td>字符／位元組比</td><td>1:2.96</td><td>—</td></tr>
+<tr><td><code>&lt;head&gt;</code> 標題數</td><td>1,949</td><td>約當史料條目數</td></tr>
+<tr><td>最大類</td><td>人物 109,278</td><td>26.57%</td></tr>
+<tr><td>最多書名提及</td><td>舊唐書 268</td><td>元史 243 居次</td></tr>
+<tr><td>最高頻詞</td><td>寺 3,252</td><td>僧 2,394 居次</td></tr>
+<tr><td>引文核驗</td><td>28 段 CBETA＋4 段藍書</td><td>全部命中（bad 0）</td></tr>
+</table>
+<h2 class="sec" id="yili"><span class="num">義理深讀</span>義理深度解讀：正史視角下的佛教義理呈現</h2>
+<h3>一、史官筆下的佛教：義理的外在觀察</h3>
+<p>《正史佛教資料類編》所收錄的是二十四史中的佛教記載，其獨特價值在於它提供了「外部視角」下的佛教義理。不同於僧傳、經論等佛教內部的自我陳述，正史的編纂者是史官，他們以政治、社會、文化的標準來記錄佛教。這種「外在觀察」呈現的佛教義理，往往帶著強烈的時代印記：魏書釋老志把佛教納入「管理模式」，唐書把佛教視為國家財政與戶口的問題，宋史則記錄佛教與儒學的互動。通過這些記載，我們得以看見佛教義理在中國歷史中「被如何理解」——這種外部理解，有時比內部陳述更能揭示義理的實際社會效果。</p>
+<h3>二、議論與教令：義理與權力的相遇</h3>
+<p>《類編》中的「議論」與「教令」兩類，是佛教義理與政治權力直接相遇的記錄。韓愈的〈諫迎佛骨表〉、唐武宗的滅佛詔、宋真宗的崇佛詔令，都不是純粹的宗教文本，而是義理與政治的博弈。從義理角度看，這些文獻揭示了一個關鍵問題：佛教的「出世間」義理如何面對「世間」的政治權力？答案往往不是對抗，而是「適應」——佛教義理在中國的生存，很大程度上取決於它能否與政權達成某種共生關係。這種「政教關係中的義理」，是漢傳佛教不同於印度佛教的重要特質。</p>
+<h3>三、人物與塔寺：義理的人格化與空間化</h3>
+<p>《類編》的「人物」與「塔寺」兩類，呈現了佛教義理的兩種具體化方式：人格化與空間化。佛圖澄、道安、慧遠等僧人的傳記，把義理呈現為一種「人格的典範」——義理不是抽象命題，而是體現在特定人物的言行中。塔寺的記載則把義理「空間化」——寺院是義理的物質載體，其建築、佛像、經典收藏都是佛教世界觀的具體呈現。這兩種呈現方式提醒我們：佛教義理在中國從來不只是「文本」，它同時是「人物」與「空間」。</p>
+<h3>四、出尼與毀佛：義理的邊緣與危機</h3>
+<p>「出尼」類呈現了佛教義理在性別維度上的實際狀態——女性出家的制度、爭議與實踐；「毀佛」類則記錄了佛教面臨的生存危機。這兩類一「邊緣」一「危機」，恰恰構成了理解佛教義理韌性的關鍵：義理的真正的力量，不在於它順境時的繁榮，而在於它面臨排斥與毀滅時能否延續。正史中記錄的一次次法難，反而見證了佛教義理在中國的深層紮根。</p>
+<h2 class="sec" id="conclusion"><span class="num">結語</span></h2>
+<p>《正史佛教資料類編》以單檔十卷、逾四十萬字符，把散落在二十四史中的佛教記載彙為一編。它既不是佛經，也不是僧傳，而是史官筆下的佛教——從通論、人物、塔寺到議論、敬佛、教令、經籍、出尼、毀佛，十類條目呈現了佛教在中國歷史中的實際位置。</p>
+<p>若說佛典呈現佛教的自我陳述，則正史資料提供外部觀察：政教關係的博弈、僧團的社會處境、法難中的義理韌性，都在這裡得到印證。本報告以本地 CBETA ZS 部類為第一手語料，28 段正史引文與 4 段藍書引文全部逐字命中；研究記錄見 2026-12-20 工作日誌。</p>
+<div class="footer"><p>本報告以本地 CBETA ZS 部類 為第一手語料，統計均為正文去空白字符口徑。CBETA 引文依 XML &lt;lb n&gt; 頁欄行逐字核驗，藍書引文依章節與段落序號核驗，兩套定位各自獨立。研究記錄見 2026-12-20 工作日誌。</p></div>
+</main></div></body></html>

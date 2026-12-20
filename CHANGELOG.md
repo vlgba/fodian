@@ -2,7 +2,7 @@
 
 本檔案記錄 fodian 的重要變更。版本號採 [語意化版本](https://semver.org/lang/zh-TW/)，格式參考 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)。
 
-## [Unreleased] — 2026-12-18
+## [Unreleased] — 2026-12-20
 
 ### 變更
 - 配套手冊更名為《佛典深度研究提示詞參考》，`handbook/` 內檔案改為 `佛典深度研究提示詞參考_v4.5.md`（v4.4 舊名已移除）。
@@ -15,6 +15,7 @@
 - `scripts/build_library.py` 的部類名對照表依 CBETA 官方《藏經代碼》表校正（`A` 趙城金藏、`B` 大藏經補編、`D` 國圖善本佛典等），與 `references/canon_codes.md` 一致；此前只修在本機技能副本，現回推上游。`references/deerpark_recipes.md` 同步辭典簡繁＋異體互通的描述。
 
 ### 新增
+- `handbook/研究成果/`：收錄 18 份自包含 HTML 深度研究報告與總目錄（`index.html`），分四組（佛典藏經、新編文獻與史料、近代佛學著作集、CBETA 選集）；以相對連結串連，可離線逐篇開啟。移除總目錄的站點統計脚本，仓库版零外部載入依賴；與手冊同為倉庫專用，**不隨 `install.sh` 安裝**。README.md／README.en.md 的目錄樹與手冊節補上研究成果導覽與來源說明。
 - `install.sh` 安裝時排除 `handbook/`，手冊僅留在倉庫，不進入技能目錄；腳本註解轉為繁體。
 - `references/canon_codes.md` 換用 CBETA 官方《經文格式說明》完整藏經代碼表：41 個代碼，逐項列出典籍中英全名、略稱／別稱、校勘略符與紙本資訊，並收錄【CB】與 `-CB` 略符規則；修正舊表代碼對應錯誤（如 `P` 實為永樂北藏），使用示例改為本技能實際 CLI 語法。
 - `scripts/data/variants.txt`：異體字等價表（20 字／8 組，如 恆≡恒、缽≡鉢≡钵、於≡于、祇≡祗≡衹），與 deerpark 2026-12 的互通行為對齊；`search_variants` 把簡、繁兩寫法再各自展開異體、多路檢索後合併去重（上限 32 種），離線查「恆河沙」與「恒河沙」、查「缽」與「鉢」召回一致。

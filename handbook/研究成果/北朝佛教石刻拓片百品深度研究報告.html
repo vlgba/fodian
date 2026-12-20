@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>北朝佛教石刻拓片百品深度研究報告</title><style>
+:root{
+  --ink:#1e1b16;
+  --ink-soft:#4a443a;
+  --ink-mute:#7a7264;
+  --paper:#faf7f1;
+  --paper-2:#f3eee4;
+  --line:#e0d8c8;
+  --accent:#7b2d26;
+  --accent-2:#1f4e5a;
+  --gold:#a8823c;
+  --card:#fffdf8;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU","PingFang TC",serif;
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px 96px;}
+header.cover{
+  background:linear-gradient(150deg,#f9f3e7 0%,#f3e7d2 55%,#ebd9bd 100%);
+  color:#3a2c22;
+  padding:72px 28px 60px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #ddc9a8;
+}
+header.cover::after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);
+}
+.cover-inner{max-width:920px;margin:0 auto;position:relative;z-index:1;}
+.cover .kicker{
+  letter-spacing:.32em;font-size:13px;color:#8a6a35;font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  margin-bottom:22px;
+}
+.cover h1{
+  font-size:46px;line-height:1.28;margin:0 0 14px;font-weight:700;letter-spacing:.04em;
+}
+.cover .sub{font-size:19px;color:#6b5944;line-height:1.8;margin:0 0 34px;max-width:720px;}
+.cover .meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:#7a6851;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;
+  border-top:1px solid #ddc9a8;padding-top:20px;
+}
+.cover .meta b{color:#7b2d26;font-weight:600;}
+main{padding-top:44px;}
+.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;margin-bottom:52px;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.toc h2{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;border:0;padding:0;font-family:"PingFang TC",sans-serif;}
+.toc ol{columns:2;column-gap:44px;margin:0;padding-left:20px;font-size:15.5px;line-height:2.05;}
+.toc-t{font-size:16px;letter-spacing:.18em;color:var(--ink-mute);margin:0 0 14px;font-family:"PingFang TC",sans-serif;}
+.toc a{display:block;color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted transparent;font-size:15.5px;line-height:2.05;padding:1px 0;}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent);}
+@media(max-width:680px){.toc ol{columns:1;}}
+h2.sec{
+  font-size:29px;line-height:1.4;margin:64px 0 8px;padding-bottom:12px;border-bottom:2px solid var(--ink);
+  display:flex;align-items:baseline;gap:14px;
+}
+h2.sec .num{
+  font-family:"PingFang TC",sans-serif;font-size:13px;letter-spacing:.12em;color:var(--paper);
+  background:var(--accent);padding:3px 9px;border-radius:3px;transform:translateY(-4px);white-space:nowrap;
+}
+h3{font-size:21px;margin:40px 0 10px;line-height:1.5;color:var(--ink);}
+h3::before{content:"◆";color:var(--gold);font-size:12px;margin-right:9px;vertical-align:2px;}
+h4{font-size:17.5px;margin:26px 0 6px;color:var(--accent-2);}
+p{margin:0 0 16px;text-align:justify;}
+.lead{font-size:18.5px;color:var(--ink-soft);}
+.abstract{
+  background:var(--card);border-left:4px solid var(--accent);padding:26px 30px;margin:0 0 30px;border-radius:0 8px 8px 0;
+  font-size:16.5px;line-height:2.0;color:var(--ink-soft);
+}
+.abstract b{color:var(--ink);}
+blockquote.q{
+  margin:26px 0;padding:18px 24px 16px;background:#fffdf8;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;font-size:16.5px;line-height:2.0;
+}
+blockquote.q p{margin:0 0 8px;}
+blockquote.q .src{display:block;font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.7;margin-top:8px;}
+blockquote.q .src::before{content:"— ";}
+table{width:100%;border-collapse:collapse;margin:22px 0 10px;font-size:14.5px;line-height:1.75;background:var(--card);}
+caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--ink-mute);padding-bottom:8px;font-family:"PingFang TC",sans-serif;letter-spacing:.03em;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--paper-2);font-weight:700;font-size:13.5px;color:var(--ink-soft);white-space:nowrap;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:"PingFang TC",sans-serif;font-size:13px;}
+tr.total td{font-weight:700;background:var(--paper-2);}
+.tbl-note{font-size:13px;color:var(--ink-mute);margin:4px 0 22px;line-height:1.8;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 26px;}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0 26px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;line-height:1.8;
+}
+.card .tag{
+  display:inline-block;font-family:"PingFang TC",sans-serif;font-size:12px;letter-spacing:.14em;
+  color:#fff;background:var(--accent-2);padding:2px 8px;border-radius:3px;margin-bottom:8px;
+}
+.card .tag.red{background:var(--accent);}
+.card .tag.gold{background:var(--gold);}
+.card h5{margin:0 0 6px;font-size:16.5px;}
+.card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
+@media(max-width:680px){.grid3,.grid2{grid-template-columns:1fr;}}
+ul.clean{padding-left:22px;margin:8px 0 18px;}
+ul.clean li{margin-bottom:8px;text-align:justify;}
+ol.steps{padding-left:22px;margin:8px 0 18px;}
+ol.steps li{margin-bottom:10px;text-align:justify;}
+.kv{display:flex;gap:10px;margin:4px 0;font-size:15px;}
+.kv b{min-width:84px;color:var(--accent);}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px;}
+.pill{font-family:"PingFang TC",sans-serif;font-size:13px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:3px 13px;color:var(--ink-soft);}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0 8px;}
+.flow .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;}
+.flow .box h5{margin:0 0 4px;font-size:16px;color:var(--accent);}
+.flow .box .sub{font-size:12.5px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;letter-spacing:.06em;margin-bottom:6px;}
+.flow .box p{font-size:14px;margin:0;color:var(--ink-soft);}
+.flow-note{font-size:13px;color:var(--ink-mute);text-align:center;margin:4px 0 22px;}
+hr.soft{border:0;border-top:1px solid var(--line);margin:44px 0;}
+.footer{
+  margin-top:70px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--ink-mute);font-family:"PingFang TC",sans-serif;line-height:1.9;
+}
+a{color:var(--accent-2);}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;background:var(--paper-2);padding:1px 5px;border-radius:3px;}
+pre{background:#221d17;color:#eee5d3;padding:16px 18px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.8;}
+pre code{background:transparent;padding:0;color:inherit;}
+.small{font-size:14px;color:var(--ink-mute);}
+@media print{
+  header.cover{background:#f3e7d2 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff;}
+  .toc{display:none;}
+  h2.sec{page-break-after:avoid;}
+  blockquote.q,table,.card{page-break-inside:avoid;}
+}
+
+.back{
+  display:inline-block;margin-bottom:20px;padding:5px 12px;
+  font-family:"PingFang TC","Noto Sans TC",sans-serif;font-size:13px;
+  color:var(--accent);text-decoration:none;
+  border:1px solid var(--accent);border-radius:4px;
+  background:rgba(255,255,255,.35);
+  transition:background .18s,color .18s;
+}
+.back:hover{background:var(--accent);color:#fff;}
+</style></head><body>
+<header class="cover"><div class="cover-inner">
+<a class="back" href="index.html">← 返回總目錄</a>
+<div class="kicker">佛典文獻研究 · 北朝佛教石刻拓片百品</div>
+<h1>北朝佛教石刻拓片百品深度研究</h1>
+<p class="sub">以 CBETA I 部類 101 檔為核心的文獻計量、編集史重建、數位標記體例分析與核心文本精讀——29 段拓片引文＋4 段藍書引文全部逐字命中。</p>
+<div class="meta">
+<span><b>資料基礎</b>　CBETA I 部類 · 101 檔 · 101 卷</span>
+<span><b>正文實測</b>　去空白 101,748 字符（純漢字 82,679）</span>
+<span><b>出版與入藏</b>　2008 年 5 月史語所出版 · 2010 年 CBETA 新增</span>
+<span><b>引文核驗</b>　33 段逐字核驗，bad 0（29 段 XML 頁欄行＋4 段章節段落號）</span>
+<span><b>完成日期</b>　2026-12-20</span>
+</div></div></header>
+<div class="wrap"><main>
+<nav class="toc"><div class="toc-t">目　錄</div><a href="#sec1">摘　要</a><a href="#sec2">第一章　導論：對象、語料與方法</a><a href="#sec3">第二章　編集史：從史語所拓片到 CBETA 新編部類</a><a href="#sec4">第三章　文獻計量：一百零一檔的結構</a><a href="#sec5">第四章　數位標記的體例：行首、猜測字與別字</a><a href="#sec6">第五章　造像記：邑義、家族與個人</a><a href="#sec7">第六章　寺碑與僧傳：暉福寺、嵩陽寺、根法師、慈慶墓誌</a><a href="#sec8">第七章　石窟、浮圖與刻經：南石窟寺、九級浮圖、唐邕刻經</a><a href="#sec9">第八章　碑銘的史料學：題名、紀年、施主與發願文</a><a href="#sec10">第九章　與《佛教史料學》及本系列的對讀</a><a href="#sec11">第十章　方法論意義與局限</a><a href="#sec12">附錄一　三十三段引文逐字核驗索引</a><a href="#conclusion">附錄二　統計口徑與核心數據</a><a href="#yili">義理深度解讀</a><a href="#conclusion">結語</a></nav>
+<p># 北朝佛教石刻拓片百品深度研究</p>
+<h2 class="sec" id="sec1"><span class="num">摘　要</span></h2>
+<p>本報告以本地佛典庫 I 部類《北朝佛教石刻拓片百品》為語料，對 CBETA「新編部類」中唯一的石刻拓片文獻作一次系統的文獻計量、編集史重建、數位標記體例分析與核心文本精讀。該書由中央研究院歷史語言研究所顏娟英主編，2008 年 5 月出版，屬史語所「珍藏史料暨典籍系列」第三輯；CBETA 取得授權後於 2010 年將釋文數位化，與《正史佛教資料類編》《藏外佛教文獻》同列「新編部類」，以保持原書結構。</p>
+<p>本地實測共 <b>101 檔、101 卷、正文去空白 101,748 字符</b>（約 10.2 萬字），catalog 位元組 325,582，比值約 1:3.20。若只計純漢字，則為 82,679 字，與 CBETA 官方著錄的 74,000 字約為 1.12:1；官方數字應是去掉標點、缺字記號與題名層級後的估算。全書 100 品平均每品約 1,015 字符，最長為《標異鄉義慈惠石柱頌》6,295 字符，最短僅數百字，呈現「選本」而非「全集」的體量。</p>
+<p>結構上，標題類型以造像記 48 檔（38.59%）為主，其次為寺碑／德政碑 14 檔（20.92%）、造像碑／碑像 11 檔（15.70%）、浮圖／塔銘 7 檔、墓誌 3 檔、刻經 1 檔。以一品最早可辨紀年歸屬，北魏 35 品、北齊 34 品、東魏 11 品、西魏 7 品、北周 5 品，另有 9 品未能由此法判定；若計所有紀年提及，北齊 45 次、北魏 35 次、東魏 17 次，顯示選本重心已由北魏早期造像移到東魏北齊的碑刻。詞頻以「佛」623 次、「王」610 次、「法」401 次、「比丘」379 次領先，「清信」166、「邑義」23 則透露供養人網絡的社會結構。</p>
+<p>方法上，本報告以 catalog 中繼資料統計，以 I00na001《說明》與 CBETA 簡史重建數位化體例，再以 XML &lt;lb n&gt; 標記逐字定位引文。29 段 CBETA 引文與 4 段《佛教史料學》對讀引文合計 33 段，全部逐字命中（bad 0）。報告凡十章、二附錄、十四表。</p>
+<h2 class="sec" id="sec2"><span class="num">第一章</span>導論：對象、語料與方法</h2>
+<h3>1.1 研究對象</h3>
+<p>「北朝佛教石刻拓片百品」在本地 catalog 中自成一類，部類代碼為 <b>I</b>，與大正藏 T、卍續藏 X、嘉興藏 J 等藏經並列，但性質完全不同：它不是一部藏經，也不是一部叢書，而是<b>一批拓片釋文的選集</b>。catalog 共著錄 101 筆：I00na001 為《北朝佛教石刻拓片百品．說明》，I01n0001—I01n0100 為一百品石刻釋文，每品一卷，撰者欄統一作「顏娟英主編」。</p>
+<p>I 部類的成立，標誌 CBETA 的收錄範圍從「紙本大藏經與近現代佛學著作」擴張到<b>非文字史料的文字化產物</b>。拓片本身是實物，釋文則是學者對實物的判讀；CBETA 收錄的是後者，而非拓本影像。這一點決定了本報告的方法：我們分析的是「經數位標記的釋文」，不能直接等同於石刻原物。</p>
+<h3>1.2 語料與統計口徑</h3>
+<p>本報告以本地 ~/佛经库/catalog.tsv 中部類代碼 I 的全部紀錄為語料，逐檔讀取 ~/佛经库/经文/I/*.txt。統計口徑沿用本系列標準：<b>扣除檔頭分隔線之前的題名、出處、撰者、卷數等書目資訊，僅計正文，並去除所有空白字符</b>。此一口徑不同於 CBETA 官方「字數」，也不同於 catalog 位元組數。</p>
+<p>實測結果為 101 檔、101 卷、正文去空白 101,748 字符、catalog 位元組 325,582，兩者比值約 1:3.20。另計純漢字（CJK 統一表意文字）為 82,679 字，較官方 74,000 字多約 11.7%。差異的來源有三：一是官方數字可能四捨五入；二是本地計入重文號、缺字框與人名地名；三是本地以「檔」為單位，官方以「部」為單位，而 I00na001《說明》亦計入 1 部。</p>
+<blockquote class="q">
+<p>《北朝佛教石刻拓片百品》一書出版於 2008 年 5 月，由中央研究院歷史語言研究所顏娟英主編。本協會在取得授權下，針對該書釋文進行數位化標記作業。</p>
+<span class="src">—《北朝佛教石刻拓片百品．說明》（CBETA, I00, no. a001, p. 0001a02–a03）</span>
+</blockquote>
+<p>這段《說明》是理解 I 部類的第一手文獻：它同時交代紙本出版者、主編者、授權關係與數位化動作，也提示「釋文」而非「拓片」才是資料庫的內容。</p>
+<h3>1.3 方法與引文定位</h3>
+<p>研究方法有三層。其一，以 catalog 中繼資料與 txt 正文統計部類、卷數、標題類型、紀年與詞頻；其二，以 CBETA 官方統計表、CBETA 簡史、紙本出版資訊與藍吉富《佛教史料學》重建編集史與史料學位置；其三，以 XML &lt;lb n&gt; 標記逐字定位引文。</p>
+<p>本 I 部類的 &lt;lb&gt; 編號與其他部類不同：它不是「頁a行」而是「<b>頁碼＋文字區塊＋行號</b>」，例如 0003b01 表示原書第 3 頁、第 2 個文字區塊（b）、釋文第 1 行。因此本報告的引文出處寫作「I01, no. 1, p. 0003b01」，其中 I01 是冊／典籍代號，no. 1 是品號。</p>
+<blockquote class="q">
+<p>以頁碼格式「p0123」記錄文字在原書的頁數。以欄位格式「a,b,c,d…」安排「文字區塊」。</p>
+<span class="src">—《北朝佛教石刻拓片百品．說明》（CBETA, I00, no. a001, p. 0001a07–a08）</span>
+</blockquote>
+<p>引文定位工具為 /tmp/bwlib.py：由部類與品號映射到 ~/佛经库/cbeta-xml/I/I01/I01n0001.xml 等檔案，剔除 &lt;note&gt; 與 &lt;app&gt; 校勘區塊後，以 &lt;lb n&gt; 建立字元位置索引，再將引文正規化為純漢字與英數進行比對。29 段 CBETA 引文全部給出標準冊／品／頁欄行；第九章所引《佛教史料學》原文則依「章節＋段落序號」定位，兩套體系各自核驗，不相混用。</p>
+<h2 class="sec" id="sec3"><span class="num">第二章</span>編集史：從史語所拓片到 CBETA 新編部類</h2>
+<h3>2.1 紙本《百品》的出版</h3>
+<p>《北朝佛教石刻拓片百品》於 2008 年 5 月由中央研究院歷史語言研究所出版，顏娟英主編，屬該所「珍藏史料暨典籍系列」第三輯，ISBN 978-986-01-4234-1，精裝，定價新臺幣 2,500 元。全書著錄 11 頁說明文與 277 頁圖版，開本約 37 公分；每品包含石刻線畫圖版影像、文字釋讀與實物保存狀況記錄。書中典型案例包括河南廣業寺造像碑、劉根造像等，展現北朝石刻藝術與題記內容的結合。</p>
+<p>CBETA 官方簡史對此書的入藏有直接記述：2007 年臺灣「數位典藏國家型科技計畫」第二期設「數位內容公開甄選子計畫」，CBETA 以「臺北版電子佛典集成之研究與建構」為計畫名稱提出申請，執行期間為 2007 年 3 月至 2010 年 7 月。簡史明言：《北朝佛教石刻拓片百品》出版於 2008 年 5 月，由中研院史語所顏娟英博士主編，CBETA 取得授權後針對該書釋文進行數位化標記作業，納入電子佛典集成之中，「因此讓 CBETA 增加石刻拓片史料，與文圖連結的可能性」。</p>
+<h3>2.2 2010 年新增與新編部類</h3>
+<p>CBETA 第三期成果的編年記載：2009 年新增《嘉興藏》選輯、正史佛教資料類編、藏外佛教文獻一至三輯；<b>2010 年新增《嘉興藏》選輯、藏外佛教文獻四至九輯、北朝佛教石刻拓片百品</b>；2011 年則新增「歷代藏經補輯」。官方歷年成果統計表把《北朝佛教石刻拓片百品》列在 2008—2011 一欄，著錄 <b>101 部、101 卷、74,000 字</b>，與本地 101 檔、101 卷完全吻合。</p>
+<p>更具目錄學意義的是，簡史說 CBETA 為了讓《正史佛教資料類編》《藏外佛教文獻》《北朝佛教石刻拓片百品》與歷代大藏經區隔，「將此三部（套）書歸入『新編部類』，也可以保持原書的結構」。換言之，I 部類不是按「經律論」或「部類」編排，而是按<b>原書的品次</b>編排：I01n0001 到 I01n0100 即書中第一品到第一百品。這是理解 I 部類一切統計的前提。</p>
+<table>
+<caption>表 1　《北朝佛教石刻拓片百品》基本規模</caption>
+<thead><tr><th>指標</th><th>數值</th><th>說明</th></tr></thead>
+<tr><td>部類代碼</td><td>I</td><td>CBETA「新編部類」之一</td></tr>
+<tr><td>本地檔數</td><td>101 檔</td><td>說明 1＋拓片 100</td></tr>
+<tr><td>卷數</td><td>101 卷</td><td>每品 1 卷</td></tr>
+<tr><td>正文去空白字符</td><td>101,748</td><td>含標點與缺字記號</td></tr>
+<tr><td>純漢字數</td><td>82,679</td><td>僅計 CJK 表意文字</td></tr>
+<tr><td>官方著錄字數</td><td>74,000</td><td>CBETA 2008—2011 統計</td></tr>
+<tr><td>catalog 位元組</td><td>325,582</td><td>與字符數比約 1:3.20</td></tr>
+<tr><td>平均每品字符</td><td>約 1,015</td><td>100 品平均</td></tr>
+<tr><td>主編</td><td>顏娟英</td><td>中央研究院歷史語言研究所</td></tr>
+<tr><td>出版</td><td>2008 年 5 月</td><td>珍藏史料暨典籍系列第三輯</td></tr>
+</table>
+<h3>2.3 用字修訂：0→46→48</h3>
+<p>官方「用字修訂」統計表提供了一條極為特殊的軌跡：2010 年與 2011 年，I 部類的累積修訂筆數均為 <b>0</b>；2014 年增至 <b>46</b>，此後 2016、2018、2020、2021、2022、2023 各年維持 46；2024 與 2025 年則為 <b>48</b>。也就是說，這批釋文在入藏後並未展開大規模校改，而是在 2014 年前後一次性處理了四十餘處，再於 2024 年前後增加兩處。</p>
+<table>
+<caption>表 2　CBETA 用字修訂累積筆數（I 部類）</caption>
+<thead><tr><th>統計年</th><th>累積筆數</th><th>解讀</th></tr></thead>
+<tr><td>2010</td><td>0</td><td>初入藏，尚未展開修訂</td></tr>
+<tr><td>2011</td><td>0</td><td>與 2010 相同</td></tr>
+<tr><td>2014</td><td>46</td><td>一次性集中修訂</td></tr>
+<tr><td>2016—2023</td><td>46</td><td>長期穩定</td></tr>
+<tr><td>2024—2025</td><td>48</td><td>微幅增加 2 筆</td></tr>
+</table>
+<p>這種。「零修訂→集中修訂→長期穩定」的型態，與大正藏、卍續藏每年動輒新增數千筆的曲線截然不同。原因不難理解：I 部類的「本文」是史語所已出版的學者釋文，CBETA 的角色是標記而非校勘；何況拓本字形模糊處已用層級式標記表達不確定性，不宜由後製者逕改。</p>
+<h3>2.4 與紙本不同的呈現</h3>
+<blockquote class="q">
+<p>因拓片保存狀況不良致使某些拓本文字模糊或缺漏，書上釋文是以特殊字體或記號來標示文字的確定度。</p>
+<span class="src">—《北朝佛教石刻拓片百品．說明》（CBETA, I00, no. a001, p. 0001a16–a17）</span>
+</blockquote>
+<p>《說明》反覆強調數位版「與書本相較有若干不同呈現樣貌」，並列出三種格式差異：行首資訊、猜測字、別字。這使得 I 部類成為本系列中最需要「讀說明再讀正文」的語料：若依一般 CBReader 習慣閱讀，會把顏色層級、校勘符號與區塊標題誤當作正文的一部分。</p>
+<h2 class="sec" id="sec4"><span class="num">第三章</span>文獻計量：一百零一檔的結構</h2>
+<h3>3.1 總量與官方口徑對照</h3>
+<p>本地 101 檔與官方 101 部完全一致，卷數亦同為 101，這是本系列各報告中少見的精確吻合。字符數方面，去空白 101,748、純漢字 82,679、官方 74,000，形成三種口徑。<b>表 3</b>並列三者，供後續研究選用。</p>
+<table>
+<caption>表 3　三種字數口徑對照</caption>
+<thead><tr><th>口徑</th><th>數值</th><th>計算方式</th></tr></thead>
+<tr><td>正文去空白字符</td><td>101,748</td><td>本報告標準口徑</td></tr>
+<tr><td>純漢字</td><td>82,679</td><td>僅 CJK 表意文字</td></tr>
+<tr><td>CBETA 官方字數</td><td>74,000</td><td>官方統計表著錄</td></tr>
+<tr><td>catalog 位元組</td><td>325,582</td><td>UTF-8 檔案大小</td></tr>
+</table>
+<h3>3.2 標題類型分布</h3>
+<p>依標題關鍵詞分類，可得八類。分類規則為：含「說明」者歸編輯說明；含「墓誌／墓銘」者歸墓誌；含「刻經」者歸刻經；含「造像碑／碑像／浮圖碑」者歸造像碑；含「造像」者歸造像記；含「浮圖／塔／銘」者歸浮圖塔銘；含「寺碑／碑」者歸寺碑；其餘歸其他。規則是機械的，故「其他」一類仍有 16 檔，包含《元景造石窟記》《方法師鏤石班經記》《標異鄉義慈惠石柱頌》等，實際上多為造像、刻經或頌文，讀者不宜把「其他」當作內容上的同質類。</p>
+<table>
+<caption>表 4　標題類型分布</caption>
+<thead><tr><th>類型</th><th>檔數</th><th>正文字符</th><th>佔比</th></tr></thead>
+<tr><td>造像記</td><td>48</td><td>39,261</td><td>38.59%</td></tr>
+<tr><td>寺碑／德政碑</td><td>14</td><td>21,281</td><td>20.92%</td></tr>
+<tr><td>造像碑／碑像</td><td>11</td><td>15,971</td><td>15.70%</td></tr>
+<tr><td>其他</td><td>16</td><td>17,000</td><td>16.71%</td></tr>
+<tr><td>浮圖／塔銘</td><td>7</td><td>3,727</td><td>3.66%</td></tr>
+<tr><td>墓誌／墓銘</td><td>3</td><td>2,526</td><td>2.48%</td></tr>
+<tr><td>編輯說明</td><td>1</td><td>1,122</td><td>1.10%</td></tr>
+<tr><td>刻經</td><td>1</td><td>860</td><td>0.85%</td></tr>
+</table>
+<p>若把「造像記」與「造像碑／碑像」合計，則造像類共 59 檔、55,232 字符，佔 54.29%；加上「其他」中大量的「造石窟記」「造石室記」「造像記」變體，造像題記的主導性更為明顯。這與書名中的「石刻拓片」相符，卻與狹義的「佛教經典」不同。</p>
+<h3>3.3 紀年分布</h3>
+<p>以每品正文中最早出現的年號紀年為判準，可為 92 品定年；其餘 9 品（含 I00na001《說明》）未能以此法判定。結果如表 5。</p>
+<table>
+<caption>表 5　依最早紀年歸屬的品數</caption>
+<thead><tr><th>朝代</th><th>品數</th><th>佔 92 品比</th></tr></thead>
+<tr><td>北魏</td><td>35</td><td>38.04%</td></tr>
+<tr><td>北齊</td><td>34</td><td>36.96%</td></tr>
+<tr><td>東魏</td><td>11</td><td>11.96%</td></tr>
+<tr><td>西魏</td><td>7</td><td>7.61%</td></tr>
+<tr><td>北周</td><td>5</td><td>5.43%</td></tr>
+<tr><td>未能判定</td><td>9</td><td>—</td></tr>
+</table>
+<p>若改計全部紀年提及（一品可多次）**，則北齊 45 次、北魏 35 次、東魏 17 次、西魏 7 次、北周 5 次、隋 2 次。北齊超越北魏，反映晚期作品往往在文中追敘前代，也反映選本對東魏北齊碑刻的偏重。</p>
+<table>
+<caption>表 6　全部紀年提及次數</caption>
+<thead><tr><th>朝代</th><th>提及次數</th></tr></thead>
+<tr><td>北齊</td><td>45</td></tr>
+<tr><td>北魏</td><td>35</td></tr>
+<tr><td>東魏</td><td>17</td></tr>
+<tr><td>西魏</td><td>7</td></tr>
+<tr><td>北周</td><td>5</td></tr>
+<tr><td>隋</td><td>2</td></tr>
+</table>
+<h3>3.4 詞頻與關鍵概念</h3>
+<p>對 101 檔正文作關鍵詞計數，結果如表 7。「佛」623 次居首，「王」610 次緊隨，兩者相差無幾，說明這批材料一方面是佛教信仰文本，一方面又是王權與貴族贊助的記錄。「法」401、「比丘」379、「僧」248 構成教內語彙；「清信」166、「邑義」23、「供養」137 則指向在家供養人組織。</p>
+<table>
+<caption>表 7　核心詞頻</caption>
+<thead><tr><th>詞</th><th>次數</th><th>詞</th><th>次數</th></tr></thead>
+<tr><td>佛</td><td>623</td><td>法</td><td>401</td></tr>
+<tr><td>王</td><td>610</td><td>比丘</td><td>379</td></tr>
+<tr><td>僧</td><td>248</td><td>清信</td><td>166</td></tr>
+<tr><td>國</td><td>156</td><td>供養</td><td>137</td></tr>
+<tr><td>空</td><td>96</td><td>苦</td><td>65</td></tr>
+<tr><td>造像</td><td>59</td><td>弟子</td><td>52</td></tr>
+<tr><td>孝</td><td>32</td><td>如來</td><td>30</td></tr>
+<tr><td>沙門</td><td>27</td><td>彌勒</td><td>26</td></tr>
+<tr><td>釋迦</td><td>24</td><td>眾生</td><td>23</td></tr>
+<tr><td>邑義</td><td>23</td><td>菩提</td><td>17</td></tr>
+</table>
+<p>值得注意的是「彌勒」26 次已接近「釋迦」24 次，與北朝彌勒信仰的流行相符；「觀音」僅 4 次、「般若」4 次、「涅槃」4 次，則顯示這批題記重在供養、發願與功德，而非義理辨析。「孝」32 次亦提醒我們：造像記常以孝道作為贖罪與追薦的語彙。</p>
+<h3>3.5 篇幅極值</h3>
+<table>
+<caption>表 8　篇幅前十品</caption>
+<thead><tr><th>排名</th><th>品號</th><th>題名</th><th>字符數</th></tr></thead>
+<tr><td>1</td><td>I01n0073</td><td>標異鄉義慈惠石柱頌</td><td>6,295</td></tr>
+<tr><td>2</td><td>I01n0029</td><td>僧智薛鳳規等道俗造像記</td><td>3,992</td></tr>
+<tr><td>3</td><td>I01n0040</td><td>凝禪寺三級浮圖碑</td><td>3,205</td></tr>
+<tr><td>4</td><td>I01n0060</td><td>趙郡王高叡定國寺碑</td><td>2,904</td></tr>
+<tr><td>5</td><td>I01n0041</td><td>敬史君碑</td><td>2,802</td></tr>
+<tr><td>6</td><td>I01n0042</td><td>巨始光等造像碑</td><td>2,646</td></tr>
+<tr><td>7</td><td>I01n0007</td><td>比丘法雅等千人造九級浮圖碑</td><td>2,403</td></tr>
+<tr><td>8</td><td>I01n0063</td><td>劉碑造像記</td><td>2,388</td></tr>
+<tr><td>9</td><td>I01n0072</td><td>彭城王高浟修寺碑</td><td>2,182</td></tr>
+<tr><td>10</td><td>I01n0098</td><td>臨淮王像碑</td><td>2,023</td></tr>
+</table>
+<p>第一名《標異鄉義慈惠石柱頌》6,295 字符，是第二名的 1.58 倍，內容以大量人名、職銜與鄉義組織名單為主，與其說是佛教義理文，不如說是一份<b>地方社會的銘刻檔案</b>。這也提醒文獻計量必須與文體判斷並行：字符數最高的文本，未必是思想內涵最豐富的文本。</p>
+<h2 class="sec" id="sec5"><span class="num">第四章</span>數位標記的體例：行首、猜測字與別字</h2>
+<h3>4.1 行首資訊</h3>
+<blockquote class="q">
+<p>本集成仿照《大正藏》校勘方式來處理別字，以史語所書上釋文用字為本文，別字出現之處則加以校勘。</p>
+<span class="src">—《北朝佛教石刻拓片百品．說明》（CBETA, I00, no. a001, p. 0001a25–a26）</span>
+</blockquote>
+<p>I 部類的 &lt;lb&gt; 編號兼具頁碼、區塊與行號三層。以 I01n0001_p0003b01 為例：I01 是典籍代號，n0001 是第 1 品，p0003 是原書第 3 頁，b 是第 2 個文字區塊，01 是釋文第 1 行；而 a00 則保留給標題。這種設計有兩層用意：一是讓數位引文可以回指紙本頁碼，二是承認拓片釋文往往不是連續單行的文章，而是按碑面區塊排列。</p>
+<table>
+<caption>表 9　I 部類數位標記格式</caption>
+<thead><tr><th>項目</th><th>格式</th><th>語義</th></tr></thead>
+<tr><td>典籍代號</td><td>I01</td><td>《北朝佛教石刻拓片百品》</td></tr>
+<tr><td>品號</td><td>n0001—n0100</td><td>原書百品排序</td></tr>
+<tr><td>頁碼</td><td>p0003</td><td>原書頁數</td></tr>
+<tr><td>文字區塊</td><td>a, b, c, d…</td><td>碑面或版面區塊</td></tr>
+<tr><td>行號</td><td>01, 02…</td><td>區塊內行次</td></tr>
+<tr><td>標題行</td><td>00</td><td>釋文以外的標題</td></tr>
+<tr><td>範例</td><td>I01n0001_p0003b01</td><td>第 1 品第 3 頁 b 區塊第 1 行</td></tr>
+</table>
+<h3>4.2 猜測字與不確定性</h3>
+<p>《說明》指出，拓片保存狀況不良時，原書以特殊字體或記號標示文字的確定度；數位版則以四個不同層次的「橙色」背景區分，背景愈深表示愈不肯定。這是一項重要的方法論選擇：<b>它把文本批判的結果視覺化，而不是把不確定性抹平為一個確定的字</b>。</p>
+<p>在純文字環境中，這些層次會被簡化為 □、．．．或 PUA 缺字；但若只讀 txt 或純文字 XML，便會丟失「可信度分層」的資訊。是以本報告在引文中保留 □ 與 PUA 原字，並提醒讀者：這些記號不是抄寫錯誤，而是史語所釋文對拓本磨損的判斷。</p>
+<h3>4.3 別字與【佛拓】【史】</h3>
+<blockquote class="q">
+<p>基於授權關係及作業時程，本集成目前尚無法將全書內容完整收錄，諸如拓本圖像、相關的後設資料及附錄等等</p>
+<span class="src">—《北朝佛教石刻拓片百品．說明》（CBETA, I00, no. a001, p. 0001a39–a40）</span>
+</blockquote>
+<p>《說明》又說，史語所釋文大體採用現代通行字；若與原拓本用字有顯著差異，另以「別字」欄記錄，並在釋文用字旁標「*」。數位版仿《大正藏》校勘方式處理，以史語所釋文用字為本文，別字出現處加以校勘，並用【佛拓】表示原拓本用字、【史】表示中研院史語所釋文用字。</p>
+<table>
+<caption>表 10　校勘略符對照</caption>
+<thead><tr><th>略符</th><th>所指</th><th>功能</th></tr></thead>
+<tr><td>【佛拓】</td><td>原拓本用字</td><td>保存石刻原字形</td></tr>
+<tr><td>【史】</td><td>中研院史語所釋文用字</td><td>作為數位版本文</td></tr>
+<tr><td>[1]、[2]</td><td>校勘編號</td><td>指向對應校勘條目</td></tr>
+<tr><td>[＊]</td><td>同一校勘字重複</td><td>回溯至首次校勘</td></tr>
+</table>
+<p>這套設計使 I 部類同時具有「可讀的現代釋文」與「可回溯的拓本字形」兩層，與《大正藏》以底本為主、校勘為輔的體例相通，但物件從寫本／刊本換成了石刻拓片。</p>
+<h3>4.4 授權邊界</h3>
+<p>《說明》坦言，基於授權關係及作業時程，集成目前無法將全書內容完整收錄，諸如拓本圖像、相關後設資料及附錄等均未納入。換言之，本地 I 部類是<b>釋文的數位版</b>，不是全書的數位版；若要研究碑額形制、書體、拓本來源、收藏地，仍須回到紙本書或史語所「佛像石刻造像拓本」網站。</p>
+<h2 class="sec" id="sec6"><span class="num">第五章</span>造像記：邑義、家族與個人</h2>
+<h3>5.1 姚伯多兄弟：佛道交織的個案</h3>
+<p>《姚伯多等造像記》（I01n0002）是全書第二品，也是最能被完整解讀的長篇之一。其開篇以「大道幽玄」「靈教沾澤」立論，繼而說「李耳和生非玄教無以合空」，再敘姚伯多兄弟的家族背景：</p>
+<blockquote class="q">
+<p>有北地姚伯多兄弟等承帝舜之苗冑珠紫奕世</p>
+<span class="src">—《姚伯多等造像記》（CBETA, I01, no. 0002, p. 0005a06–a07）</span>
+</blockquote>
+<p>造像的動機與對象如下：</p>
+<blockquote class="q">
+<p>上為帝主下為七祖眷屬敬造皇老君文石像一軀</p>
+<span class="src">—《姚伯多等造像記》（CBETA, I01, no. 0002, p. 0005a10–a11）</span>
+</blockquote>
+<p>值得注意：所造者為「皇老君文石像」，而非佛像；文中又自稱「道民」。也就是說，一部題為《北朝佛教石刻拓片百品》的選集，實際收錄了佛道混合的造像題記。這不是編選失誤，而是北朝民間信仰的真實樣態：老子化胡、佛道並祀在造像實物中並不罕見。若只依書名把它當作純佛教材料，會錯過最重要的宗教史訊息。</p>
+<h3>5.2 集體造像與邑義組織</h3>
+<p>I 部類中大量題名採「某某等若干人造像記」的形式：高伏德等三百人、馮神育等二百廿人、張乾度七十人、杜善勝合邑七十人、法義兄弟等二百人、舜禪師等百餘人、董洪達四十人等。這些數字未必都是精確人數，但足以顯示造像是一種<b>集體出資、集體列名、集體發願</b>的社會活動。</p>
+<blockquote class="q">
+<p>或捨五美之嘉饌。或釋纖彩之奧微。而建靈廟。營之以九級。</p>
+<span class="src">—《比丘法雅等千人造九級浮圖碑》（CBETA, I01, no. 0007, p. 0017b04–b05）</span>
+</blockquote>
+<blockquote class="q">
+<p>孝文皇帝。大魏之中興。曠代之睿主。比德則羲農齊軌。遠治則伊媯同範。</p>
+<span class="src">—《比丘法雅等千人造九級浮圖碑》（CBETA, I01, no. 0007, p. 0017b06–b07）</span>
+</blockquote>
+<p>《比丘法雅等千人造九級浮圖碑》把「一千人」直接寫入碑題，並以孝文皇帝為追薦對象，時間落在正始元年（504）前後。這類文本同時具備三種史料價值：一是佛教考古的實物記錄，二是國家政治與皇權崇拜的反映，三是基層信仰組織的名單。</p>
+<h3>5.3 比丘尼圓照圓光雙像</h3>
+<p>《比丘尼圓照圓光造雙像記》（I01n0100）為全書末品，僅數百字，卻是性別史的重要材料：</p>
+<blockquote class="q">
+<p>佛弟子比丘尼圓照圓光姊妹二人為亡妣亡兄朱同敬造雙彌勒玉石象一軀</p>
+<span class="src">—《比丘尼圓照圓光造雙像記》（CBETA, I01, no. 0100, p. 0265a10–a13）</span>
+</blockquote>
+<p>兩位比丘尼為亡母、亡兄造雙彌勒玉石像，發願對象從皇帝陛下、羣僚百官、州郡令長，到七世先亡、現存眷屬、一切含生有形之類，形成由國家到眾生的同心圓式功德迴向。以「雙像」對應「姊妹二人」，也顯示造像形制與供養人身分的象徵對應。</p>
+<h3>5.4 造像記的公式與變體</h3>
+<p>上述個案可歸納出造像記的常見結構：一、開篇義理或讚頌；二、造像人姓名、籍貫、身分；三、造像時間與對象；四、造像形制與材料；五、發願文；六、頌辭與列名。I 部類的價值在於，它讓我們看到這套公式如何在不同年代、不同地域、不同身分的供養人手中被伸縮變化。最長的《僧智薛鳳規等道俗造像記》3,992 字符，正是把列名與發願推到極致的例子。</p>
+<h2 class="sec" id="sec7"><span class="num">第六章</span>寺碑與僧傳：暉福寺、嵩陽寺、根法師、慈慶墓誌</h2>
+<h3>6.1 宕昌公暉福寺碑</h3>
+<p>《宕昌公暉福寺碑》（I01n0001）為全書首品，也是《說明》舉例說明的對象。碑文以駢儷句式展開：</p>
+<blockquote class="q">
+<p>夫玄宗幽寂。非名相之所詮。至韻沖莫。非稱謂之所攝。妙絕稱謂。微言以之載揚。</p>
+<span class="src">—《宕昌公暉福寺碑》（CBETA, I01, no. 0001, p. 0003b01–b02）</span>
+</blockquote>
+<p>碑主為宕昌公王慶時，官至散騎常侍、安西將軍、吏部內行尚書。他「於本鄉南北舊宅，上為二聖造三級佛圖各一區」，並「伐良松於華畎之陰，掇文瑤於荊山之陽」，三年而成。碑末以「遂鐫石立言，式揚暉烈」作結：</p>
+<blockquote class="q">
+<p>遂鐫石立言。式揚暉烈。庶洪因鍾於聖躬。微津延於先住。</p>
+<span class="src">—《宕昌公暉福寺碑》（CBETA, I01, no. 0001, p. 0003b15–b16）</span>
+</blockquote>
+<p>此碑把家族墳域、地方山水、官爵身分與佛教功德縫合為一，是理解北朝貴族造像的絕佳文本。</p>
+<h3>6.2 中嶽嵩陽寺碑</h3>
+<p>《中岳嵩陽寺碑》（I01n0034）記沙門生禪師於太和八年（484）在中嶽建立伽藍：</p>
+<blockquote class="q">
+<p>夫至理空淨。非大智無以寄其言。法身凝寂。非妙信無以感其像。</p>
+<span class="src">—《中岳嵩陽寺碑》（CBETA, I01, no. 0034, p. 0086b02）</span>
+</blockquote>
+<blockquote class="q">
+<p>此山先來未有塔廟。禪師將欲接引四生。永辭沸鑊。拯拔群品。遠離炎鑪。</p>
+<span class="src">—《中岳嵩陽寺碑》（CBETA, I01, no. 0034, p. 0086b07–b08）</span>
+</blockquote>
+<p>碑文又記禪師「構千善靈塔一十五層，始就七級，緣差中止」，並稱「自佛法光興，未有斯壯也」。一座未完成的十五層塔，反而因未完成而被銘刻下來，這正是石刻史料不同於經卷之處：它保存的是<b>進行中的工程與在地的記憶</b>。</p>
+<h3>6.3 馬鳴寺根法師碑</h3>
+<p>《馬鳴寺根法師碑》（I01n0021）為僧傳與碑銘的複合體。開篇以駢語形容法師：「稟五緯生知於齠歲，潔行與白雪爭光」，繼而記其講學與禪修：</p>
+<blockquote class="q">
+<p>至如課己追真。造次弗爽。禪念求道。終生莫輟。割寶營福。捨物如遺。造經數千。布滿繢素。</p>
+<span class="src">—《馬鳴寺根法師碑》（CBETA, I01, no. 0021, p. 0056c11–c12）</span>
+</blockquote>
+<p>法師以正光四年（523）二月三日殂於寺，春秋五十五，弟子三百人等為之建碑。碑文說「造經數千，布滿繢素，刊建聖顏，抽珍裁飾」，可見北朝僧人的功德事業不限於造像，也包括寫經與塑造聖像。</p>
+<blockquote class="q">
+<p>方當虛器以導迷途。憑福以敷釋典。</p>
+<span class="src">—《馬鳴寺根法師碑》（CBETA, I01, no. 0021, p. 0056c13）</span>
+</blockquote>
+<h3>6.4 比丘尼統慈慶墓誌</h3>
+<p>《比丘尼統慈慶墓誌銘》（I01n0022）是 I 部類三件墓誌之一，也是最長的一件。尼俗姓王氏，太原祁人，廿四歲適人，後值戰亂被掠入奚官，由恭宗景穆皇帝昭儀斛律氏養恤，與文昭皇太后「有若同生」：</p>
+<blockquote class="q">
+<p>太和中固求出家。即居紫禁。尼之素行。爰協上下。秉是純心。彌貫終始。</p>
+<span class="src">—《比丘尼統慈慶墓誌銘》（CBETA, I01, no. 0022, p. 0058a08–a09）</span>
+</blockquote>
+<blockquote class="q">
+<p>雖劬勞密勿。未嘗懈其心。力衰年暮。莫敢辭其事。</p>
+<span class="src">—《比丘尼統慈慶墓誌銘》（CBETA, I01, no. 0022, p. 0058a11）</span>
+</blockquote>
+<p>正光五年（524），尼春秋八十有六，四月三日遘疾，廿七日車駕躬臨省視，「自旦達暮，親監藥劑」；五月七日遷神於昭儀寺，皇上傷悼，垂手詔褒其「歷奉五朝，崇重三帝」。這篇墓誌把尼僧、宮廷、皇權與戰亂移民串在一起，史料密度遠高於一般發願文。</p>
+<h3>6.5 敬史君碑與定國寺碑</h3>
+<p>《敬史君碑》（I01n0041）又名〈禪靜寺剎前銘〉，記平陽泰平人敬顯儁的官歷。碑文以駢語形容其氣質：</p>
+<blockquote class="q">
+<p>公資黃中之雅氣。稟川岳之粹靈。苞一德於懷抱。淵万頃於匈衿。</p>
+<span class="src">—《敬史君碑》（CBETA, I01, no. 0041, p. 0102a03）</span>
+</blockquote>
+<p>其後記北魏末年政局，有「永安云季，元兇伏罪，殘醜遺燼，更相鳩率」之句，可與《魏書》《北齊書》互校。此碑的價值不在佛理，而在把一位官僚的政治生命與寺院銘刻連在一起。</p>
+<p>《趙郡王高叡定國寺碑》（I01n0060）則以山水鋪陳寺院選址：</p>
+<blockquote class="q">
+<p>豈若太玄所都。化作經行之境。真人所府。翻成息心之地。</p>
+<span class="src">—《趙郡王高叡定國寺碑》（CBETA, I01, no. 0060, p. 0153b03）</span>
+</blockquote>
+<p>「黃河之北」「蔥之東」的方位記述，配合瀑布、重嶺、春泉秋水的描寫，使定國寺成為一個可被地圖定位的宗教空間。寺碑因此不只是功德記錄，也是中古地理學的材料。</p>
+<h2 class="sec" id="sec8"><span class="num">第七章</span>石窟、浮圖與刻經：南石窟寺、九級浮圖、唐邕刻經</h2>
+<h3>7.1 南石窟寺碑</h3>
+<p>《南石窟寺碑》（I01n0013）記涇陽南石窟寺的修建。碑文以「三有紛離，六塵囂翳，輪迴幽塗，迷趣靡返」描述眾生處境：</p>
+<blockquote class="q">
+<p>夫玄猷沖容。而繁□塵其暉。冥淵澄鏡。而綺波式其澗。</p>
+<span class="src">—《南石窟寺碑》（CBETA, I01, no. 0013, p. 0034c01）</span>
+</blockquote>
+<p>繼而記選址、開鑿與造像：</p>
+<blockquote class="q">
+<p>命匠呈奇。競工開剖。積節移年。營構乃就。</p>
+<span class="src">—《南石窟寺碑》（CBETA, I01, no. 0013, p. 0034c12）</span>
+</blockquote>
+<p>「積節移年，營構乃就」八字，把石窟工程的時間成本濃縮下來；「圖雙林之遺於玄堂，規住聖之鴻質則巍嶷於虛室」，則說明窟內造像的經典依據與視覺效果。此碑可與《歷代藏經補輯》報告中的房山石經 F 部類互補：前者是石窟造像，後者是石窟刻經，兩者共同構成「石頭上的佛教」。</p>
+<h3>7.2 九級浮圖碑</h3>
+<p>《比丘法雅等千人造九級浮圖碑》（I01n0007）已於第五章引及。其可貴之處在於把塔的象徵意義說得極清楚：「九級者，法九天之虛靚」，以九級對應九天，再配上黃河、太行、淇水等地理坐標，使一座塔同時是宇宙圖式、地理標記與政治紀念物。</p>
+<h3>7.3 方法師鏤石班經記</h3>
+<p>《方法師鏤石班經記》（I01n0069）記靈山寺僧方法師等於齊天保元年（550）刊此巖窟、髣像真容：</p>
+<blockquote class="q">
+<p>大齊天保元年。靈山寺僧方法師。故雲陽公子林等。率諸邑人。刊此巖窟。髣像真容。</p>
+<span class="src">—《方法師鏤石班經記》（CBETA, I01, no. 0069, p. 0175a01–a05）</span>
+</blockquote>
+<p>至乾明元年（560），稠禪師重瑩脩成；眾等依准觀法，遂鏤石班經：</p>
+<blockquote class="q">
+<p>眾等仰惟先師。依准觀法。遂鏤石班經。傳之不朽。</p>
+<span class="src">—《方法師鏤石班經記》（CBETA, I01, no. 0069, p. 0175a13–a15）</span>
+</blockquote>
+<p>此品磁帶性地保存了《華嚴經》偈讚與《大般涅槃經·聖行品》的刻石文本，可與大正藏所收譯本對校。它同時說明「造像」與「刻經」在實務上往往連續：先鑿窟造像，再於石壁刊經，使同一處所兼具禮拜與聞法功能。</p>
+<h3>7.4 唐邕刻經記與鼓山石窟</h3>
+<p>《唐邕刻經記》（I01n0095）是 I 部類最完整的刻經文獻。唐邕官至尚書令、并州大中正，他的動機被寫成對經典物質脆弱性的焦慮：</p>
+<blockquote class="q">
+<p>眷言法寶。是所歸依。以為縑緗有壞。簡策非久。金牒難求。皮紙易滅。</p>
+<span class="src">—《唐邕刻經記》（CBETA, I01, no. 0095, p. 0253a09）</span>
+</blockquote>
+<blockquote class="q">
+<p>一音所說。盡勒名山。於鼓山石窟之所。寫維摩詰經一部。勝鬘經一部。孛經一部。彌勒成佛經一部。</p>
+<span class="src">—《唐邕刻經記》（CBETA, I01, no. 0095, p. 0253a10–a11）</span>
+</blockquote>
+<p>起天統四年（568）三月一日，盡武平三年（574）五月廿八日，歷時六年有餘，於鼓山石窟寫《維摩詰經》《勝鬘經》《孛經》《彌勒成佛經》各一部。這段記載可與《大藏經補編》B26n0146〈房山雲居寺石經──經文、題記、碑銘等拓片之選輯〉對讀：房山所選者為經文、題記、碑銘的混合，唐邕所記者則是明確的「以石代紙」工程。兩者分處河北與山西，卻共同回答同一問題：如何在木刻與紙寫之外，為經典尋找更耐久的載體。</p>
+<h2 class="sec" id="sec9"><span class="num">第八章</span>碑銘的史料學：題名、紀年、施主與發願文</h2>
+<h3>8.1 題名與身分</h3>
+<p>I 部類的題名本身就是史料。以《臨淮王像碑》（I01n0098）為例，題名「司空公青州刺史臨淮王像碑」，官府、爵位、州域同時出現：</p>
+<blockquote class="q">
+<p>竊以万川朝海。大海終自為陵。五雲出山。名山久而為礪。謂天謂地。悉有時而崩毀。</p>
+<span class="src">—《臨淮王像碑》（CBETA, I01, no. 0098, p. 0259b02）</span>
+</blockquote>
+<p>《標異鄉義慈惠石柱頌》（I01n0073）則保存大量「上座」「寺主」「居士」「大居士」等職稱與人名，並題大寧二年（562）四月十七日。這些名單讓我們得以重建北朝地方佛教團體的層級：寺主、上座、都寺主、居士、義主、元造義等稱謂交錯，顯示宗教組織與地方組織高度重疊。</p>
+<h3>8.2 紀年與朝代</h3>
+<p>本報告以年號定年，得到北魏 35、北齊 34、東魏 11、西魏 7、北周 5 的分布。但年號並非唯一線索：歲次、月朔、日辰常同時出現，如《比丘道𬎞造像記》作「大魏武定七年歲次己巳四月丙戌朔四月八日癸巳」：</p>
+<blockquote class="q">
+<p>大魏武定七年歲次己巳四月丙戌朔四月八日癸巳</p>
+<span class="src">—《比丘道》（CBETA, I01, no. 0052, p. 0134a01）</span>
+</blockquote>
+<p>此類完整紀年對重建北朝曆法與地域書寫習慣亦有價值。需注意：部分紀年在文中被後世補刻或追敘，因此「最早紀年」只是權宜判準，不等於作品的絕對年代。</p>
+<h3>8.3 發願文與功德觀</h3>
+<p>發願文的對象層次分明：上為皇帝陛下、太皇太后、七世先亡，中為現存眷屬、師長邑義，下為一切眾生、有形之類。《比丘尼圓照圓光造雙像記》已見其例。這種「由上而下」的迴向結構，把家族倫理、國家秩序與佛教救度縫合為一，也解釋了為何「孝」在詞頻中出現 32 次。</p>
+<h3>8.4 異體字、缺字與□</h3>
+<p>I 部類保留大量 □、．．．、PUA 字元與重文號，如《南石窟寺碑》的「而繁□塵其暉」、《郭顯邕等造一切經記》的「空湛幽廓，遠而莫□」。這些不是凡例，而是史料：□ 的數量反映拓本漫漶程度，PUA 字形反映寫刻者的用字習慣，重文號反映銘刻的書寫經濟。</p>
+<blockquote class="q">
+<p>慧化津流。非文無以傳於萬古。契藏之徒。必藉聲教以啓寤。</p>
+<span class="src">—《郭顯邕等造一切經記》（CBETA, I01, no. 0080, p. 0217b02）</span>
+</blockquote>
+<p>若將這些記號「清洗」為通行字，便會失去判斷文本可靠度的線索。是以本報告主張：對石刻文獻而言，<b>不確定性本身就是數據</b>。</p>
+<h2 class="sec" id="sec10"><span class="num">第九章</span>與《佛教史料學》及本系列的對讀</h2>
+<h3>9.1 石刻史料與金石典籍</h3>
+<p>藍吉富《佛教史料學》在中國佛教史料章中，把石刻史料列為一類：</p>
+<blockquote class="q">
+<p>石刻史料：指輯錄碑銘墓誌等石刻文字之典籍。這類金石文字集之中，也常有佛教史料（如寺塔或佛教人物的碑文等）。</p>
+<span class="src">—藍吉富《佛教史料學》，第四章　中國佛教史料 / 第一節　傳統中國佛教：漢族佛教 / 二、日本佛學界，段落 1284</span>
+</blockquote>
+<p>這段話為 I 部類給出了精確的學術定位：它正是「輯錄碑銘墓誌等石刻文字」的一種，只不過載體從線裝書換成數位釋文。書中寺塔碑文與佛教人物碑文，正對應 I 部類的寺碑、德政碑、僧傳與墓誌四類。</p>
+<h3>9.2 題記與刻經碑刻</h3>
+<blockquote class="q">
+<p>附屬在某些石經之末的“題記”以及與刻經事業有關的碑刻文字，有時也可能成爲歷史研究的重要佐證</p>
+<span class="src">—藍吉富《佛教史料學》，第二章　叢書與工具書 / 第一節　現代佛教叢書 / 三、敦煌佛典，段落 361</span>
+</blockquote>
+<p>《唐邕刻經記》《方法師鏤石班經記》恰好印證此說：前者是「與刻經事業有關的碑刻文字」，後者本身即是刻經記。若只把它們當作「經文」收藏，便會忽略其作為工程記錄與贊助紀錄的史料價值。</p>
+<h3>9.3 藏外文獻中的石刻</h3>
+<blockquote class="q">
+<p>以史料學的角度來看，藏外文獻的史料價值是不可輕忽的。這些史料內含寫本、刊本與石刻等類</p>
+<span class="src">—藍吉富《佛教史料學》，第六章　佛教史料的其他問題 / 第三節　藏外文獻 / 四、餘論，段落 1633</span>
+</blockquote>
+<p>I 部類因此可視為「內典類藏外文獻」的一支：它未被歷代大藏經收錄，卻由史語所整理、CBETA 數位化，而成為可全文檢索的佛教史料。這也呼應本系列《藏外佛教文獻》報告：ZW 以敦煌寫本為主，I 以石刻拓片為主，兩者共同補足大藏經以外的材料世界。</p>
+<h3>9.4 非文字史料與佛教考古學</h3>
+<blockquote class="q">
+<p>在佛教史研究過程中，比較常見的重要遺蹟或遺物，有：石窟、寺院、佛塔（窣堵波）、佛像、佛畫、石經、石刻碑銘</p>
+<span class="src">—藍吉富《佛教史料學》，第六章　佛教史料的其他問題 / 第五節　遺跡與遺物——非文字史料 / 四、餘論，段落 1655</span>
+</blockquote>
+<p>這段話指出 I 部類的根本限度：本地語料只有「石刻碑銘」的文字化結果，沒有拓本影像、沒有石窟平面、沒有佛像造形。嚴格說來，它是通往非文字史料的一座橋，而不是非文字史料本身。研究者若據此談論「北朝佛教藝術」，必須補充圖版與考古報告。</p>
+<h3>9.5 與本系列其他報告的對讀</h3>
+<table>
+<caption>表 11　I 部類與本系列語料的對讀座標</caption>
+<thead><tr><th>報告</th><th>語料型態</th><th>與 I 部類的關係</th></tr></thead>
+<tr><td>大正新脩大藏經</td><td>譯經與註疏</td><td>I 提供經典在地方被接受、被供養的證據</td></tr>
+<tr><td>卍新纂續藏經</td><td>宋以後著述</td><td>I 補其北朝石刻史料之不足</td></tr>
+<tr><td>大藏經補編</td><td>藏外與石經選輯</td><td>B26n0146 房山石經可與唐邕刻經記互校</td></tr>
+<tr><td>藏外佛教文獻</td><td>敦煌寫本</td><td>寫本與拓片，同屬藏外材料的兩大類</td></tr>
+<tr><td>國家圖書館善本佛典</td><td>寫本刊本選編</td><td>紙本善本對比石刻拓本，載體不同</td></tr>
+<tr><td>歷代藏經補輯</td><td>房山石經等</td><td>F 部類 27 檔石經與 I 部類造像記互補</td></tr>
+<tr><td>中國佛寺志</td><td>寺院志書</td><td>寺志記「寺」，I 記「像」與「施主」</td></tr>
+<tr><td>佛教史料學</td><td>方法論</td><td>提供石刻、藏外、非文字史料的框架</td></tr>
+</table>
+<p>其中與《大藏經補編》的對讀最具體：補編 B26n0146〈房山雲居寺石經──經文、題記、碑銘等拓片之選輯〉本地正文 55,540 字符，約為 I 部類的一半。兩者都是拓片釋文，但房山以<b>刻經</b>為主，I 以<b>造像題記</b>為主；一者指向經典的保存，一者指向功德的實踐。若合觀，便得到北朝至遼金「石頭上的佛教」的兩條主軸。</p>
+<h2 class="sec" id="sec11"><span class="num">第十章</span>方法論意義與局限</h2>
+<h3>10.1 從「經典」到「事件」</h3>
+<p>藏經文本回答的是「佛教說了什麼」；I 部類回答的是「佛教在某年某地被誰做了出來」。一塊造像碑的題記，往往同時包含日期、地名、官爵、家族關係、出資人數、造像形制與發願內容，這種資訊密度是經卷所無的。對佛教史研究而言，它把抽象教義還原為具體事件。</p>
+<h3>10.2 選本偏差</h3>
+<p>書名「百品」已預示這不是全量。100 品如何選出、是否偏重某些地區或時期，紙本《說明》並未詳述；本地語料亦無拓本來源欄位。因此本報告所有比例都只能說是「本選本內的比例」，不能直接推論北朝佛教石刻的整體面貌。</p>
+<h3>10.3 數位化的可得性</h3>
+<p>I 部類的數位版保留行首、猜測字與別字三層資訊，是研究設計上的優點；但拓本圖像、後設資料與附錄未收，則是明顯限制。未來若 CBETA 能補入圖文連結，I 部類將從「可檢索的釋文」升級為「可核驗的數位考古材料」。</p>
+<table>
+<caption>表 12　I 部類的優勢與限制</caption>
+<thead><tr><th>面向</th><th>優勢</th><th>限制</th></tr></thead>
+<tr><td>文本</td><td>逐字可檢索、附行號</td><td>僅釋文，無拓本影像</td></tr>
+<tr><td>校勘</td><td>別字有【佛拓】【史】對照</td><td>不確定性在純文字中扁平化</td></tr>
+<tr><td>紀年</td><td>多數品可定年</td><td>9 品未能以年號判定</td></tr>
+<tr><td>選材</td><td>百品涵蓋多類石刻</td><td>非全量，選材標準未明</td></tr>
+<tr><td>對讀</td><td>可與 B、F、ZW、GA 互補</td><td>無法取代實物考古</td></tr>
+</table>
+<h2 class="sec" id="sec12"><span class="num">附錄一</span>三十三段引文逐字核驗索引</h2>
+<table>
+<caption>表 13　CBETA 引文索引（29 段）</caption>
+<thead><tr><th>標籤</th><th>品名</th><th>出處</th><th>頁欄行</th></tr></thead>
+<tr><td>說-1</td><td>北朝佛教石刻拓片百品．說明</td><td>I00, no. a001</td><td>0001a02–a03</td></tr>
+<tr><td>說-2</td><td>北朝佛教石刻拓片百品．說明</td><td>I00, no. a001</td><td>0001a07–a08</td></tr>
+<tr><td>說-3</td><td>北朝佛教石刻拓片百品．說明</td><td>I00, no. a001</td><td>0001a16–a17</td></tr>
+<tr><td>說-4</td><td>北朝佛教石刻拓片百品．說明</td><td>I00, no. a001</td><td>0001a25–a26</td></tr>
+<tr><td>說-5</td><td>北朝佛教石刻拓片百品．說明</td><td>I00, no. a001</td><td>0001a39–a40</td></tr>
+<tr><td>碑-1</td><td>宕昌公暉福寺碑</td><td>I01, no. 1</td><td>0003b01–b02</td></tr>
+<tr><td>碑-2</td><td>宕昌公暉福寺碑</td><td>I01, no. 1</td><td>0003b15–b16</td></tr>
+<tr><td>造-1</td><td>姚伯多等造像記</td><td>I01, no. 2</td><td>0005a06–a07</td></tr>
+<tr><td>造-2</td><td>姚伯多等造像記</td><td>I01, no. 2</td><td>0005a10–a11</td></tr>
+<tr><td>浮-1</td><td>比丘法雅等千人造九級浮圖碑</td><td>I01, no. 7</td><td>0017b04–b05</td></tr>
+<tr><td>浮-2</td><td>比丘法雅等千人造九級浮圖碑</td><td>I01, no. 7</td><td>0017b06–b07</td></tr>
+<tr><td>石-1</td><td>南石窟寺碑</td><td>I01, no. 13</td><td>0034c01</td></tr>
+<tr><td>石-2</td><td>南石窟寺碑</td><td>I01, no. 13</td><td>0034c12</td></tr>
+<tr><td>僧-1</td><td>馬鳴寺根法師碑</td><td>I01, no. 21</td><td>0056c11–c12</td></tr>
+<tr><td>僧-2</td><td>馬鳴寺根法師碑</td><td>I01, no. 21</td><td>0056c13</td></tr>
+<tr><td>尼-1</td><td>比丘尼統慈慶墓誌銘</td><td>I01, no. 22</td><td>0058a08–a09</td></tr>
+<tr><td>尼-2</td><td>比丘尼統慈慶墓誌銘</td><td>I01, no. 22</td><td>0058a11</td></tr>
+<tr><td>寺-1</td><td>中岳嵩陽寺碑</td><td>I01, no. 34</td><td>0086b02</td></tr>
+<tr><td>寺-2</td><td>中岳嵩陽寺碑</td><td>I01, no. 34</td><td>0086b07–b08</td></tr>
+<tr><td>碑-3</td><td>敬史君碑</td><td>I01, no. 41</td><td>0102a03</td></tr>
+<tr><td>寺-3</td><td>趙郡王高叡定國寺碑</td><td>I01, no. 60</td><td>0153b03</td></tr>
+<tr><td>碑-3</td><td>敬史君碑</td><td>I01, no. 41</td><td>0102a03</td></tr>
+<tr><td>造-3</td><td>比丘道𬎞造像記</td><td>I01, no. 52</td><td>0134a01</td></tr>
+<tr><td>寺-3</td><td>趙郡王高叡定國寺碑</td><td>I01, no. 60</td><td>0153b03</td></tr>
+<tr><td>經-1</td><td>方法師鏤石班經記</td><td>I01, no. 69</td><td>0175a01–a05</td></tr>
+<tr><td>經-2</td><td>方法師鏤石班經記</td><td>I01, no. 69</td><td>0175a13–a15</td></tr>
+<tr><td>經-3</td><td>郭顯邕等造一切經記</td><td>I01, no. 80</td><td>0217b02</td></tr>
+<tr><td>經-4</td><td>唐邕刻經記</td><td>I01, no. 95</td><td>0253a09</td></tr>
+<tr><td>經-5</td><td>唐邕刻經記</td><td>I01, no. 95</td><td>0253a10–a11</td></tr>
+<tr><td>像-1</td><td>臨淮王像碑</td><td>I01, no. 98</td><td>0259b02</td></tr>
+<tr><td>尼-3</td><td>比丘尼圓照圓光造雙像記</td><td>I01, no. 100</td><td>0265a10–a13</td></tr>
+</table>
+<table>
+<caption>表 14　《佛教史料學》對讀引文索引（4 段）</caption>
+<thead><tr><th>標籤</th><th>章節</th><th>段落序號</th><th>主題</th></tr></thead>
+<tr><td>F-1</td><td>第四章／第一節／二、日本佛學界</td><td>1284</td><td>石刻史料定義</td></tr>
+<tr><td>F-2</td><td>第二章／第一節／三、敦煌佛典</td><td>361</td><td>題記與刻經碑刻</td></tr>
+<tr><td>F-3</td><td>第六章／第三節／四、餘論</td><td>1633</td><td>藏外文獻含石刻</td></tr>
+<tr><td>F-4</td><td>第六章／第五節／四、餘論</td><td>1655</td><td>遺跡與非文字史料</td></tr>
+</table>
+<h2 class="sec" id="sec13"><span class="num">附錄二</span>統計口徑與核心數據</h2>
+<table>
+<caption>表 15　統計口徑與核心數據一覽</caption>
+<thead><tr><th>項目</th><th>數值</th><th>說明</th></tr></thead>
+<tr><td>部類代碼</td><td>I</td><td>CBETA 新編部類</td></tr>
+<tr><td>本地檔數</td><td>101</td><td>說明 1＋拓片 100</td></tr>
+<tr><td>卷數</td><td>101</td><td>每品 1 卷</td></tr>
+<tr><td>正文去空白字符</td><td>101,748</td><td>本報告標準口徑</td></tr>
+<tr><td>純漢字</td><td>82,679</td><td>僅 CJK 表意文字</td></tr>
+<tr><td>官方字數</td><td>74,000</td><td>CBETA 統計表</td></tr>
+<tr><td>catalog 位元組</td><td>325,582</td><td>UTF-8 檔案大小</td></tr>
+<tr><td>字符／位元組比</td><td>1:3.20</td><td>—</td></tr>
+<tr><td>造像類檔數</td><td>59</td><td>造像記 48＋造像碑 11</td></tr>
+<tr><td>最早紀年可判品數</td><td>92</td><td>北魏 35、北齊 34 等</td></tr>
+<tr><td>最大單品</td><td>標異鄉義慈惠石柱頌 6,295</td><td>I01n0073</td></tr>
+<tr><td>最高頻詞</td><td>佛 623</td><td>王 610 居次</td></tr>
+<tr><td>引文核驗</td><td>29 段 CBETA＋4 段藍書</td><td>全部命中（bad 0）</td></tr>
+</table>
+<h2 class="sec" id="yili"><span class="num">義理深讀</span>義理深度解讀：石刻銘文中的民眾佛教義理</h2>
+<h3>一、發願文：義理的基層表述</h3>
+<p>《北朝佛教石刻拓片百品》所收錄的造像記，其義理核心集中在「發願文」中。不同於經論中精密的義理體系，發願文呈現的是普通人對佛法的理解：造像的動機、所求的願望、對因果的信念、對來世的期待。這些文字質樸、重複、公式化，但正因如此，它們成為「基層義理」最真實的記錄。從中我們讀到的不是「真空妙有」的精緻哲學，而是「願生西方」「離苦得樂」的質樸信念——這是佛教義理在民眾層面最廣泛的呈現方式。</p>
+<h3>二、邑義與家族：義理的社會組織</h3>
+<p>造像記中頻繁出現的「邑義」「邑社」等組織名稱，揭示了佛教義理的「社會性」。佛教不只是個人的解脫之道，它同時是一種集體實踐：數十人、數百人共同出資造像，形成一個以信仰為紐帶的共同體。這種共同體的義理意義在於，它把抽象的「眾生」概念轉化為具體的「同邑之人」，把「普度」的理想落實為「結社」的實踐。家族造像則呈現了另一種維度：佛教的因果與孝道相結合，造像既是為自己，也是為祖先——這是佛教義理與中國倫理深度交融的見證。</p>
+<h3>三、造像與佛道混合：義理的邊界模糊</h3>
+<p>拓片中的一個特殊現象，是佛道混合——如姚伯多造像記所造的「皇老君文石像」，造像者自稱「道民」  使用佛教的發願形式。這種混合在義理上具有深意：它說明在基層民眾那裡，佛教與道教的義理邊界是模糊的，信眾並不嚴格區分「佛」與「道」，而是把它們視為同一個解脫傳統的不同表述。這種「混融的義理」，不同於寺院中嚴格的宗派界線，它代表了佛教在民間的真實生存狀態。</p>
+<h3>四、刻經：義理的永生追求</h3>
+<p>《唐邕刻經記》等文獻記錄了大規模的刻經活動——把佛經刻於石窟或山崖。這種行為的義理動機，是追求義理的「永生」：紙本會毀壞，石刻卻能流傳久遠。刻經者相信，只要經文還在，佛法就不會滅絕。從義理學角度看，這是一種強烈的「法常住」信念——把佛法的延續寄託於物質載體的永久。這種信念，正是佛教能在中國歷經無數法難而不衰的深層原因之一。</p>
+<h2 class="sec" id="conclusion"><span class="num">結語</span></h2>
+<p>《北朝佛教石刻拓片百品》在本地 CBETA 語料中是一百零一品、十萬餘字符的小型文獻庫，卻是理解北朝佛教最直接的非文字史料。造像記、寺碑、造像碑與刻經，把信仰從經卷帶到石頭：題名、紀年、施主、發願文交織成一幅基層佛教的具體圖景。</p>
+<p>若說《大正藏》回答「佛教說了什麼」，則石刻拓片回答「普通人如何相信」。從邑義的集體造像到姚伯多造像記的佛道混合，從唐邕刻經的耐久性追求到慈慶墓誌的個人祈願，拓片呈現的是義理在民間的活潑實踐。本報告以本地 CBETA I 部類為第一手語料，29 段拓片引文與 4 段藍書引文全部逐字命中；研究記錄見 2026-12-20 工作日誌。</p>
+<div class="footer"><p>本報告以本地 CBETA I 部類 為第一手語料，統計均為正文去空白字符口徑。CBETA 引文依 XML &lt;lb n&gt; 頁欄行逐字核驗，藍書引文依章節與段落序號核驗，兩套定位各自獨立。研究記錄見 2026-12-20 工作日誌。</p></div>
+</main></div></body></html>
