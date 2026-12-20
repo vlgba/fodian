@@ -69,8 +69,8 @@ Default path `~/佛经库`, overridable with the `CBETA_HOME` environment variab
 D="$(for d in "${FODIAN_HOME:-}" "$HOME/.workbuddy/skills/fodian" "$HOME/.workbuddy-ai/skills/fodian"; do [ -n "$d" ] && [ -f "$d/scripts/fodian.py" ] && { printf '%s' "$d"; break; }; done)"
 python3 "$D/scripts/fodian.py" --version
 python3 "$D/scripts/fodian.py" doctor
-python3 "$D/scripts/selftest.py"            # 43 regression tests (online, deerpark guides + cache)
-python3 "$D/scripts/selftest.py" --offline  # offline/local only (22 tests)
+python3 "$D/scripts/selftest.py"            # 45 regression tests (online, deerpark guides + cache)
+python3 "$D/scripts/selftest.py" --offline  # offline/local only (24 tests)
 ```
 
 ## Quick Start
@@ -179,7 +179,7 @@ fodian/
 └── scripts/
     ├── fodian.py                 Unified CLI (15 subcommands)
     ├── cbeta_api.py              CBETA API wrapper (cache, retry, rate limit)
-    ├── selftest.py               Regression tests (43; --offline runs 22)
+    ├── selftest.py               Regression tests (45; --offline runs 24)
     ├── build_library.py          Build the local library from CBETA XML
     └── data/
         ├── s2t.txt               Simplified→Traditional character table

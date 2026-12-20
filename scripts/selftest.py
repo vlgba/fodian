@@ -65,6 +65,25 @@ def main():
     check("異體展開 恆≡恒", fodian.variant_forms("恆河沙") == ["恆河沙", "恒河沙"])
     check("異體展開 缽≡鉢≡钵", set(fodian.variant_forms("缽")) == {"缽", "鉢", "钵"})
 
+    # 重建腳本的部類名映射須與官網藏經代碼表同步（避免缺代號回退成原始代碼）
+    import ast
+    import re
+    root = os.path.dirname(HERE)
+    build_src = open(os.path.join(HERE, "build_library.py"), encoding="utf-8").read()
+    canon_map = {}
+    for node in ast.parse(build_src).body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "CANON_NAMES" for t in node.targets):
+            canon_map = ast.literal_eval(node.value)
+            break
+    codes_src = open(os.path.join(root, "references", "canon_codes.md"), encoding="utf-8").read()
+    official = set(re.findall(r"^\|\s*([A-Z]{1,3})\s*\|", codes_src, re.M))
+    check("官方 41 代號全數映射", len(official) == 41 and official.issubset(canon_map),
+          f"官方 {len(official)}、映射 {len(canon_map)}、缺 {sorted(official - set(canon_map))}")
+    check("相容代號 M1 與關鍵映射正確",
+          canon_map.get("M1") == "呂澂佛學著作集" and canon_map.get("AC", "").startswith("趙城金藏")
+          and canon_map.get("LC") == "呂澂佛學著作集" and canon_map.get("TX") == "太虛大師全書"
+          and canon_map.get("YP") == "演培法師全集" and canon_map.get("ZW") == "藏外佛教文獻")
+
     print("\n[2] CLI 基本")
     p = subprocess.run([sys.executable, FODIAN, "--help"], capture_output=True, text=True)
     cmds = ["source", "search", "read", "info", "title", "toc", "dict", "story",

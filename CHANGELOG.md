@@ -18,10 +18,11 @@
 - `install.sh` 安裝時排除 `handbook/`，手冊僅留在倉庫，不進入技能目錄；腳本註解轉為繁體。
 - `references/canon_codes.md` 換用 CBETA 官方《經文格式說明》完整藏經代碼表：41 個代碼，逐項列出典籍中英全名、略稱／別稱、校勘略符與紙本資訊，並收錄【CB】與 `-CB` 略符規則；修正舊表代碼對應錯誤（如 `P` 實為永樂北藏），使用示例改為本技能實際 CLI 語法。
 - `scripts/data/variants.txt`：異體字等價表（20 字／8 組，如 恆≡恒、缽≡鉢≡钵、於≡于、祇≡祗≡衹），與 deerpark 2026-12 的互通行為對齊；`search_variants` 把簡、繁兩寫法再各自展開異體、多路檢索後合併去重（上限 32 種），離線查「恆河沙」與「恒河沙」、查「缽」與「鉢」召回一致。
-- `selftest.py` 補 deerpark 回歸：異體展開、`info` 導讀與逐卷導讀（`--juan` 過濾）、`dict` 異體互通；另補 3 項 `install.sh` 路徑判定測試（預設解析、明確指定、`FODIAN_HOME`）、`verify --file` 批次核驗計數、doctor 項數與 JSON key 穩定性守護。回歸測試由 28 項增至 **43 項**（`--offline` 由 15 增至 **22 項**）。CI 離線矩陣擴為 Python 3.8／3.10／3.12（3.8 釘住 `aiohttp<3.10`）。User-Agent 版本字樣統一由 `VERSION` 派生。
+- `selftest.py` 補 deerpark 回歸：異體展開、`info` 導讀與逐卷導讀（`--juan` 過濾）、`dict` 異體互通；另補 3 項 `install.sh` 路徑判定測試（預設解析、明確指定、`FODIAN_HOME`）、`verify --file` 批次核驗計數、doctor 項數與 JSON key 穩定性守護、2 項部類名映射測試（官方 41 代號全數覆蓋、相容代號與關鍵映射）。回歸測試由 28 項增至 **45 項**（`--offline` 由 15 增至 **24 項**）。CI 離線矩陣擴為 Python 3.8／3.10／3.12（3.8 釘住 `aiohttp<3.10`）。User-Agent 版本字樣統一由 `VERSION` 派生。
 - `install.sh` 新增 `--print-target`（只印出解析後的目標目錄，不安裝），供文件與回歸測試使用。
 - README.md／README.en.md 的測試項數（28→43、15→22）與 `doctor` 項數（7→8）同步更新為實測值。
 - README.md 的手冊節擴充為方法論導覽：新增手冊結構、六重次第、27 條提示詞九組、三十秒上手、核驗狀態用語對照、16 問閘門分組與最小可靠研究循環；README.en.md 同步英文精簡版，並補上 GitHub 直接開啟手冊的連結。
+- `scripts/build_library.py` 的 `CANON_NAMES` 補齊 CBETA 官方其餘 15 個代號（AC／GJ／JM／JT／KZ／PN／Q／QC／R／SS／SX／SZ／TW／YN／Z），全表 41＋1（M1 為表外相容代號），避免日後重建時缺代號回退成原始代碼；此前僅修在舊技能副本，現回推上游。
 
 ## [2.0.0] — 2026-12-17
 
