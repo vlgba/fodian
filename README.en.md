@@ -6,6 +6,8 @@
 
 `fodian` is an Agent Skill for the Chinese Buddhist canon (extending to Pali/Tibetan parallels). It works in any environment that supports `SKILL.md` (WorkBuddy, Claude Code, etc.). It turns questions such as "which sutra contains this sentence", "is this quote authentic", "what do classical commentaries say", or "what is the Tibetan parallel of the Heart Sutra" into a single CLI with 15 subcommands, and outputs citations in standard CBETA format.
 
+> The **companion methodology's motto** is "深入經藏智慧如海" (enter the canon deeply; wisdom is vast as the sea), with the vision "中華文化全景呈現" (present the full panorama of Chinese culture). `fodian` covers the evidence layer — find the text, verify the source, make the citation. See the [Research Prompt Handbook](#research-prompt-handbook-methodology-companion) below.
+
 ## Four Backends
 
 | Backend | Role | When used | Scale |
