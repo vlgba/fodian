@@ -21,6 +21,7 @@
 - `selftest.py` 補 deerpark 回歸：異體展開、`info` 導讀與逐卷導讀（`--juan` 過濾）、`dict` 異體互通；另補 3 項 `install.sh` 路徑判定測試（預設解析、明確指定、`FODIAN_HOME`）、`verify --file` 批次核驗計數、doctor 項數與 JSON key 穩定性守護。回歸測試由 28 項增至 **43 項**（`--offline` 由 15 增至 **22 項**）。CI 離線矩陣擴為 Python 3.8／3.10／3.12（3.8 釘住 `aiohttp<3.10`）。User-Agent 版本字樣統一由 `VERSION` 派生。
 - `install.sh` 新增 `--print-target`（只印出解析後的目標目錄，不安裝），供文件與回歸測試使用。
 - README.md／README.en.md 的測試項數（28→43、15→22）與 `doctor` 項數（7→8）同步更新為實測值。
+- README.md 的手冊節擴充為方法論導覽：新增手冊結構、六重次第、27 條提示詞九組、三十秒上手、核驗狀態用語對照、16 問閘門分組與最小可靠研究循環；README.en.md 同步英文精簡版，並補上 GitHub 直接開啟手冊的連結。
 
 ## [2.0.0] — 2026-12-17
 

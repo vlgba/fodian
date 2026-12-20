@@ -187,9 +187,23 @@ fodian/
         └── variants.txt          Variant-character equivalence groups (20 chars / 8 groups)
 ```
 
-## Research Prompt Handbook
+## Research Prompt Handbook (methodology companion)
 
-A companion handbook (in Traditional Chinese) is available in [`handbook/佛典深度研究提示詞參考_v4.5.md`](handbook/佛典深度研究提示詞參考_v4.5.md): 27 prompts, 12 engine rules, 16 delivery gates, five workflows, and a geographic gazetteer appendix (v4.5, 2026-12-18). It is a repository document and is not installed by `install.sh`.
+`fodian` supplies the **evidence** — find the text, verify the source, make the citation. The companion handbook supplies the **method and discipline** — which prompt to use, how to separate textual layers, and how to self-check before delivery. The two are designed to work together but install independently.
+
+> **v4.5 (three volumes merged, with geographic gazetteer) | 2026-12-18.** Motto: "深入經藏智慧如海" (enter the canon deeply; wisdom is vast as the sea). Vision: "中華文化全景呈現". Citation examples use `CBETA 2026.R3`.
+>
+> Full text: [repository `handbook/`](handbook/佛典深度研究提示詞參考_v4.5.md) | [open on GitHub](https://github.com/vlgba/fodian/blob/main/handbook/佛典深度研究提示詞參考_v4.5.md). The handbook is repository-only and **not installed** by `install.sh`.
+
+**Structure.** Part I (§§1–11) is the ready-to-copy reference: engine rules, prompt library, failure lookup, variable table, delivery spec, workflows, follow-up phrases, delivery gates, and a `fodian` command cheat sheet. Part II (§§12–20) explains the reasoning and correct usage. §21 is a geographic gazetteer appendix (not counted among the prompts).
+
+**Six stages** are the quick index for choosing a prompt: 識藏 (identify) → 通文 (read verbatim) → 達義 (interpret) → 證成 (verify) → 成器 (build) → 如海 (present/share). The first four are "entering the canon"; the last two are "wisdom as the sea". The **27 prompts** fall into nine groups: A bibliography, B text interpretation, C thought systems, D textual criticism and parallel reading, E teaching, F research/data, G site operations, H presentation, I geographic gazetteer.
+
+**Quick start formula**: `〔task with variables filled〕＋〔output structure〕＋〔engine rules〕＋〔delivery gates〕`. Pick a stage and prompt; replace `{{ }}` (use `fodian title "書名"` if unsure of the work ID); paste the full engine rules for formal work, the short form for daily Q&A; draft the outline and source list before filling in content; finally run the **16 delivery gates** (§9).
+
+**Verification wording** is prescribed (complementing the output rules above): a verified quote in the stated source is "matched verbatim in the specified text" — never "therefore certainly authored by X"; a verbatim match elsewhere is "quote attested, stated source incorrect" — never "a fake quote"; no verbatim match is "not matched in the corpus searched this time, pending review" — never "never existed"; semantic matches are "leads for further tracing", not "original text confirmed"; offline results are "local verification only", never "whole-canon verification".
+
+**Minimal reliable loop**: define the object → retrieve the text → separate layers → check evidence → build the argument → state boundaries → publish. It scales from a single famous quote to a whole canon site without changing the evidence standard.
 
 ## Related Skills & MCP
 
