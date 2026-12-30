@@ -1,11 +1,11 @@
 ---
 name: fodian
-description: 佛典統一檢索（本地大藏經 + CBETA + deerpark + fojin）。當用戶問佛經原文、某句話出自哪部經、經題/譯者/卷數、某部經講什麼、佛學名相解釋、佛經故事、名句教授、標準 CBETA 引用格式、引文真偽核驗（這句是不是偽經/出處對不對）、跨藏平行文（漢巴藏對照）、歷代注疏怎麼說、佛教人物/寺院/宗派時使用。默認離線本地逐字檢索 5039 部經，聯網時自動補充 CBETA 冊頁欄行頁碼、deerpark 導讀/辭典，以及 fojin 的全庫引文核驗、跨藏平行文、經注對讀與 39 部辭典；網絡不可用時自動切換到本地。Use for Chinese Buddhist canon / CBETA / Tripitaka / sutra quote source lookup, quote verification, parallels, commentaries, reading, dictionary, citation.
+description: 佛典統一檢索與版本考證（本地大藏經 + CBETA + deerpark + fojin + CBETA 校訂考證 + DILA 目錄規範 + GRETIL 梵文校本）。當用戶問佛經原文、某句話出自哪部經、經題/譯者/卷數、同本異譯與目錄著錄、不同譯本差異與梵文對照、某部經講什麼、佛學名相解釋、佛經故事、名句教授、標準 CBETA 引用格式、校訂異文、引文真偽核驗（這句是不是偽經/出處對不對）、跨藏平行文（漢巴藏對照）、歷代注疏怎麼說、佛教人物/寺院/宗派時使用。默認離線本地逐字檢索 5039 部經，聯網時自動補充 CBETA 冊頁欄行頁碼、deerpark 導讀/辭典、fojin 的全庫引文核驗與跨藏平行文，以及校訂考證、目錄規範、梵文校本；網絡不可用時自動切換到本地。Use for Chinese Buddhist canon / CBETA / Tripitaka / sutra quote source lookup, quote verification, textual variants, catalogue records, Sanskrit parallels, commentaries, reading, dictionary, citation.
 ---
 
 # fodian — 佛典統一檢索
 
-一個入口，四層後端，統一輸出。**默認先本地精確檢索，再聯網補頁碼、核驗與導讀，失敗時自動切換。**
+一個入口，四層主後端 ＋ 三項考證輔助源，統一輸出。**默認先本地精確檢索，再聯網補頁碼、核驗與導讀，失敗時自動切換。**
 
 | 後端 | 角色 | 何時用 | 數據 |
 |---|---|---|---|
@@ -13,6 +13,9 @@ description: 佛典統一檢索（本地大藏經 + CBETA + deerpark + fojin）�
 | CBETA API `cbdata.dila.edu.tw` | 學術引用（冊/頁/欄/行） | `source` 在線校驗、簡繁轉換 | CBETA 2026.R3 |
 | deerpark.app 公開 API | 經題、元數據、AI 導讀、辭典、故事、名句、Markdown 經文 | `info/title/toc/read/dict/story/highlight` | 4,303 部全文；4,267 部導讀（19,306 篇） |
 | fojin MCP `mcp.fojin.ai` | 全庫引文核驗、跨藏平行文、經注對讀、知識圖譜、39 部辭典、語義檢索 | `verify/parallels/commentaries/entity/dict --fojin/search --fojin` | 11,600+ 文本，660+ 源，免密鑰 |
+| **輔助** CBETA 校訂考證資料庫 | 校訂前／後異文、依據本、修訂類型 | `revision <行首|編號>` / `--query-text` | revisiondb.cbeta.org |
+| **輔助** DILA 佛經目錄規範資料庫 | 譯者、年代、同本異譯、梵藏經名、底本 | `catalog <經號|規範碼|經名> [--catalogs]` | authority.dila.edu.tw ＋ 本地歷代目錄 |
+| **輔助** GRETIL 梵文語料庫 | 梵文校本（IAST 原語言） | `sanskrit [heart] [--edition ...] [--grep ...]` | 標準略本、Vaidya 1961 廣／略本 |
 
 腳本：`scripts/fodian.py`（依賴：Python 3 + `requests`、`aiohttp`；deerpark/fojin 用標準庫 urllib）。
 安裝路徑由 `install.sh` 動態判定：優先 `~/.workbuddy/skills/fodian`，舊 `~/.workbuddy-ai/skills/fodian` 僅作向後相容；亦可用 `FODIAN_HOME` 指定。指令可用絕對路徑 `python3 "<安裝目錄>/scripts/fodian.py" ...`；安裝目錄可用 `bash "<安裝目錄>/install.sh" --print-target` 或 README 的動態定位片段取得。
@@ -31,7 +34,10 @@ description: 佛典統一檢索（本地大藏經 + CBETA + deerpark + fojin）�
 10. **跨藏平行文（漢↔巴↔藏）** → `parallels T0251 [--juan 1]`（如心經、維摩詰、法華、小品般若、阿含↔尼柯耶、法句經）
 11. **歷代注疏怎麼說** → `commentaries "應無所住而生其心" [--limit 20]`（fojin 經注對齊）
 12. **人物/寺院/經典/宗派** → `entity "龍樹"`
-13. **環境是否正常 / 自檢** → `doctor`；回歸測試 `python3 scripts/selftest.py [--offline]`；版本 `--version`
+13. **版本校訂／異文／咒語異讀** → `revision T08n0251_p0848c22`（亦可給編號 `revision 36820` 或 `revision --query-text 僧莎`）；注意「修訂前」非現行正文
+14. **目錄著錄／譯者年代／同本異譯／梵藏經名** → `catalog T0250 [--catalogs]`（`--catalogs` 另查本地《開元釋教錄》《一切經音義》等著錄原文）
+15. **梵文校本對照** → `sanskrit heart --edition std|vaidya-short|vaidya-long [--grep "rūpānna"]`；`--list` 列內建版本，`--url` 指定任意 GRETIL 檔
+16. **環境是否正常 / 自檢** → `doctor`；回歸測試 `python3 scripts/selftest.py [--offline]`；版本 `--version`
 
 所有子命令加 `--json` 輸出結構化結果。經號可寫 `T0235`、`T08n0235`、`cbeta:T0235`。
 
@@ -54,7 +60,12 @@ description: 佛典統一檢索（本地大藏經 + CBETA + deerpark + fojin）�
 10. **`entity` 規則**：知識圖譜只作人物/寺院/經典/宗派的線索，不能當經文證據。
 11. **`verify --file` 規則**：報告「共 N 句、檢查 M 句、命中/近似/未命中各多少」；未命中句不得當作經文引用；提醒「未命中只表示 fojin 已收錄藏經中沒有，不代表一定不是佛說」。
 12. **`cite --line` 規則**：輸出 `plain` 或 BibTeX/RIS/CSL 時逐字使用 fojin 返回值，不要自行拼 URL。
-13. 結尾可簡短標注來源（如「來源：本地經庫 + CBETA API + fojin MCP」）。
+13. **版本考證分層規則**（v2.1）：
+    - `revision` 的「修訂前」是**校訂前讀法**，只能作異文比對；引用現行 CBETA 正文以「修訂後」為準。
+    - `catalog` 與 `--catalogs` 返回的是**目錄／音義／校勘文獻**，不是經文；譯者與同本異譯的判斷要引著錄原文，並與現代學術爭議（如《心經》成立方向、羅什譯者歸屬）分開陳述。
+    - `sanskrit` 返回的是**梵文原語言（IAST）**，標【原文·梵文】，不可把漢譯或自譯當梵文；凡言「梵本作……」必須註明校本（std / Vaidya 略本 / Vaidya 廣本），不得推為唯一梵文讀法。做梵漢對照時先看字序與否定詞，勿凭記憶倒置。
+    - 大部般若增益文溯源：用 `search` 在 T0223／T1509／T0220 逐字回查，並用 `source` 補頁碼；查無逐字原文時如實說「未找到」。
+14. 結尾可簡短標注來源（如「來源：本地經庫 + CBETA API + fojin MCP + CBETA 校訂考證 + DILA 目錄規範 + GRETIL」）。
 
 ## 切換規則（腳本已內置，無需手工處理）
 
@@ -65,6 +76,7 @@ description: 佛典統一檢索（本地大藏經 + CBETA + deerpark + fojin）�
 - `dict`：deerpark 五部優先 → 失敗回落 fojin 39 部；`--fojin` 直接用 39 部。
 - `search --fojin`：本地結果照常返回，fojin 失敗只加提示。
 - `parallels/commentaries/entity`：依賴 fojin，不可用時明確報錯退出（退出碼 1）。
+- `revision/catalog/sanskrit`：需聯網；`revisiondb.cbeta.org` 需瀏覽器式 `User-Agent` / `Accept`（避免 Mod_Security 406）；`sanskrit` 與 `revision` 成功結果寫入 `~/.cache/fodian/fojin/`（後綴 `.html`，受 `--no-cache` 與 `FODIAN_CACHE_TTL` 控制）；失敗時明確報連線失敗，不偽造校訂或梵文內容。`catalog --catalogs` 的本地目錄著錄部分離線仍可用。
 - 在線請求均有 7–20 秒超時（fojin 遇 429/5xx 自動重試一次），失敗只在 stderr 打 `[warn]`，不阻塞主結果。
 - fojin 成功結果寫入本地磁盤緩存 `~/.cache/fodian/fojin/`（默認 TTL 30 天）：同一引文/查詢第二次直接秒回，**斷網時命中緩存仍可返回**。需要最新結果時加全局參數 `--no-cache`（寫在子命令前，如 `fodian.py --no-cache verify ...`）或設 `FODIAN_NO_CACHE=1`；可用 `FODIAN_CACHE_DIR`、`FODIAN_CACHE_TTL`（秒）調整。
 - 本地庫位置可用環境變量 `CBETA_HOME` 覆蓋（默認 `~/佛经库`）；fojin MCP 地址可用 `FOJIN_MCP_URL` 覆蓋（默認 `https://mcp.fojin.ai/mcp`）。
@@ -78,4 +90,5 @@ description: 佛典統一檢索（本地大藏經 + CBETA + deerpark + fojin）�
 - `references/cbeta_endpoints.md` / `citation_format.md` / `canon_codes.md`：CBETA API 端點、引用格式、藏經代碼
 - `references/fojin_mcp.md`：fojin MCP 9 個工具、參數、返回字段與覆蓋範圍
 - `references/local_library.md`：本地經庫結構、重建與更新方法
+- `references/scholarly_sources.md`：校訂考證、目錄規範、GRETIL 梵文校本、DILA 學術資源與校勘實務檢查清單
 - 各子命令 `--help` 可看參數

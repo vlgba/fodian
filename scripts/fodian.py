@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """fodian — 佛典統一檢索 CLI
 
-四層後端，自動切換：
+四層主後端 + 三項考證輔助源，自動切換：
   1. 本地經庫 (~/佛经库, CBETA XML P5, 5039 部) —— 離線逐字精確檢索
   2. CBETA API (cbdata.dila.edu.tw)          —— 學術引用（冊/頁/欄/行）
   3. deerpark.app 公開 API                    —— 經題/元數據/導讀/辭典/故事/全文
   4. fojin MCP (mcp.fojin.ai)                 —— 引文核驗/跨藏平行文/歷代注疏/知識圖譜/39 部辭典
+  輔助：CBETA 校訂考證資料庫 (revision) / DILA 佛經目錄規範 (catalog) / GRETIL 梵文校本 (sanskrit)
 
 用法見 `fodian.py --help` 或各子命令 `--help`。
 """
@@ -26,7 +27,7 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -45,6 +46,40 @@ FOJIN_TIMEOUT = 20
 FOJIN_CACHE_DIR = os.environ.get("FODIAN_CACHE_DIR", os.path.join(HOME, ".cache", "fodian", "fojin"))
 FOJIN_CACHE_TTL = int(os.environ.get("FODIAN_CACHE_TTL", str(30 * 86400)))
 _NO_CACHE = bool(os.environ.get("FODIAN_NO_CACHE"))
+
+# 考證輔助源（校訂考證 / 目錄規範 / GRETIL 梵文校本）
+REVISION_DB = "https://revisiondb.cbeta.org/"
+AUTHORITY_DB = "https://authority.dila.edu.tw/catalog/search.php"
+GRETIL_BASE = "https://gretil.sub.uni-goettingen.de/gretil/"
+BROWSER_HEADERS = {
+    "User-Agent": ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                   "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
+}
+# 常用梵文校本 registry（key → (版本說明, 相對 GRETIL_BASE 的路徑, 正文起始錨點)）
+SANSKRIT_TEXTS = {
+    "heart": [
+        ("GRETIL 標準略本（未標校訂者）",
+         "corpustei/transformations/html/sa_prajJApAramitAhRdayasUtra.htm",
+         "Prajñāpāramitā-hṛdaya-sūtra"),
+        ("Vaidya 1961 略本 saṃkṣiptamātṛkā（p. 97）",
+         "1_sanskr/4_rellit/buddh/bsu054_u.htm",
+         "Prajñāpāramitāhṛdayasūtram"),
+        ("Vaidya 1961 廣本 vistaramātṛkā（pp. 98–99）",
+         "1_sanskr/4_rellit/buddh/bsu053_u.htm",
+         "Prajñāpāramitāhṛdayasūtram"),
+    ],
+}
+# 歷代目錄 / 音義 / 校勘文獻（供 catalog --catalogs 查同本異譯與著錄）
+CATALOG_WORKS = {
+    "T2154": "開元釋教錄",
+    "T2155": "開元釋教錄略出",
+    "T2157": "貞元新定釋教目錄",
+    "T2128": "一切經音義",
+    "T2034": "歷代三寶紀",
+    "X0532": "般若心經略疏小鈔",
+}
 
 COMMENTARY_WORDS = ("疏", "註", "注", "論", "義", "記", "解", "釋", "鈔", "科", "講", "述", "纂", "頌", "贊")
 
@@ -209,15 +244,25 @@ def local_file_for_work(work_id):
 
 # ────────────────────────── 在線後端 ──────────────────────────
 
-def http_get(url, timeout=DEERPARK_TIMEOUT):
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": f"fodian-skill/{VERSION}",
-            "Accept": "application/json, text/markdown;q=0.9, text/plain;q=0.8, */*;q=0.5",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+def _ssl_ctx():
+    import ssl
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        return ssl._create_unverified_context()
+
+
+def http_get(url, timeout=DEERPARK_TIMEOUT, headers=None, data=None):
+    hdrs = {
+        "User-Agent": f"fodian-skill/{VERSION}",
+        "Accept": "application/json, text/markdown;q=0.9, text/plain;q=0.8, */*;q=0.5",
+    }
+    if headers:
+        hdrs.update(headers)
+    body = urllib.parse.urlencode(data).encode("utf-8") if data else None
+    req = urllib.request.Request(url, headers=hdrs, data=body)
+    with urllib.request.urlopen(req, timeout=timeout, context=_ssl_ctx()) as resp:
         return resp.read().decode("utf-8", "replace")
 
 
@@ -528,10 +573,12 @@ def cb_find_source(phrase):
 
 # ────────────────────────── 輸出輔助 ──────────────────────────
 
-def emit(obj, as_json, lines):
+def emit(obj, as_json, lines=None):
     if as_json:
         print(json.dumps(obj, ensure_ascii=False, indent=2))
     else:
+        if lines is None:
+            lines = [json.dumps(obj, ensure_ascii=False, indent=2)]
         print("\n".join(lines))
 
 
@@ -1417,6 +1464,308 @@ def cmd_doctor(args):
     emit(res, args.json, lines)
 
 
+# ────────────────────────── 考證輔助源 ──────────────────────────
+
+def _html_plain(html, spacer=" "):
+    """去 HTML 標籤與樣式，保留可引用的文字（不擅自改字）。"""
+    import html as _html
+    s = re.sub(r"<script[\s\S]*?</script>", " ", html, flags=re.I)
+    s = re.sub(r"<style[\s\S]*?</style>", " ", s, flags=re.I)
+    s = re.sub(r"<head[\s\S]*?</head>", " ", s, flags=re.I)
+    s = re.sub(r"<[^>]+>", spacer, s)
+    s = _html.unescape(s)
+    s = re.sub(r"[ \t\u00a0]+", " ", s)
+    return s
+
+
+def _web_cache_get(tool, key, ttl=30 * 86400):
+    p = os.path.join(FOJIN_CACHE_DIR, tool, key[:2], key + ".html")
+    if not _NO_CACHE and os.path.isfile(p) and time.time() - os.path.getmtime(p) < ttl:
+        try:
+            with open(p, encoding="utf-8") as f:
+                return f.read()
+        except OSError:
+            pass
+    return None
+
+
+def _web_cache_put(tool, key, content):
+    p = os.path.join(FOJIN_CACHE_DIR, tool, key[:2], key + ".html")
+    try:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(content)
+    except OSError:
+        pass
+
+
+def _revision_detail(url, timeout=15):
+    """解析 CBETA 校訂考證單筆明細頁。"""
+    raw = http_get(url, timeout=timeout, headers=BROWSER_HEADERS)
+    rec = {"url": url}
+    for table in re.findall(r"<table[\s\S]*?</table>", raw, flags=re.I):
+        if "<td>編號</td>" not in table:
+            continue
+        for row in re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", table, flags=re.I):
+            cells = re.findall(r"<td[^>]*>([\s\S]*?)</td>", row, flags=re.I)
+            if len(cells) >= 2:
+                k = _html_plain(cells[0]).strip()
+                v = _html_plain(cells[1], spacer="").strip()
+                if k:
+                    rec[k] = v
+    return rec if "編號" in rec else None
+
+
+def cmd_revision(args):
+    """CBETA 校訂考證資料庫：查行首 / 編號 / 修訂字詞。"""
+    import html as _html
+    target = args.query or ""
+    only_id = args.id or (target if re.fullmatch(r"\d+", target) else None)
+    qtext = args.query_text
+    linehead = target if re.match(r"^[A-Z]\d+n\d+_p\d+[abc]\d+", target) else None
+    records = []
+    try:
+        if only_id:
+            rec = _revision_detail(REVISION_DB + "?id=" + only_id)
+            if rec:
+                records.append(rec)
+        elif linehead:
+            raw = http_get(REVISION_DB, timeout=15, headers=BROWSER_HEADERS,
+                           data={"linehead": linehead, "submit": "搜尋"})
+            ids = []
+            for m in re.finditer(r"<tr><td>編號</td><td>(\d+)</td></tr>", raw):
+                if m.group(1) not in ids:
+                    ids.append(m.group(1))
+            for rid in ids[:args.limit]:
+                rec = _revision_detail(REVISION_DB + "?id=" + rid)
+                if rec:
+                    records.append(rec)
+        else:
+            term = qtext or target
+            if not term:
+                emit({"error": "請給行首、編號或 --query 關鍵詞"}, args.json)
+                return
+            raw = http_get(REVISION_DB, timeout=15, headers=BROWSER_HEADERS,
+                           data={"qt": term, "submit": "搜尋"})
+            ids = []
+            for m in re.finditer(r"\?id=(\d+)", raw):
+                if m.group(1) not in ids:
+                    ids.append(m.group(1))
+            for rid in ids[:min(args.limit, 5)]:
+                rec = _revision_detail(REVISION_DB + "?id=" + rid)
+                if rec:
+                    records.append(rec)
+    except Exception as e:
+        _err(f"revisiondb unreachable: {e}")
+        emit({"error": "CBETA 校訂考證資料庫連線失敗", "detail": str(e), "source": "CBETA 校訂考證資料庫"}, args.json)
+        return
+
+    if not records:
+        emit({"source": "CBETA 校訂考證資料庫", "count": 0, "records": [],
+              "note": "查無校訂紀錄（不代表原文無異文）"}, args.json)
+        return
+
+    if args.json:
+        emit({"source": "CBETA 校訂考證資料庫", "count": len(records), "records": records,
+              "note": "「修訂前」為 historical 讀法，引用現行 CBETA 正文時以「修訂後」為準"}, args.json)
+        return
+
+    lines = ["【CBETA 校訂考證資料庫】"]
+    for r in records:
+        lines.append(f"● 編號 {r.get('編號', '?')}｜行首範圍 {r.get('行首範圍', '?')}")
+        for k in ("修訂前", "修訂後", "依據", "類型", "討論與考證", "提出者", "完成日期"):
+            if r.get(k):
+                lines.append(f"  {k}：{r[k]}")
+        lines.append(f"  連結：{r.get('url', '')}")
+    lines.append("【注意】「修訂前」僅供異文比對，不可當作現行 CBETA 正文引用。")
+    print("\n".join(lines))
+
+
+def _authority_blocks(raw):
+    """解析 DILA 佛經目錄規範資料庫的 HTML 為結構化區塊。"""
+    txt = _html_plain(raw, spacer=" ")
+    txt = re.sub(r"\s+", " ", txt)
+    blocks = []
+    parts = re.split(r"(?=規範碼：)", txt)
+    for part in parts:
+        m = re.search(r"規範碼：\s*([A-Z]{2}\d+)", part)
+        if not m:
+            continue
+        b = {"規範碼": m.group(1)}
+        # 以已知欄位切分，避免跨欄誤併
+        keys = ["CBETA 經號", "藏別", "經名", "部類", "卷數", "CBETA 收錄狀態",
+                "字數", "閱讀全文", "作譯者", "作品完成時間", "作譯者歸屬研究資訊 (CBC@)",
+                "作譯者歸屬研究資訊", "相關經典", "其他參考資料", "梵文經名", "藏文經名",
+                "韓文經名", "底本與校對本", "翻譯概況", "其他目錄", "千字文首"]
+        for i, k in enumerate(keys):
+            mm = re.search(re.escape(k) + r"：(.*?)(?=" + "|".join(re.escape(x) + r"：" for x in keys[i + 1:]) + r"|$)", part)
+            if mm:
+                b[k] = re.sub(r"\s+", " ", mm.group(1)).strip()
+        # 該庫部分欄位無冒號，藏於「其他參考資料」內
+        extra = b.get("其他參考資料", "")
+        for label, nxt in [("梵文經名", "藏文經名"), ("藏文經名", "韓文經名"),
+                           ("底本與校對本", "高麗藏經目錄")]:
+            mm = re.search(re.escape(label) + r"\s+(.*?)(?=" + re.escape(nxt) + r"|$)", extra)
+            if mm and not b.get(label):
+                b[label] = re.sub(r"\s+", " ", mm.group(1)).strip()
+        blocks.append(b)
+    return blocks
+
+
+def cmd_catalog(args):
+    """DILA 佛經目錄規範資料庫 ＋ 歷代目錄著錄（同本異譯/譯者/梵藏經名）。"""
+    q = args.query.strip()
+    if not q:
+        emit({"error": "請給經號（如 T0250）、規範碼（CA0002270）或經名"}, args.json)
+        return
+    wid = normalize_work_id(q) if re.fullmatch(r"[A-Z]\d*n?\d+|cbeta:[A-Z]\d+", q, re.I) else None
+    is_code = bool(re.fullmatch(r"CA\d+", q, re.I))
+    title = None
+    if wid:
+        load_catalog()
+        row = _BY_WORK.get(wid)
+        if row:
+            title = row.get("經名") or row.get("title")
+    param = "code=" + urllib.parse.quote(q.upper()) if is_code else "title=" + urllib.parse.quote(title or q)
+    url = AUTHORITY_DB + "?" + param
+    blocks = []
+    net_error = None
+    try:
+        raw = http_get(url, timeout=15, headers=BROWSER_HEADERS)
+        blocks = _authority_blocks(raw)
+    except Exception as e:
+        _err(f"authority.dila.edu.tw unreachable: {e}")
+        net_error = {"error": "佛經目錄規範資料庫連線失敗", "detail": str(e)}
+
+    if wid and blocks:
+        matched = [b for b in blocks if wid in (b.get("CBETA 經號") or "")]
+        if matched:
+            blocks = matched
+
+    # 本地歷代目錄 / 音義 / 校勘著錄
+    catalogs = []
+    if args.catalogs:
+        needle = title or q
+        load_catalog()
+        for work_id, work_name in CATALOG_WORKS.items():
+            hits = local_find(needle, timeout=8)
+            hits = [p for p in hits if (_BY_PATH.get(p) or {}).get("_work") == work_id]
+            if hits:
+                catalogs.append({
+                    "work_id": work_id, "title": work_name,
+                    "link": f"https://deerpark.app/cbeta/{work_id}",
+                    "snippet": make_snippet(hits[0], needle, ctx=70),
+                })
+
+    out = {"source": "DILA 佛經目錄規範資料庫", "url": url,
+           "count": len(blocks[:args.limit]), "records": blocks[:args.limit]}
+    if net_error:
+        out.update(net_error)
+    if args.catalogs:
+        out["catalogs"] = catalogs
+        out["catalogs_note"] = "歷代目錄著錄為目錄文獻，非經文；同本異譯判斷以著錄原文為準"
+    if args.json:
+        emit(out, args.json)
+        return
+
+    lines = ["【DILA 佛經目錄規範資料庫】"]
+    if net_error:
+        lines.append(f"  [warn] {net_error['error']}（本地目錄著錄仍可查）")
+    if not blocks:
+        lines.append("  查無符合的規範記錄（可改查 CBETA 經號或簡繁經名）")
+    for b in blocks[:args.limit]:
+        lines.append(f"● {b.get('經名', q)}｜規範碼 {b['規範碼']}")
+        for k in ("CBETA 經號", "藏別", "作譯者", "作品完成時間", "梵文經名", "藏文經名",
+                  "底本與校對本", "作譯者歸屬研究資訊 (CBC@)", "作譯者歸屬研究資訊", "相關經典"):
+            if b.get(k):
+                lines.append(f"  {k}：{b[k]}")
+        lines.append(f"  連結：{AUTHORITY_DB}?code={b['規範碼']}")
+    if args.catalogs:
+        lines.append("\n【歷代目錄／音義／校勘著錄（本地經庫）】")
+        if not catalogs:
+            lines.append("  本地歷代目錄文獻未逐字命中此經名")
+        for c in catalogs:
+            lines.append(f"● 《{c['title']}》(CBETA {c['work_id']})｜{c['link']}")
+            lines.append(f"  {c['snippet']}")
+    print("\n".join(lines))
+
+
+def _gretil_body(raw, anchor):
+    """從 GRETIL HTML 中截出正文（略去 header / 轉寫說明）。"""
+    s = re.sub(r"<head[\s\S]*?</head>", " ", raw, flags=re.I)
+    s = re.sub(r"<style[\s\S]*?</style>", " ", s, flags=re.I)
+    pos = s.find(anchor)
+    if pos < 0:
+        pos = s.find(anchor.replace("ā", "a").replace("ī", "i").replace("ṃ", "m"))
+    if pos < 0:
+        pos = 0
+    txt = _html_plain(s[pos:], spacer=" ")
+    txt = re.sub(r"[ \t]+", " ", txt)
+    txt = re.sub(r"\n{3,}", "\n\n", txt)
+    return txt.strip()
+
+
+def cmd_sanskrit(args):
+    """GRETIL 梵文校本（保留原語言 IAST，不擅自翻譯）。"""
+    if args.list:
+        lines = ["【GRETIL 梵文校本 registry】"]
+        for k, editions in SANSKRIT_TEXTS.items():
+            for i, (desc, path, _) in enumerate(editions):
+                lines.append(f"  {k} / {i + 1}：{desc}｜{GRETIL_BASE + path}")
+        emit({"texts": SANSKRIT_TEXTS}, args.json) if args.json else print("\n".join(lines))
+        return
+
+    if args.url:
+        url = args.url
+        desc = "自訂 GRETIL URL"
+        anchor = ""
+    else:
+        editions = SANSKRIT_TEXTS.get(args.text)
+        if not editions:
+            emit({"error": f"未知梵文文本 key：{args.text}", "available": list(SANSKRIT_TEXTS)}, args.json)
+            return
+        idx = 0
+        if args.edition in ("std", "1"):
+            idx = 0
+        elif args.edition in ("vaidya-short", "2"):
+            idx = 1
+        elif args.edition in ("vaidya-long", "3"):
+            idx = 2
+        desc, path, anchor = editions[idx]
+        url = GRETIL_BASE + path
+
+    key = hashlib.sha1(url.encode("utf-8")).hexdigest()
+    raw = _web_cache_get("gretil", key)
+    if raw is None:
+        try:
+            raw = http_get(url, timeout=15, headers=BROWSER_HEADERS)
+            _web_cache_put("gretil", key, raw)
+        except Exception as e:
+            _err(f"GRETIL unreachable: {e}")
+            emit({"error": "GRETIL 梵文校本連線失敗", "detail": str(e), "url": url}, args.json)
+            return
+
+    body = _gretil_body(raw, anchor)
+    if args.grep:
+        pat = re.compile(args.grep, re.I)
+        matches = [ln.strip() for ln in body.splitlines() if pat.search(ln)]
+        shown = "\n".join(matches[:args.limit])
+    else:
+        matches = None
+        shown = body[:args.max_chars] + ("…" if len(body) > args.max_chars else "")
+
+    if args.json:
+        emit({"source": "GRETIL", "edition": desc, "url": url, "text": shown,
+              "matches": matches, "license": "CC BY-NC-SA 4.0",
+              "note": "梵文校本保留原語言 IAST；不同校本異文需註明版本"}, args.json)
+        return
+
+    print(f"【梵文校本】{desc}｜{url}")
+    print("【原文·梵文（IAST）】")
+    print(shown)
+    print("【版本提示】梵文寫本與校本異文甚多，引用時須註明校本；本輸出為原語言，非漢譯。")
+
+
 # ────────────────────────── 入口 ──────────────────────────
 
 def build_parser():
@@ -1500,6 +1849,27 @@ def build_parser():
     sp = add("entity", cmd_entity, "查知識圖譜實體（人物/寺院/經典/宗派，fojin）")
     sp.add_argument("query")
     sp.add_argument("--limit", type=int, default=8)
+
+    sp = add("revision", cmd_revision, "查 CBETA 校訂考證資料庫（行首 / 編號 / 修訂字詞）")
+    sp.add_argument("query", nargs="?", default=None, help="CBETA 行首（T08n0251_p0848c22）或校訂編號（36820）")
+    sp.add_argument("--id", default=None, help="校訂編號")
+    sp.add_argument("--query-text", default=None, help="依修訂前後文字/字詞查詢")
+    sp.add_argument("--limit", type=int, default=8)
+
+    sp = add("catalog", cmd_catalog, "查 DILA 佛經目錄規範（譯者/年代/相關經典/梵藏經名）與歷代目錄著錄")
+    sp.add_argument("query", help="CBETA 經號（T0250）、規範碼（CA0002270）或經名")
+    sp.add_argument("--catalogs", action="store_true", help="同時查本地歷代目錄/音義/校勘著錄")
+    sp.add_argument("--limit", type=int, default=5)
+
+    sp = add("sanskrit", cmd_sanskrit, "查 GRETIL 梵文校本（保留 IAST 原語言，可指定版本或 --grep）")
+    sp.add_argument("text", nargs="?", default="heart", help="文本 key（默認 heart = 心經）")
+    sp.add_argument("--edition", default="std",
+                    help="版本：std / vaidya-short / vaidya-long，或 1 / 2 / 3")
+    sp.add_argument("--url", default=None, help="直接指定 GRETIL 文本 URL")
+    sp.add_argument("--grep", default=None, help="只顯示含此字串/正則的行")
+    sp.add_argument("--max-chars", type=int, default=6000)
+    sp.add_argument("--limit", type=int, default=10, help="--grep 時最多顯示行數")
+    sp.add_argument("--list", action="store_true", help="列出內建梵文校本")
 
     add("doctor", cmd_doctor, "環境自檢（本地庫 / 依賴 / 在線後端）", json_flag=True)
     return p

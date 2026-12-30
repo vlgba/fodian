@@ -2,9 +2,9 @@
 
 [繁體中文](README.md) | **English**
 
-> One entry point, four backends, one unified output. Local exact search comes first; when online it adds page references, verification and reading guides, and switches automatically on failure.
+> One entry point, four main backends + three textual-criticism helpers, one unified output. Local exact search comes first; when online it adds page references, verification and reading guides, and switches automatically on failure.
 
-`fodian` is an Agent Skill for the Chinese Buddhist canon (extending to Pali/Tibetan parallels). It works in any environment that supports `SKILL.md` (WorkBuddy, Claude Code, etc.). It turns questions such as "which sutra contains this sentence", "what do classical commentaries say", or "what is the Tibetan parallel of the Heart Sutra" into a single CLI with 15 subcommands, and outputs citations in standard CBETA format.
+`fodian` is an Agent Skill for the Chinese Buddhist canon (extending to Pali/Tibetan parallels). It works in any environment that supports `SKILL.md` (WorkBuddy, Claude Code, etc.). It turns questions such as "which sutra contains this sentence", "what do classical commentaries say", or "what is the Tibetan parallel of the Heart Sutra" into a single CLI with 18 subcommands (including `revision` for CBETA editorial corrections, `catalog` for DILA authority catalogues, and `sanskrit` for GRETIL Sanskrit editions), and outputs citations in standard CBETA format.
 
 > The **companion methodology's motto** is "深入經藏智慧如海" (enter the canon deeply; wisdom is vast as the sea), with the vision "中華文化全景呈現" (present the full panorama of Chinese culture). `fodian` covers the evidence layer — find the text, verify the source, make the citation. See the [Research Prompt Handbook](#research-prompt-handbook-methodology-companion) below.
 
@@ -71,8 +71,8 @@ Default path `~/佛经库`, overridable with the `CBETA_HOME` environment variab
 D="$(for d in "${FODIAN_HOME:-}" "$HOME/.workbuddy/skills/fodian" "$HOME/.workbuddy-ai/skills/fodian"; do [ -n "$d" ] && [ -f "$d/scripts/fodian.py" ] && { printf '%s' "$d"; break; }; done)"
 python3 "$D/scripts/fodian.py" --version
 python3 "$D/scripts/fodian.py" doctor
-python3 "$D/scripts/selftest.py"            # 45 regression tests (online, deerpark guides + cache)
-python3 "$D/scripts/selftest.py" --offline  # offline/local only (24 tests)
+python3 "$D/scripts/selftest.py"            # 51 regression tests (online, deerpark guides + cache + criticism helpers)
+python3 "$D/scripts/selftest.py" --offline  # offline/local only (27 tests)
 ```
 
 ## Quick Start
@@ -136,6 +136,9 @@ Every subcommand supports `--json`. Work IDs may be written `T0235`, `T08n0235`,
 | `story` | Buddhist stories | deerpark |
 | `highlight` | Essential teachings / famous lines | deerpark |
 | `cite` | Standard citations; `--line/--urn` for line IDs / URN / BibTeX / RIS / CSL | local + fojin |
+| `revision` | CBETA editorial revision records (line ID / ID / revision text) | revisiondb.cbeta.org |
+| `catalog` | DILA authority catalogue (translator, date, parallel editions, Sanskrit/Tibetan titles); `--catalogs` searches local catalogues | authority.dila.edu.tw + local |
+| `sanskrit` | GRETIL Sanskrit editions (IAST; `--edition`, `--grep`, `--url`) | gretil.sub.uni-goettingen.de |
 | `doctor` | Environment self-check (8 checks) | all |
 
 ## Output Rules (enforced on the Agent via SKILL.md)
@@ -183,9 +186,9 @@ fodian/
 │   ├── fojin_mcp.md              fojin MCP tools, fields, coverage limits
 │   └── local_library.md          Local library layout, rebuild and update
 └── scripts/
-    ├── fodian.py                 Unified CLI (15 subcommands)
+    ├── fodian.py                 Unified CLI (18 subcommands)
     ├── cbeta_api.py              CBETA API wrapper (cache, retry, rate limit)
-    ├── selftest.py               Regression tests (45; --offline runs 24)
+    ├── selftest.py               Regression tests (51; --offline runs 27)
     ├── build_library.py          Build the local library from CBETA XML
     └── data/
         ├── s2t.txt               Simplified→Traditional character table

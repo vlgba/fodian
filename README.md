@@ -8,7 +8,7 @@
 
 > **配套方法論的宗旨：深入經藏智慧如海。願景：中華文化全景呈現。** `fodian` 承擔其中的取證層——查原文、核出處、做引用；完整方法見下方[《佛典深度研究提示詞參考》](#佛典深度研究提示詞參考配套方法論)。
 
-## 四層後端
+## 四層後端 ＋ 三項考證輔助源
 
 | 後端 | 角色 | 何時使用 | 數據規模 |
 |---|---|---|---|
@@ -16,6 +16,9 @@
 | CBETA API `cbdata.dila.edu.tw` | 學術引用（冊/頁/欄/行） | `source` 在線校驗頁碼 | CBETA 2026.R3 |
 | deerpark.app 公開 API | 經題、元數據、AI 導讀、辭典、故事、名句、Markdown 經文 | `info/title/toc/read/dict/story/highlight` | 4,303 部全文；4,267 部導讀（19,306 篇） |
 | fojin MCP `mcp.fojin.ai` | 全庫引文核驗、跨藏平行文、經注對讀、知識圖譜、39 部辭典、語義檢索 | `verify/parallels/commentaries/entity/cite --line/search --fojin/dict --fojin` | 11,600+ 文本，660+ 源，免密鑰 |
+| **輔助** CBETA 校訂考證資料庫 | 校訂前／後異文與依據本 | `revision` | revisiondb.cbeta.org |
+| **輔助** DILA 佛經目錄規範資料庫 | 譯者、年代、同本異譯、梵藏經名 | `catalog [--catalogs]` | authority.dila.edu.tw ＋ 本地歷代目錄 |
+| **輔助** GRETIL 梵文語料庫 | 梵文校本（IAST 原語言） | `sanskrit` | 標準略本、Vaidya 1961 廣／略本 |
 
 ## 核心特性
 
@@ -71,8 +74,8 @@ Agent 應執行：clone 倉庫 → `bash fodian/install.sh`（或指定目標目
 D="$(for d in "${FODIAN_HOME:-}" "$HOME/.workbuddy/skills/fodian" "$HOME/.workbuddy-ai/skills/fodian"; do [ -n "$d" ] && [ -f "$d/scripts/fodian.py" ] && { printf '%s' "$d"; break; }; done)"
 python3 "$D/scripts/fodian.py" --version
 python3 "$D/scripts/fodian.py" doctor
-python3 "$D/scripts/selftest.py"            # 45 項回歸測試（含在線、deerpark 導讀與緩存）
-python3 "$D/scripts/selftest.py" --offline  # 僅離線/本地（24 項）
+python3 "$D/scripts/selftest.py"            # 51 項回歸測試（含在線、deerpark 導讀與考證輔助源）
+python3 "$D/scripts/selftest.py" --offline  # 僅離線/本地（27 項）
 ```
 
 ## 快速開始
@@ -114,6 +117,11 @@ $F highlight "空"
 $F cite T0235
 $F cite --line T08n0235_p0749c22
 $F cite --line T08n0235_p0749c22 --format bibtex
+
+# 8. 版本考證：校訂異文 / 目錄著錄 / 梵文校本
+$F revision T08n0251_p0848c22
+$F catalog T0250 --catalogs
+$F sanskrit heart --edition vaidya-short --grep "rūpānna pṛthak"
 ```
 
 所有子命令均支持 `--json`；經號可寫 `T0235`、`T08n0235`、`cbeta:T0235`；各子命令 `--help` 查看完整參數。
@@ -136,6 +144,9 @@ $F cite --line T08n0235_p0749c22 --format bibtex
 | `story` | 佛經故事 | deerpark |
 | `highlight` | 精華教授/名句 | deerpark |
 | `cite` | 標準引用；`--line/--urn` 給出行首/URN/BibTeX/RIS/CSL | 本地 + fojin |
+| `revision` | CBETA 校訂考證（行首／編號／修訂字詞） | revisiondb.cbeta.org |
+| `catalog` | DILA 目錄規範（譯者/年代/同本異譯/梵藏經名）；`--catalogs` 查本地歷代目錄 | authority.dila.edu.tw ＋ 本地 |
+| `sanskrit` | GRETIL 梵文校本（IAST 原語言，可指定版本／`--grep`） | gretil.sub.uni-goettingen.de |
 | `doctor` | 環境自檢（8 項） | 全部 |
 
 ## 輸出規範（SKILL.md 中約束 Agent）
@@ -147,6 +158,9 @@ $F cite --line T08n0235_p0749c22 --format bibtex
 4. `commentaries`：必須聲明覆蓋不完整、`tier` 是質檢檔次不是注疏水平、`same_as` 是同一部書的異版、注文不是經文。
 5. `parallels`：空結果只說「該卷暫無對齊」，不能推斷「此經無平行文」；保留原語言。
 6. 檢索不到就如實說未找到，絕不憑記憶編造引文；區分經文原文與 deerpark 的 AI 導讀。
+7. `revision`：「修訂前」僅供異文比對，現行正文以「修訂後」為準。
+8. `catalog` 與 `--catalogs`：目錄／音義／校勘著錄不是經文，譯者與同本異譯判斷須引著錄原文，並與現代學術爭議分開。
+9. `sanskrit`：保留梵文 IAST 原語言，標【原文·梵文】，凡言「梵本作……」須註明校本（std／Vaidya 略本／廣本）。
 
 ## 切換規則
 
@@ -156,6 +170,7 @@ $F cite --line T08n0235_p0749c22 --format bibtex
 - `info/title/toc`：deerpark → 本地 `catalog.tsv`。
 - `dict`：deerpark 五部 → fojin 39 部。
 - `parallels/commentaries/entity`：依賴 fojin，不可用時明確報錯退出（退出碼 1）。
+- `revision/catalog/sanskrit`：需聯網；`revision`／`sanskrit` 成功結果亦寫入 `~/.cache/fodian/fojin/`（`.html`）；`catalog --catalogs` 的本地目錄著錄離線仍可用。
 - 緩存：fojin 成功響應寫入 `~/.cache/fodian/fojin/`；`FODIAN_CACHE_DIR` 改目錄、`FODIAN_CACHE_TTL` 改 TTL（秒）、`FODIAN_NO_CACHE=1` 或全局 `--no-cache` 關閉。
 - 環境變量：`CBETA_HOME`（本地經庫路徑）、`FOJIN_MCP_URL`（fojin MCP 地址）。
 
@@ -182,11 +197,12 @@ fodian/
 │   ├── deerpark_endpoints.md     deerpark 全端點
 │   ├── deerpark_recipes.md       deerpark 組合用法
 │   ├── fojin_mcp.md              fojin MCP 9 個工具、字段、覆蓋邊界
-│   └── local_library.md          本地經庫結構、重建與更新
+│   ├── local_library.md          本地經庫結構、重建與更新
+│   └── scholarly_sources.md      校訂考證、目錄規範、梵文校本與校勘清單
 └── scripts/
-    ├── fodian.py                 統一 CLI（15 個子命令）
+    ├── fodian.py                 統一 CLI（18 個子命令）
     ├── cbeta_api.py              CBETA API 封裝（緩存、重試、限流）
-    ├── selftest.py               回歸測試（45 項，支援 --offline 24 項）
+    ├── selftest.py               回歸測試（51 項，支援 --offline 27 項）
     ├── build_library.py          從零下載 CBETA XML 建本地經庫
     └── data/
         ├── s2t.txt               簡→繁字表（OpenCC 首候選，按 CBETA 用字校正）

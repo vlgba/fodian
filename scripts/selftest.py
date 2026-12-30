@@ -87,9 +87,10 @@ def main():
     print("\n[2] CLI 基本")
     p = subprocess.run([sys.executable, FODIAN, "--help"], capture_output=True, text=True)
     cmds = ["source", "search", "read", "info", "title", "toc", "dict", "story",
-            "highlight", "cite", "verify", "parallels", "commentaries", "entity", "doctor"]
+            "highlight", "cite", "verify", "parallels", "commentaries", "entity",
+            "revision", "catalog", "sanskrit", "doctor"]
     missing = [c for c in cmds if c not in p.stdout]
-    check("15 個子命令都在 --help 中", not missing, f"missing={missing}" if missing else "15/15")
+    check("18 個子命令都在 --help 中", not missing, f"missing={missing}" if missing else "18/18")
     p = subprocess.run([sys.executable, FODIAN, "--version"], capture_output=True, text=True)
     check("--version 輸出版本號", p.stdout.strip().startswith("fodian "), p.stdout.strip())
     installer = os.path.join(os.path.dirname(HERE), "install.sh")
@@ -129,6 +130,13 @@ def main():
         check("verify 離線僅報本地", ok, f"verdict={d.get('verdict') if d else 'n/a'}")
     rc, d, out, err = run(["parallels", "T0251", "--json"], env_extra=dead)
     check("parallels 離線報錯退出", rc == 1 and bool(d and d.get("error")))
+    rc, d, out, err = run(["revision", "36820", "--json"], env_extra=dead)
+    check("revision 離線明確報連線失敗", bool(d and d.get("error")))
+    rc, d, out, err = run(["sanskrit", "heart", "--json"], env_extra=dead)
+    check("sanskrit 離線明確報連線失敗", bool(d and d.get("error")))
+    rc, d, out, err = run(["catalog", "T0250", "--catalogs", "--json"], env_extra=dead)
+    check("catalog --catalogs 離線仍回本地目錄著錄",
+          bool(d and d.get("error") and d.get("catalogs")))
 
     if offline_only:
         print(f"\n離線模式：PASS {PASS} / FAIL {FAIL}")
@@ -208,6 +216,23 @@ def main():
     check("--no-cache 斷網 → 切換為僅本地", bool(d and d.get("verdict") is None),
           f"verdict={d.get('verdict') if d else 'n/a'}")
     shutil.rmtree(cache_dir, ignore_errors=True)
+
+    print("\n[6b] 考證輔助源（校訂考證 / 目錄規範 / GRETIL 梵文）")
+    rc, d, out, err = run(["revision", "T08n0251_p0848c22", "--json"])
+    revs = (d or {}).get("records") or []
+    check("revision 行首 → 36820 校訂紀錄",
+          bool(revs and any(r.get("編號") == "36820" and "莎婆" in (r.get("修訂後") or "") for r in revs)),
+          f"count={len(revs)}")
+    rc, d, out, err = run(["catalog", "T0250", "--json"])
+    recs = (d or {}).get("records") or []
+    check("catalog T0250 → CA0002270 與相關經典",
+          bool(recs and recs[0].get("規範碼") == "CA0002270" and "No. 251" in (recs[0].get("相關經典") or "")),
+          f"code={(recs[0].get('規範碼') if recs else 'n/a')}")
+    rc, d, out, err = run(["sanskrit", "heart", "--edition", "vaidya-short",
+                           "--grep", "rūpānna pṛthak", "--json"])
+    check("sanskrit Vaidya 略本 → 梵文 IAST 命中",
+          bool(d and d.get("matches") and "rūpānna pṛthak" in (d.get("text") or "")),
+          f"edition={(d or {}).get('edition', '')[:40]}")
 
     print("\n[7] doctor")
     rc, d, out, err = run(["doctor", "--json"])

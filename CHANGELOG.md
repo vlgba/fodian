@@ -2,6 +2,22 @@
 
 本檔案記錄 fodian 的重要變更。版本號採 [語意化版本](https://semver.org/lang/zh-TW/)，格式參考 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)。
 
+## [2.1.0] — 2026-12-23
+
+### 新增
+- 三項**考證輔助源**與對應子命令（總子命令 15 → 18）：
+  - `revision`：CBETA 校訂考證資料庫（`revisiondb.cbeta.org`），支援行首、編號、`--query-text`；解析「修訂前／修訂後」、依據本、修訂類型、考證與日期，並強制標明「修訂前」非現行正文。
+  - `catalog`：DILA 佛經目錄規範資料庫（`authority.dila.edu.tw/catalog/search.php`），取規範碼、譯者、年代、同本異譯（相關經典）、梵藏經名、底本與校對本、CBC@ 譯者歸屬研究連結；`--catalogs` 另查本地《開元釋教錄》《貞元新定釋教目錄》《一切經音義》《般若心經略疏小鈔》等著錄原文（離線仍可用）。
+  - `sanskrit`：GRETIL 梵文校本（IAST 原語言），內建心經三系 registry（標準略本、Vaidya 1961 略本／廣本），支援 `--edition`、`--grep`、`--url`、`--list`；要求註明校本、不得把漢譯當梵文。
+- `references/scholarly_sources.md`：輔助源端點、解析注意事項、DILA 多語對照／現代著作／辭典／臺大佛學書目入口、本地歷代目錄頁碼、版本校勘實務檢查清單。
+- `SKILL.md`／`README.md`：後端表、決策樹、輸出分層規則、切換規則與子命令一覽同步更新。
+
+### 變更
+- `http_get` 支援自訂 headers、POST data 與 certifi 憑證包（修復 `authority.dila.edu.tw` 的 SSL 驗證失敗）；`emit` 的 `lines` 改為可選，JSON 輸出可直接呼叫。
+- 考證輔助源成功結果寫入 `~/.cache/fodian/fojin/`（`.html`，受 `--no-cache` / `FODIAN_CACHE_TTL` 控制）。
+- `scripts/cbeta_api.py`：`COMMON_WORK_PAGES` 中 T0250／T0251 的頁碼與譯者標註原本對調有誤，修正為 T0250（羅什，847c）、T0251（玄奘，848c）。
+- `selftest.py`：回歸測試 45 → **51 項**（`--offline` 24 → **27 項**），新增三項輔助源在線檢查與離線降級檢查。
+
 ## [Unreleased] — 2026-12-20
 
 ### 變更
